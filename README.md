@@ -54,43 +54,55 @@ The online copy has T1, T5, T6 and T7 only (see step 2) and keeps its query log 
 
 ## Evaluate
 
-`evaluation/test_set.csv` holds the questions, split into development and held-out.
+How every run is done and scored: [`evaluation/EVALUATION_PLAN.md`](evaluation/EVALUATION_PLAN.md). The questions are in
+`evaluation/test_set.csv`, split into development and held-out. The test set, all answers and all scores are in
+[`evaluation/IT8413_G1_Test_Set_and_Results.xlsx`](evaluation/IT8413_G1_Test_Set_and_Results.xlsx).
 
 ```bash
-python evaluation/run_eval.py --mode control
-python evaluation/run_eval.py --mode baseline
 python evaluation/run_eval.py --mode v1
-python evaluation/build_results.py
 ```
 
-These run the development questions only and write `evaluation/results/trial/`. A run that stops can be
-continued with the same command. `--dry-run` shows the plan and sends nothing. The baseline sends every source
-in the prompt, so it runs at about one question a minute.
+`--mode` is `control`, `baseline`, `v1`, `v2`, `v3` or `v4`. This runs the development questions only and writes
+`evaluation/results/trial/`. A run that stops can be continued with the same command. `--dry-run` shows the plan and
+sends nothing. The baseline sends every source in the prompt, so it runs at about one question a minute.
 
-Held-out questions run only in the final evaluation, and only once every question has been signed in the
-`verified_by` column:
+Held-out questions run only in the final evaluation, with `--final --label final`.
 
-```bash
-python evaluation/run_eval.py --mode v1 --final --label final
-```
+| Script | What it does |
+|---|---|
+| `build_test_set.py` | Computes the ground truth from the raw data and checks every document quote |
+| `run_eval.py` | Runs the questions through one version of the tool |
+| `fill_template.py` | Puts the questions, answers and scores into the workbook |
+| `retrieval_eval.py` | Compares ways to split and rank the documents |
+| `repeat_eval.py` | Asks ten development questions three times on v2 and v3, to see how steady they are |
+| `refusal_eval.py` | Asks new questions to v3 and v4: does the tool decline although the sources have the answer, or answer although they do not? |
+| `self_check_eval.py` | Measures how often the tool's self-check catches an error |
+| `replay_calls.py` | Runs every recorded function call again and checks that the submitted code gives the same results |
+| `parts_trial.py` | A trial that is not in the tool: searching the parts of long articles |
+| `benchmark_pack.py` | Writes the files for the benchmark in Claude Projects |
 
-`evaluation/retrieval_eval.py` compares retrieval settings on the test set, with no API calls.
+Results are in `evaluation/results/`: `final/` holds the scored runs, `second_run/` the same questions asked once more,
+`development/` the runs that led to v2, v3 and v4, and `checkpoint/` the control run of week 10.
 
 ## How it works
 
 | File | Role |
 |---|---|
-| `prepare_data.py` | Cleans the four datasets into `data/` |
+| `prepare_data.py` | Cleans the datasets into `data/` and adds the area name of each block |
 | `analytics.py` | Dashboard figures and the report |
-| `retrieval.py` | Splits the documents into passages and searches them (BM25) |
+| `retrieval.py` | Splits the documents into passages and ranks them, by shared words (v1, v2) or by meaning (v3, v4) |
 | `tools.py` | The functions the model can call. Every data figure comes from here |
-| `pipeline.py` | Answers a question in any of the four configurations, checks the answer, writes the log |
+| `pipeline.py` | Answers a question in any version, checks the answer, writes the log |
 | `llm.py` | Gemini client, paced under the limits, stops when the daily quota is used up |
-| `config.json` | Model, limits, prices, and the settings for v1 and v2 |
-| `app.py`, `index.html` | The web application |
-| `evaluation/` | Test set, run script, retrieval comparison, results spreadsheet |
+| `config.json` | Model, limits, prices, and what each version changes |
+| `streamlit_app.py`, `design/` | The web application |
+| `evaluation/` | Test set, plan, run scripts and results |
 
-The app and the evaluation call the same `pipeline.answer()`, so results come from the submitted tool.
+The app answers with the latest version (v4). The app and the evaluation call the same `pipeline.answer()`, so results
+come from the submitted tool.
+
+`data/passage_vectors.json` holds one vector per document passage, for the search by meaning. If a document changes, make
+it again with `python retrieval.py --embed`.
 
 ## Sources and licence
 
@@ -102,10 +114,17 @@ www.nea.gov.bh/Documents/OpenDataLicense.pdf. To the fullest extent permitted by
 liable for any damage or loss of any kind caused directly or indirectly by the use or availability of the
 datasets or any derived analyses or applications.
 
+Area names: `sources/data/block_areas.csv` is our own lookup from block number to area, because the published data names
+blocks only. It uses official place names from the iGA open data, the Ministry of Housing, and OpenStreetMap
+(© OpenStreetMap contributors, https://www.openstreetmap.org/copyright). The file is available under the
+[Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Every row names its evidence, and
+`python sources/check_block_areas.py` checks the official place names against the open data portal.
+
 All analysis and transformation of the data in this tool is by IT8413 Group G1 and is not attributed to the
 Information and eGovernment Authority or any government entity.
 
 ## Use of AI
 
-Built with Claude Code, directed by the group. The test questions were first drafted with AI and must be
-verified by a member against the sources before use.
+Built with Claude Code, directed by the group. Claude also drafted the test questions and the list of block areas, ran
+the evaluation, and proposed the score of every answer. Members check these against the sources and the logs before they
+are used.
