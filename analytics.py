@@ -23,11 +23,15 @@ DATA_LICENCE = ("Datasets provided by the {entities} via www.data.gov.bh are gov
                 "Data License available at www.nea.gov.bh/Documents/OpenDataLicense.pdf. To the fullest extent "
                 "permitted by law, the government is not liable for any damage or loss of any kind caused directly "
                 "or indirectly by the use or availability of the datasets or any derived analyses or applications.")
+AREAS_CREDIT = ("Area names of the blocks are our own lookup (source D5), from official place names in the iGA open data, "
+                "the Ministry of Housing, and OpenStreetMap: © OpenStreetMap contributors, openstreetmap.org/copyright. "
+                "The lookup file is available under the Open Database License (ODbL) 1.0.")
 ANALYSIS_NOTE = ("All analysis and transformation of the data in this tool is by IT8413 Group G1 and is not attributed "
                  "to the Information and eGovernment Authority or any government entity.")
 LIMITS = ("Figures describe what is registered and published. They do not show whether a business will succeed. "
           "Businesses are from a registration snapshot, so some may have closed. Residents and land use are published "
-          "by governorate only, so they cannot describe a block or neighbourhood. Legal documents are English translations for "
+          "by governorate only, so they cannot describe a block or neighbourhood. The area name of a block is our own lookup, "
+          "and a block can reach into a neighbouring area. Legal documents are English translations for "
           "guidance: the Arabic text in the Official Gazette is official. Some passages were changed by later laws that exist "
           "only in Arabic and are not in this collection: those passages carry a note. Confirm licensing requirements with the Ministry of Industry "
           "and Commerce before acting on them.")
@@ -41,10 +45,10 @@ def sources():
 def attribution():
     data = [s for s in sources() if s["kind"] == "dataset"]
     entities = " and the ".join(sorted({s["publisher"] for s in data}))
-    return {"licence": DATA_LICENCE.format(entities=entities), "analysis": ANALYSIS_NOTE, "limits": LIMITS,
+    return {"licence": DATA_LICENCE.format(entities=entities), "analysis": ANALYSIS_NOTE, "areas": AREAS_CREDIT, "limits": LIMITS,
             "extracted": sorted({s["retrieved"] for s in data}),
             "sources": [{k: s[k] for k in ("id", "kind", "title", "publisher", "url", "retrieved")} for s in sources()
-                        if s["kind"] in ("dataset", "document")]}
+                        if s["kind"] in ("dataset", "reference", "document")]}
 
 
 def options():
@@ -118,7 +122,7 @@ def dashboard(raw_filters=None):
               "per_10k": round(biz_gov[g] / residents[g] * 10_000, 2) if residents[g] else None} for g in govs]
     total_residents = sum(residents.values())
     types = Counter(r["subtype"] for r in biz).most_common()
-    blocks = Counter((r["block"], r["governorate"]) for r in biz).most_common(8)
+    blocks = Counter((r["block"], r["area"], r["governorate"]) for r in biz).most_common(8)
 
     return {
         "filters": f,
@@ -134,9 +138,9 @@ def dashboard(raw_filters=None):
                           for k, v in sorted(by_land.items(), key=lambda kv: -kv[1])]},
         "types": {"rows": [{"subtype": k, "count": v} for k, v in types[:10]],
                   "other": sum(v for _, v in types[10:]), "other_types": max(0, len(types) - 10)},
-        "blocks": [{"block": b, "governorate": g, "count": n} for (b, g), n in blocks],
+        "blocks": [{"block": b, "area": a, "governorate": g, "count": n} for (b, a, g), n in blocks],
         "points": [{"lon": float(r["lon"]), "lat": float(r["lat"]), "name": r["name"], "subtype": r["subtype"],
-                    "block": r["block"], "governorate": r["governorate"]} for r in biz],
+                    "block": r["block"], "area": r["area"], "governorate": r["governorate"]} for r in biz],
         "attribution": attribution(),
     }
 
@@ -217,11 +221,11 @@ td.n,th.n{{text-align:right}}.kpis{{display:flex;flex-wrap:wrap;gap:12px}}.kpi{{
 {f'<h2>Questions asked in this session</h2>{qa}' if qa else ''}
 <h2>Rules that may apply: cited passages</h2>
 {''.join(f"<p><b>[{e(p['id'])}] {e(p['document'])}</b>{', page ' + str(p['page']) if p['page'] else ''}, {e(p['title'])}</p><blockquote>{e(p['text'][:900])}{'...' if len(p['text']) > 900 else ''}</blockquote>{'<p><b>Note:</b> ' + e(p['note']) + '</p>' if p.get('note') else ''}" for p in passages) or '<p>No passages.</p>'}
-<p class="meta">Passages are chosen by keyword search and may not be complete. Read the full document before relying on them.</p>
+<p class="meta">Passages are chosen by an automatic search and may not be complete. Read the full document before relying on them.</p>
 <h2>Limits of use</h2><p>{e(a['limits'])}</p>
 <h2>Sources</h2><table><tr><th>Source</th><th>Publisher</th><th>Retrieved</th></tr>
-{''.join(f"<tr><td>{e(s['title'])}</td><td>{e(s['publisher'])}</td><td>{e(s['retrieved'])}</td></tr>" for s in a['sources'])}</table>
-<p class="meta">{e(a['licence'])}</p><p class="meta">{e(a['analysis'])}</p></html>"""
+{''.join(f"<tr><td>{e(s['title'])}</td><td>{e(s['publisher'])}</td><td style='white-space:nowrap'>{e(s['retrieved'])}</td></tr>" for s in a['sources'])}</table>
+<p class="meta">{e(a['licence'])}</p><p class="meta">{e(a['areas'])}</p><p class="meta">{e(a['analysis'])}</p></html>"""
 
 
 if __name__ == "__main__":

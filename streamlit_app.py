@@ -115,15 +115,17 @@ def chart_base(**extra):
 def hbar(rows, label, value, colours, unit):
     """Horizontal bars, largest first, with the value written at the end of each bar. The rows go in as a table, so
     the chart's toolbar can show them (Show data)."""
-    # Room for the labels is set from their length: ECharts measures them before the web font has loaded.
-    room = min(150, max(80, 20 + 6.2 * max(len(str(r[label])) for r in rows)))
+    # Room for the labels is set from their length, because ECharts measures them before the web font has loaded, and
+    # the web font is about a tenth wider. Long labels are cut at 134 px for the same reason. Streamlit's own label
+    # margin is switched off (outerBoundsMode), or the labels would get their room twice.
+    room = min(170, max(80, 28 + 6.4 * max(len(str(r[label])) for r in rows)))
     return chart_base(
         dataset={"source": pd.DataFrame(rows)[[label, value]]},
         tooltip={**chart_base()["tooltip"], "valueFormatter": f"%,g{unit}"},
-        grid={"left": room, "right": 48, "top": 8, "bottom": 24},
-        xAxis={"type": "value", "splitLine": {"lineStyle": {"color": "#eef1f5"}}},
+        grid={"left": room, "right": 48, "top": 8, "bottom": 24, "outerBoundsMode": "none"},
+        xAxis={"type": "value", "splitNumber": 3, "splitLine": {"lineStyle": {"color": "#eef1f5"}}},
         yAxis={"type": "category", "inverse": True, "axisTick": {"show": False}, "axisLine": {"show": False},
-               "axisLabel": {"width": room - 12, "overflow": "truncate", "interval": 0}},
+               "axisLabel": {"width": min(room - 12, 134), "overflow": "truncate", "interval": 0}},
         # One colour per bar, in row order: the governorate bars keep their governorate colours.
         series=[{"type": "bar", "encode": {"x": value, "y": label}, "colorBy": "data", "color": colours, "barMaxWidth": 14,
                  "itemStyle": {"borderRadius": [0, 3, 3, 0]},
@@ -219,7 +221,7 @@ def kpi_cards(d):
         shown = "n/a" if value is None else f"{value:,}"
         out.append(f'<div class="kpi k{i}"><span>{e(label)}</span><b><span class="num">{shown}</span>'
                    f'<span class="unit">{e(unit) if value is not None else ""}</span></b><small title="{e(note)}">{e(note)}</small><div class="kpi-viz">{viz}</div></div>')
-    return '<div class="g1-kpis">' + "".join(out) + "</div>"
+    return '<div class="g1-kpi-row"><div class="g1-kpis">' + "".join(out) + "</div></div>"
 
 
 with tab_dash:
@@ -228,7 +230,7 @@ with tab_dash:
     govs = said("governorate", "all governorates")
     people = ", ".join(filter(None, [said("nationality", ""), said("sex", "")]))
     biz = ", ".join(f["subtype"]) or said("category", "all businesses")
-    st.html('<p class="g1-notice">Business locations go down to block level. Residents and land use are published '
+    st.html('<p class="g1-notice">Business locations go down to block and area level. Residents and land use are published '
             '<b>by governorate only</b>. Use this to compare governorates and see where similar businesses are registered. '
             'It cannot say whether a new business will succeed.</p>')
     st.html(kpi_cards(d))
@@ -283,21 +285,23 @@ with tab_dash:
         else:
             st.caption("No data for this selection.")
     with right, card("map", "Where these businesses are", f"{govs}, {biz}. Busiest blocks: "
-                     + (", ".join(f"{b['block']} ({b['count']})" for b in d["blocks"][:3]) or "none") + "."):
+                     + (", ".join(f"{b['block']} {b['area']} ({b['count']})" for b in d["blocks"][:3]) or "none") + "."):
         if d["points"]:
-            pts = pd.DataFrame(d["points"])[["lon", "lat", "name", "subtype", "block", "governorate"]]
+            pts = pd.DataFrame(d["points"])[["lon", "lat", "name", "subtype", "block", "area", "governorate"]]
             present = [g for g in COLOURS if g in set(pts["governorate"])]
             st.echarts_chart(chart_base(
                 dataset=[{"source": pts}] + [{"transform": {"type": "filter", "config": {"dimension": "governorate", "=": g}}}
                                              for g in present],
                 legend={"top": 0, "left": 0, "icon": "circle", "itemWidth": 8, "itemHeight": 8},
-                grid={"left": 64, "right": 16, "top": 36, "bottom": 44},
+                grid={"left": 64, "right": 16, "top": 36, "bottom": 44, "outerBoundsMode": "none"},
                 xAxis={"type": "value", "min": 50.43, "max": 50.70, "name": "Longitude", "nameLocation": "middle", "nameGap": 28,
+                       "axisLabel": {"showMinLabel": False},
                        "splitLine": {"lineStyle": {"color": "#eef1f5"}}},
                 yAxis={"type": "value", "min": 25.80, "max": 26.33, "name": "Latitude", "nameLocation": "middle", "nameGap": 46,
+                       "axisLabel": {"showMaxLabel": False},
                        "splitLine": {"lineStyle": {"color": "#eef1f5"}}},
                 series=[{"type": "scatter", "name": g, "datasetIndex": i + 1, "symbolSize": 6,
-                         "encode": {"x": "lon", "y": "lat", "tooltip": ["name", "subtype", "block"]},
+                         "encode": {"x": "lon", "y": "lat", "tooltip": ["name", "subtype", "block", "area"]},
                          "itemStyle": {"color": COLOURS[g], "borderColor": "#ffffff", "borderWidth": 0.8}}
                         for i, g in enumerate(present)]),
                 height=380, key="chart_map", alt="Business locations by longitude and latitude, coloured by governorate")
@@ -305,7 +309,7 @@ with tab_dash:
             st.caption("No data for this selection.")
 
     a = d["attribution"]
-    st.caption(f"{a['licence']} {a['analysis']} Data extracted {', '.join(a['extracted'])}.")
+    st.caption(f"{a['licence']} {a['areas']} {a['analysis']} Data extracted {', '.join(a['extracted'])}.")
 
 # ---- ask --------------------------------------------------------------------------------------------------------
 

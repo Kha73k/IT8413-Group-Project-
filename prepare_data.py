@@ -6,8 +6,9 @@ plus data/preparation_log.md, which records every decision and its effect in cou
     python prepare_data.py
 
 Raw (sources/data/)                  ->  Clean (data/)
-  restaurants_cafes.csv  2,395 rows  ->  businesses.csv   (one table: category column)
+  restaurants_cafes.csv  2,395 rows  ->  businesses.csv   (one table: category, area and town columns)
   other_shops.csv        1,024 rows  ->
+  block_areas.csv          264 rows  ->  (area and town of each block, joined to the businesses)
   land_use.csv           1,120 rows  ->  land_use.csv
   population_by_governorate.csv 320  ->  population.csv
 """
@@ -41,6 +42,8 @@ def label(s):
 
 
 def businesses(log):
+    # Our own lookup (source D5): the published location data gives a block number, people ask by area name.
+    areas = {int(r["block"]): r for r in read("block_areas")}
     rows = []
     for source in ("restaurants_cafes", "other_shops"):
         raw = read(source)
@@ -54,6 +57,8 @@ def businesses(log):
                 label(r["governorate"]),
                 round(float(r["x_longitude"]), 6),
                 round(float(r["y_latitude"]), 6),
+                areas[int(float(r["block"]))]["area"],        # a block missing from the lookup stops the build
+                areas[int(float(r["block"]))]["town"],
             ])
         log.append(f"- `{source}.csv`: {len(raw):,} rows read, {len(raw):,} kept.")
     # One exact duplicate exists (same name, block and coordinates). Kept: units in one mall
@@ -70,9 +75,16 @@ def businesses(log):
     log.append("- Labels: governorate and subtype converted from UPPERCASE to Title Case "
                "(e.g. `CAPITAL` -> `Capital`, `COFFEE SHOPS` -> `Coffee Shops`) so they match the other datasets.")
     log.append("- `block` stored as a whole number (`346.0` -> `346`). No missing values in any column.")
+    unknown = sum(r[8] == "Area not confirmed" for r in rows)
+    basis = Counter(a["basis"] for a in areas.values())
+    log.append(f"- **Area names added:** `area` and `town` come from `sources/data/block_areas.csv` (source D5, {len(areas)} blocks, "
+               "each with its evidence). The datasets publish a block number only, while people ask about places such as "
+               "Riffa or Juffair. Basis: " + ", ".join(f"{k} {v}" for k, v in basis.most_common()) + ". "
+               f"{unknown} businesses are in blocks whose area could not be confirmed: they are labelled "
+               "`Area not confirmed` and never counted for a named area. Residents and land use stay at governorate level.")
     log.append("- **Limitation:** this is a registration snapshot (portal modified 2026-04-28). It has no "
                "opening or closing dates, so it may include businesses that have since closed.")
-    write("businesses", ["id", "name", "category", "subtype", "block", "governorate", "lon", "lat"], rows)
+    write("businesses", ["id", "name", "category", "subtype", "block", "governorate", "lon", "lat", "area", "town"], rows)
     return rows
 
 
