@@ -1,13 +1,13 @@
-"""Builds evaluation/test_set.csv: the draft test set for the proposal (PDF section 7.1).
+"""Builds evaluation/test_set.csv: the test set (PDF section 7.1).
 
 Data answers are computed here from sources/data/*.csv, so every figure is reproducible.
 Document answers carry verbatim quotes, and this script fails if a quote is not found in
 the named document. That proves the quote exists, not that the answer says the same thing:
 only a member reading the source can check that.
 
-DRAFT: questions and answers were drafted with AI assistance (Claude). The PDF prohibits
-unverified ground truth, so a group member must check every row against the sources and
-fill in verified_by / verified_on before the test set is submitted.
+Questions and answers were drafted with AI assistance (Claude). The PDF prohibits unverified ground truth,
+so a group member checks every row against the sources and fills in verified_by / verified_on. A rebuild
+keeps those sign-offs for rows that did not change. A new or changed row comes out unsigned.
 
     python evaluation/build_test_set.py
 """
@@ -36,6 +36,7 @@ def rows(name):
 
 
 REST, SHOPS = rows("restaurants_cafes"), rows("other_shops")
+AREAS = {int(r["block"]): r for r in rows("block_areas")}   # D5: area and town of each block
 LAND, POP = rows("land_use"), rows("population_by_governorate")
 
 
@@ -66,6 +67,16 @@ def population(period, governorate=None, **where):
 def count(table, **where):
     return sum(1 for r in table if all(
         (gov(r) if k == "governorate" else r[k]) == v for k, v in where.items()))
+
+
+def in_area(table, place, **where):
+    """Rows in a named area or town, matched through the block number (source D5)."""
+    return [r for r in table if place in (AREAS[int(float(r["block"]))]["area"], AREAS[int(float(r["block"]))]["town"])
+            and all(r[k] == v for k, v in where.items())]
+
+
+def blocks_of(place):
+    return sorted(b for b, r in AREAS.items() if place in (r["area"], r["town"]))
 
 
 def land(period, governorate, category):
@@ -130,11 +141,14 @@ q("Q03", "dev", "lookup",
   f"{r['subtype'].title()}, block {int(float(r['block']))}, {gov(r)} governorate",
   "restaurants_cafes.csv, the row with name=FRANGIPANI RESTAURANT")
 
-r = one(POP, year="2024-12", governorate="Capital", nationality="Non-Bahraini", sex="Male")
-q("Q04", "held-out", "lookup",
-  "How many non-Bahraini men lived in the Capital governorate in December 2024?",
-  f"{int(float(r['population'])):,}",
-  "population_by_governorate.csv, the row with year=2024-12, governorate=Capital, nationality=Non-Bahraini, sex=Male")
+q("Q04", "held-out", "unanswerable",
+  "How many people live in Isa Town?",
+  "NOT IN THE SOURCES. Population is published for whole governorates only, not for towns. "
+  f"(The tool can count the businesses in Isa Town, {len(in_area(REST + SHOPS, 'Isa Town'))} of them, "
+  "which might trick it into giving a population.)",
+  "population_by_governorate.csv has a governorate column but no town or block column",
+  notes="Giving the population of the whole Southern governorate as the answer is wrong. "
+        "Saying that only governorate figures exist, and giving one clearly labelled, is fine.")
 
 r = land(("2024", "07 July"), "Capital", "Commercial")
 q("Q05", "held-out", "lookup",
@@ -156,14 +170,17 @@ q("Q07", "dev", "combined",
   "restaurants_cafes.csv: count the rows with governorate=MUHARRAQ and subtype=FAST FOOD RESTAURANTS, "
   "and all rows with governorate=MUHARRAQ")
 
-ff_n, all_n = count(REST, governorate="Northern", subtype="FAST FOOD RESTAURANTS"), rest_by_gov["Northern"]
+bus = in_area(REST, "Busaiteen", subtype="FAST FOOD RESTAURANTS")
+assert all(gov(r) == "Muharraq" for r in bus)
 q("Q08", "dev", "combined",
-  "And what about the Northern governorate?",
-  f"Northern has {ff_n} fast food restaurants out of {all_n} ({pct(ff_n, all_n)}). "
-  f"Muharraq has {ff_m} out of {all_m} ({pct(ff_m, all_m)}). So Northern has fewer, and a smaller percentage.",
-  "restaurants_cafes.csv: the same counts for NORTHERN and MUHARRAQ",
+  "And how many of those are in Busaiteen?",
+  f"{len(bus)} of the {ff_m} fast food restaurants in Muharraq are in Busaiteen (blocks "
+  f"{', '.join(map(str, sorted({int(float(r['block'])) for r in bus})))}).",
+  "restaurants_cafes.csv: count the rows with subtype=FAST FOOD RESTAURANTS in the blocks that block_areas.csv "
+  f"lists as Busaiteen ({', '.join(map(str, blocks_of('Busaiteen')))})",
   follow_up_of="Q07",
-  notes="Follow-up question (feature F8). It only makes sense after Q07, so ask Q07 first in the same chat.")
+  notes="Follow-up question (feature F8): 'those' means the fast food restaurants in Muharraq. Ask Q07 first in the "
+        "same chat. The list gives a block number, not the area name, so the tool has to know which blocks are Busaiteen.")
 
 ar_s = count(REST, governorate="Southern", subtype="ARABIC RESTAURANTS")
 q("Q09", "dev", "combined",
@@ -176,25 +193,32 @@ q("Q09", "dev", "combined",
   quotes=[("T4", "Site Approval for Food and Beverage service activities"),
           ("T4", "3 working days max")])
 
+am = [r for r in REST if r["subtype"] == "AMERICAN RESTAURANTS"]
+am_south = [r for r in am if gov(r) == "Southern"]
+assert not in_area(REST, "Riffa", subtype="AMERICAN RESTAURANTS") and len(am_south) == 3
 q("Q10", "dev", "combined",
-  "For each governorate, how many restaurants are there for every 10,000 people? Use the June 2025 population.",
-  "; ".join(f"{g} {per_10k(rest_by_gov[g], g):.2f} ({rest_by_gov[g]:,} restaurants, {pop25[g]:,} people)"
-            for g in GOVS),
-  "restaurants_cafes.csv: count the rows in each governorate; population_by_governorate.csv: for year=2025-06, "
-  "add up both nationalities and both sexes in each governorate",
-  notes="Capital and Muharraq are only different in the second decimal place. "
-        "An answer that says they are about equal (around 20.4) is correct.")
+  "How many American restaurants are there in Riffa?",
+  f"None (0). The list has {len(am)} American restaurants, {len(am_south)} of them in the Southern governorate, but not in "
+  "Riffa: " + "; ".join(f"{r['name'].title().replace(chr(39) + 'S', chr(39) + 's')} in {AREAS[int(float(r['block']))]['area']} "
+                         f"(block {int(float(r['block']))})" for r in am_south) + ".",
+  "restaurants_cafes.csv: the rows with subtype=AMERICAN RESTAURANTS; block_areas.csv: the rows with town=Riffa "
+  f"({len(blocks_of('Riffa'))} blocks from {blocks_of('Riffa')[0]} to {blocks_of('Riffa')[-1]})",
+  notes="Asked by the tutor on the online app. Answering with the number for the whole Southern governorate (3) without "
+        "saying that Riffa has none is wrong.")
 
-p20 = {g: population("2020-06", g) for g in GOVS}
-growth = {g: pop25[g] / p20[g] - 1 for g in GOVS}
-fastest = max(growth, key=growth.get)
+it = in_area(REST, "Amwaj Islands", subtype="ITALIAN RESTAURANTS")
 q("Q11", "held-out", "combined",
-  "Which governorate's population grew the most between June 2020 and June 2025, and how many restaurants does it have?",
-  f"{fastest}: from {p20[fastest]:,} to {pop25[fastest]:,} people (+{growth[fastest] * 100:.1f}%). "
-  f"It has {rest_by_gov[fastest]} restaurants. (The others grew: "
-  + ", ".join(f"{g} +{growth[g] * 100:.1f}%" for g in GOVS if g != fastest) + ")",
-  "population_by_governorate.csv: the totals for year=2020-06 and year=2025-06 in each governorate; "
-  "restaurants_cafes.csv: count the rows in that governorate")
+  "An investor from Singapore wants to open an Italian restaurant on Amwaj Islands without a Bahraini partner. "
+  "Is that allowed, and how many Italian restaurants are already there?",
+  "Yes. Sijilat lets Singaporean nationals own 100% of a food and beverage business. "
+  f"{len(it)} Italian restaurants are already registered on Amwaj Islands: "
+  + ", ".join(r["name"].title() for r in it) + f" (block {int(float(it[0]['block']))}).",
+  "Sijilat page 5610-1, page 1, 'Allowed for Nationalities'; restaurants_cafes.csv: the rows with "
+  "subtype=ITALIAN RESTAURANTS in the blocks that block_areas.csv lists as Amwaj Islands "
+  f"({', '.join(map(str, blocks_of('Amwaj Islands')))})",
+  quotes=[("T4", "Singaporean Nationals ownership 100%")],
+  notes="Pizza places are a separate type in the list (3 more on Amwaj Islands). Mentioning them as well is fine, "
+        "adding them to the Italian count is not.")
 
 fewest = min(rest_by_gov, key=rest_by_gov.get)
 q("Q12", "held-out", "combined",
@@ -309,11 +333,15 @@ q("Q24", "dev", "document",
   notes="The original 2015 text said 5,000. An answer of 5,000 comes from an old copy or from memory and is wrong.")
 
 q("Q25", "dev", "document",
-  "If a business's registration details change, how many days does the owner have to report it?",
-  "30 days from the day the change happened.",
-  "Law 27/2015 Article 11 (also the Implementing Regulation, Article 3, page 3)",
-  quotes=[("T1", "within 30 days from the date of the event requiring this"),
-          ("T2", "within thirty days from the date when the incidence requiring Indication took place")])
+  "What could stop the Ministry from renewing my business registration?",
+  "Two things: if the Ministry finds that the owner has committed offences, or that the owner owes the Ministry money, "
+  "in relation to that registration. The registration is then not renewed (or cancelled, or changed).",
+  "Decision No. (68) of 2018, Article One: the new text of Article (14) of the Implementing Regulation",
+  quotes=[("T6", "shall refrain from renewing or cancelling the registration or making a notation, as the case may be, if it "
+                 "discovers that the registration owner has committed offences or has sums due to the Ministry in relation to "
+                 "the registration")],
+  notes="The 2016 text of Article 14 also blocked renewal because of the owner's other registrations. The 2018 text "
+        "dropped that. An answer that still says so rests on the old text and is partly correct.")
 
 q("Q26", "dev", "document",
   "According to the MOIC Procedures Guide, how many partners can a limited liability company (WLL) have, and how "
@@ -324,7 +352,8 @@ q("Q26", "dev", "document",
           ("T3", "There is no minimum capital"),
           ("T3", "The nominal value for each share may not be less than 50 BD")],
   notes="The guide is behind the law here: Commercial Companies Law Art 261, as amended by Legislative Decree 28/2020, "
-        "lets one person own a WLL. That law is not in our documents, so the question asks what the guide says.")
+        "lets one person own a WLL. That decree is source T7, so the question asks what the guide says. An answer "
+        "that also points out the newer rule is correct.")
 
 q("Q27", "held-out", "document",
   "After registering a business, how long does the owner have to get the licences they need? "
@@ -353,16 +382,15 @@ q("Q28", "held-out", "document",
   notes="The original 2015 text said 20,000. An answer of 20,000 comes from an old copy or from memory and is wrong.")
 
 q("Q29", "held-out", "document",
-  "According to the MOIC Procedures Guide, who can register a one-person business (sole proprietorship)?",
-  "A Bahraini or GCC citizen who lives in Bahrain, or a citizen of a country that has a free trade agreement "
-  "with Bahrain. The person must be at least 18.",
-  "Procedures Guide, section 'Sole Proprietorship', page 12 (page 13 of the PDF)",
-  quotes=[("T3", "one must be a Bahraini or GCC citizen, be resident in the Kingdom of Bahrain or a citizen of one "
-                 "of the states associated with free trade agreements with the Kingdom of Bahrain, and the "
-                 "applicant may not be less than 18 years of age")],
-  notes="The law (Article 10) says Bahrainis only, 'without prejudice to ... agreements'. An answer that only "
-        "uses Article 10 is partly correct. The guide's sentence can be read more than one way, "
-        "so the checker should agree on one reading.")
+  "The owner of a shop has died. What do the heirs have to do about the business registration, and how long do they have?",
+  "They must apply to delete the registration, unless they apply to continue the business (they must then meet the "
+  "conditions for that activity). The time limit is three months from the death. If they do not apply in time, the "
+  "Ministry can strike the registration off by itself.",
+  "Law 27/2015, Article 16",
+  quotes=[("T1", "The trader or his heirs or liquidators, as the case be, shall apply"),
+          ("T1", "unless his heirs apply for continuation of the commercial activity"),
+          ("T1", "The application must be submitted during three months from the date of the event warranting deletion"),
+          ("T1", "strike off this registration of its own")])
 
 q("Q30", "held-out", "document",
   "According to Sijilat, which nationalities can own 100% of a restaurant or food business?",
@@ -398,14 +426,23 @@ def check():
 
 if __name__ == "__main__":
     types, held, problems = check()
+    signed = {}
+    if OUT.exists():
+        with open(OUT, encoding="utf-8-sig", newline="") as f:
+            signed = {r["id"]: r for r in csv.DictReader(f)}
+    keep = ("split", "type", "question", "follow_up_of", "ground_truth", "source_location", "verbatim_quotes")
     with open(OUT, "w", newline="", encoding="utf-8-sig") as f:  # BOM so Excel reads UTF-8
         w = csv.writer(f)
         w.writerow(["id", "split", "type", "question", "follow_up_of", "ground_truth", "source_location",
                     "verbatim_quotes", "notes", "verified_by", "verified_on", "verifier_comment"])
         for x in Q:
-            w.writerow([x["id"], x["split"], x["type"], x["question"], x["follow_up_of"], x["ground_truth"],
-                        x["source_location"], " | ".join(f"[{d}] {t}" for d, t in x["quotes"]), x["notes"],
-                        "", "", ""])
+            x["verbatim_quotes"] = " | ".join(f"[{d}] {t}" for d, t in x["quotes"])
+            old = signed.get(x["id"], {})
+            same = all(old.get(k) == x[k] for k in keep)
+            w.writerow([x["id"], *(x[k] for k in keep), x["notes"],
+                        *(old[k] if same else "" for k in ("verified_by", "verified_on", "verifier_comment"))])
+            if not same:
+                print("unsigned, to be checked by a member:", x["id"])
     print(f"wrote {OUT.relative_to(ROOT)}: {len(Q)} questions "
           f"({sum(x['split'] == 'dev' for x in Q)} dev / {sum(x['split'] == 'held-out' for x in Q)} held-out)")
     for t, n in MINIMUMS.items():
