@@ -9,7 +9,11 @@ started again: questions already answered without an error are skipped. It stops
 daily quota is used up, so run the same command again after midnight Pacific.
 
 The held-out questions (PDF 7.1) only run with --final, and --final refuses to start until every
-question has been checked and signed by a member (PDF 13).
+question has been checked and signed by a member (PDF 13). --unsigned-ok starts it anyway and names the
+unsigned questions: they must be checked before the results are used, and run again if their wording changes.
+
+The results files are public, so they leave out the text of the document passages (the publishers do not
+allow republishing). The passage ids are kept: retrieval.passage("T1-A27") gives the text back.
 """
 import argparse
 import csv
@@ -23,7 +27,7 @@ import pipeline  # noqa: E402
 
 TEST_SET = ROOT / "evaluation" / "test_set.csv"
 RESULTS = ROOT / "evaluation" / "results"
-# Requests per question: control and baseline send one. v1 and v2 use whatever the log has measured.
+# Requests per question: control and baseline send one. The tool versions use whatever the log has measured.
 ASSUMED_TOOL_REQUESTS = 3
 
 
@@ -37,10 +41,21 @@ def select(rows, final):
     return rows if final else [r for r in rows if r["split"] == "dev"]
 
 
-def require_verified(rows):
+def require_verified(rows, unsigned_ok=False):
     missing = [r["id"] for r in rows if not r["verified_by"].strip()]
-    if missing:
+    if missing and not unsigned_ok:
         sys.exit(f"--final refused: not yet verified by a member: {', '.join(missing)}")
+    if missing:
+        print(f"Not yet signed by a member, check before using the results: {', '.join(missing)}")
+
+
+def without_passage_text(record):
+    """The record as it may be published: passages keep their id, document, title and page, not their text."""
+    drop = lambda p: {k: v for k, v in p.items() if k != "text"}
+    calls = [c if c["name"] != "search_documents" else
+             {**c, "result": {**c["result"], "passages": [drop(p) for p in c["result"].get("passages", [])]}}
+             for c in record["tool_calls"]]
+    return {**record, "citations": [drop(c) for c in record["citations"]], "tool_calls": calls}
 
 
 def read_results(path):
@@ -68,17 +83,18 @@ def main():
     ap.add_argument("--mode", required=True, choices=pipeline.MODES)
     ap.add_argument("--final", action="store_true", help="include the held-out questions (final evaluation only)")
     ap.add_argument("--label", default="trial", help="results folder name, default: trial")
+    ap.add_argument("--unsigned-ok", action="store_true", help="run --final although some questions are not signed yet")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    if args.mode == "v2" and not pipeline.varied_setting()["changed"]:
-        sys.exit("v2 is not defined yet: set the change in config.json after the v1 failure analysis")
+    if args.mode in pipeline.VERSIONS[1:] and args.mode not in {v["version"] for v in pipeline.interventions()}:
+        sys.exit(f"{args.mode} is not defined yet: set its change in config.json after the failure analysis")
     if args.final and args.label == "trial":
         sys.exit("--final needs a --label such as final, so it cannot mix with trial results")
 
     rows = load_test_set()
     if args.final and not args.dry_run:
-        require_verified(rows)
+        require_verified(rows, args.unsigned_ok)
     todo_rows = select(rows, args.final)
     path = RESULTS / args.label / f"{args.mode}.jsonl"
     done = read_results(path)
@@ -114,7 +130,7 @@ def main():
             if record["quota_exhausted"]:
                 print(f"\nStopped at {row['id']}: {record['error']}\nRun the same command to continue.")
                 sys.exit(2)
-            out.write(json.dumps(record, ensure_ascii=False) + "\n")
+            out.write(json.dumps(without_passage_text(record), ensure_ascii=False) + "\n")
             out.flush()
             done[row["id"]] = record
             state = "ERROR " + record["error"] if record["error"] else f"{record['latency_s']} s, {record['requests']} req"

@@ -1,0 +1,17 @@
+{
+ "about": "The same fingerprints before the final run of v4. pipeline.py, tools.py and config.json have changed since frozen_files.json: v4 was added, count_businesses lists every group, and the self-check was corrected. EVALUATION_PLAN.md section 9 shows that this changes nothing for v1 to v3.",
+ "taken": "2026-12-14T19:21:12+00:00",
+ "files": {
+  "pipeline.py": "18667644b8ce4db07eb88ea6e8ca2346e45eb41ee18d1e27fd56c4291c71a497",
+  "tools.py": "4b5b45f3cb4eb74350958c52d728f40bdf7cc411cbe65a3bc93c9d3931b42074",
+  "retrieval.py": "ee02158ce2e22bf74232a4a3881fe889df4bd4308d12bc81372a28d75696443b",
+  "llm.py": "97c5282c415d9f200278fd85c8808005080410968f0df40b23fa14b027ef6c7b",
+  "config.json": "c31e8beb412c815234af7cf0f099799fd4014d897550ab6d6c68be553f137a9c",
+  "data/businesses.csv": "d1ffa077efc9ad042cf62650ef6cce881678029c75a8373319a51cda53e007fa",
+  "data/population.csv": "3cedaced76d228cf989fe434f606bd591e1d80e3587d349b53f4a0298a060dec",
+  "data/land_use.csv": "afa4f0abe22eb181d59074a78b1b6ac894b3c3bb946e0fdaa54cbce84b71eb7d",
+  "data/passage_vectors.json": "22c244ffc6a8767ee8686d2e53f19fefd1aa57a74f2017399f656a4d7d4408a8",
+  "sources/amendments.csv": "c0ad2af30cbb4a0c46944c5f0a67665e634ca4dd42173e7ae79e37dbd49906d1",
+  "evaluation/test_set.csv": "7615a0e1e9e3f7bebb9fe29693feb4937357a8027db2420fcf46dd95e79d057f"
+ }
+}

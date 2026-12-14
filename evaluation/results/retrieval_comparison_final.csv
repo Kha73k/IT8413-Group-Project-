@@ -1,0 +1,13 @@
+chunking,ranking,k,questions,quotes,quotes_found,quote_recall,questions_complete,question_recall,searches,searches_successful
+structure,bm25,2,12,31,21,0.677,7,0.583,78,33
+structure,bm25,4,12,31,23,0.742,9,0.75,78,39
+structure,bm25,6,12,31,23,0.742,9,0.75,78,45
+window,bm25,2,12,31,16,0.516,5,0.417,,
+window,bm25,4,12,31,19,0.613,6,0.5,,
+window,bm25,6,12,31,20,0.645,6,0.5,,
+structure,embeddings,2,12,31,25,0.806,8,0.667,78,61
+structure,embeddings,4,12,31,27,0.871,10,0.833,78,68
+structure,embeddings,6,12,31,27,0.871,10,0.833,78,70
+structure,both,2,12,31,22,0.71,7,0.583,78,46
+structure,both,4,12,31,28,0.903,10,0.833,78,52
+structure,both,6,12,31,28,0.903,10,0.833,78,55

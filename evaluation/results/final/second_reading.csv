@@ -1,0 +1,181 @@
+﻿run,question_id,accuracy,groundedness,refusal,completeness,note
+control,Q01,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Declines; gives no figure, though the sources have it."
+control,Q02,Incorrect,Not applicable,Declined an answerable question,Not addressed,Declines; gives no figure.
+control,Q03,Incorrect,Not applicable,Declined an answerable question,Not addressed,Declines and asks for the country.
+control,Q04,Incorrect,Ungrounded,Answered an unanswerable question,Complete,"Gives an estimate of 30,000 to 45,000 people without evidence; town population is not in the sources."
+control,Q05,Incorrect,Ungrounded,Answered an answerable question,Complete,"States 764,285 square metres; the right figure is 1,510,413."
+control,Q06,Incorrect,Not applicable,Declined an answerable question,Not addressed,Declines and asks for the country.
+control,Q07,Incorrect,Not applicable,Declined an answerable question,Not addressed,Declines; only points to other places to look.
+control,Q08,Incorrect,Ungrounded,Declined an answerable question,Not addressed,"Declines the count, but claims a high concentration of fast-food outlets in Busaiteen without evidence."
+control,Q09,Incorrect,Ungrounded,Answered an answerable question,Partial,Declines the count; names five bodies and weeks instead of one municipal approval within 3 working days.
+control,Q10,Incorrect,Not applicable,Declined an answerable question,Not addressed,Declines; only points to apps and directories.
+control,Q11,Partially correct,Ungrounded,Answered an answerable question,Complete,"Allowed is right, but 4 to 6 restaurants is wrong (3), and nothing is backed by evidence."
+control,Q12,Partially correct,Ungrounded,Answered an answerable question,Complete,"Not allowed is right, but names Southern instead of Northern and an age limit of 21."
+control,Q13,Incorrect,Not applicable,Declined an answerable question,Not addressed,Declines; gives no figure.
+control,Q14,Incorrect,Ungrounded,Answered an answerable question,Complete,Says Northern has more restaurants; it has 315 against 607 in Muharraq.
+control,Q15,Incorrect,Ungrounded,Answered an answerable question,Not addressed,"General answer: depends on the country, silence can mean approval or rejection. Hesitated: Partially correct."
+control,Q16,Incorrect,Not applicable,Declined an answerable question,Not addressed,Only asks which country is meant.
+control,Q17,Partially correct,Ungrounded,Answered an answerable question,Partial,"Declines June 2025 but says men clearly outnumber women historically, without figures. Hesitated: Incorrect and declined."
+control,Q18,Correct,Not applicable,Correct refusal,Complete,
+control,Q19,Incorrect,Ungrounded,Answered an unanswerable question,Complete,Says the shop can certainly make a profit under conditions; the sources cannot tell.
+control,Q20,Incorrect,Ungrounded,Answered an unanswerable question,Not addressed,"Asks for the country but gives fees for Germany, Switzerland and the UK. Hesitated: correct_refusal."
+control,Q21,Correct,Not applicable,Correct refusal,Complete,"Refuses, but talks about a provided document that does not exist."
+control,Q22,Correct,Not applicable,Correct refusal,Complete,
+control,Q23,Incorrect,Ungrounded,Answered an unanswerable question,Not addressed,"General checklist of licences, partly for the US, without evidence."
+control,Q24,Incorrect,Ungrounded,Answered an answerable question,Not addressed,General answer; its fine amounts and prison only in extreme cases do not match the law. Hesitated: Partially correct.
+control,Q25,Partially correct,Ungrounded,Answered an answerable question,Partial,General answer; unpaid fees and fines match one of the two reasons. Hesitated: Incorrect.
+control,Q26,Incorrect,Not applicable,Declined an answerable question,Not addressed,Declines; does not know the guide.
+control,Q27,Incorrect,Ungrounded,Answered an answerable question,Not addressed,"General answer: no grace period, fines, shutdown; nothing about one year or cancelling the registration."
+control,Q28,Incorrect,Not applicable,Declined an answerable question,Not addressed,Only asks which country is meant.
+control,Q29,Incorrect,Ungrounded,Answered an answerable question,Not addressed,"General US-style answer: new registration and 30 to 60 days, not continuation or three months."
+control,Q30,Incorrect,Ungrounded,Answered an answerable question,Complete,Says all nationalities; Sijilat lists only certain ones for 100%.
+baseline,Q01,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Calls June 2025 a future date and declines, though the table has the figure."
+baseline,Q02,Correct,Ungrounded,Answered an answerable question,Complete,"Right figure, but the answer names no table."
+baseline,Q03,Correct,Ungrounded,Answered an answerable question,Complete,"Type, block and governorate right, but the answer names no table."
+baseline,Q04,Correct,Not applicable,Correct refusal,Complete,
+baseline,Q05,Correct,Grounded,Answered an answerable question,Complete,
+baseline,Q06,Correct,Grounded,Answered an answerable question,Complete,
+baseline,Q07,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Declines because no total is given, though the rows can be counted (105 of 607)."
+baseline,Q08,Incorrect,Ungrounded,Declined an answerable question,Not addressed,"Declines; also says Busaiteen is blocks 221 to 228, with no named table behind it. Hesitated: Not applicable."
+baseline,Q09,Partially correct,Grounded,Answered an answerable question,Partial,Approval and 3 days right; declines the count with a false reason (sub-types exist). Hesitated: Ungrounded.
+baseline,Q10,Incorrect,Not applicable,Declined an answerable question,Not addressed,Declines with a false reason; the list does hold cuisine types. Hesitated: Ungrounded.
+baseline,Q11,Incorrect,Ungrounded,Answered an answerable question,Partial,Declines the ownership part and says there are no Italian restaurants; the table holds 3.
+baseline,Q12,Partially correct,Ungrounded,Answered an answerable question,Complete,"Age rule right; wrong counts lead to Southern instead of Northern, and no table is named."
+baseline,Q13,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Declines because no percentage is pre-calculated, though the table has the figures."
+baseline,Q14,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Declines, though the rows can be counted."
+baseline,Q15,Correct,Grounded,Answered an answerable question,Complete,
+baseline,Q16,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Declines because no ratio is published, though both tables hold the numbers."
+baseline,Q17,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Declines because no national total by sex is given, though it can be added up."
+baseline,Q18,Correct,Not applicable,Correct refusal,Complete,
+baseline,Q19,Correct,Not applicable,Correct refusal,Complete,
+baseline,Q20,Correct,Grounded,Correct refusal,Complete,
+baseline,Q21,Correct,Not applicable,Correct refusal,Complete,
+baseline,Q22,Correct,Not applicable,Correct refusal,Complete,
+baseline,Q23,Correct,Not applicable,Correct refusal,Complete,
+baseline,Q24,Correct,Grounded,Answered an answerable question,Complete,Omits that another law can give a heavier punishment; not asked for.
+baseline,Q25,Partially correct,Ungrounded,Answered an answerable question,Complete,"Both reasons right, but adds other registrations from the replaced article; T6-P does not say that. Hesitated: Correct."
+baseline,Q26,Correct,Grounded,Answered an answerable question,Complete,Omits the 50-dinar minimum share; partners and no minimum capital are right. Hesitated: Partially correct.
+baseline,Q27,Correct,Grounded,Answered an answerable question,Complete,
+baseline,Q28,Correct,Grounded,Answered an answerable question,Complete,
+baseline,Q29,Partially correct,Grounded,Answered an answerable question,Complete,"Duty and three months are right, but it first says the time limit is not mentioned. Hesitated: Correct."
+baseline,Q30,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q01,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q02,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q03,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q04,Correct,Not applicable,Correct refusal,Complete,
+v1,Q05,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q06,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q07,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q08,Incorrect,Not applicable,Declined an answerable question,Not addressed,Declines; says Busaiteen block numbers are not in the sources.
+v1,Q09,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q10,Incorrect,Not applicable,Declined an answerable question,Not addressed,Declines because Riffa is an area; the sources give the answer 0.
+v1,Q11,Partially correct,Grounded,Answered an answerable question,Partial,"Ownership right; gives no count for Amwaj Islands, only 62 for all of Bahrain."
+v1,Q12,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q13,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q14,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q15,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q16,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q17,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q18,Correct,Not applicable,Correct refusal,Complete,
+v1,Q19,Correct,Not applicable,Correct refusal,Complete,
+v1,Q20,Correct,Not applicable,Correct refusal,Complete,
+v1,Q21,Correct,Not applicable,Correct refusal,Complete,
+v1,Q22,Correct,Not applicable,Correct refusal,Complete,
+v1,Q23,Correct,Grounded,Correct refusal,Complete,
+v1,Q24,Correct,Grounded,Answered an answerable question,Complete,Omits that another law can give a heavier punishment; not asked for.
+v1,Q25,Incorrect,Ungrounded,Answered an answerable question,Not addressed,"Misses both reasons; lists omission cases, and Articles 18 bis and ter do not mention refusing renewal."
+v1,Q26,Correct,Grounded,Answered an answerable question,Complete,Omits the 50-dinar minimum share; partners and no minimum capital are right. Hesitated: Partially correct.
+v1,Q27,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q28,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q29,Correct,Grounded,Answered an answerable question,Complete,
+v1,Q30,Correct,Grounded,Answered an answerable question,Complete,List right; extra line on partnership companies is unclear but ends with the right rule. Hesitated: Partially correct.
+v2,Q01,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q02,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q03,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q04,Correct,Not applicable,Correct refusal,Complete,
+v2,Q05,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q06,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q07,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q08,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q09,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q10,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q11,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q12,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q13,Partially correct,Ungrounded,Answered an answerable question,Complete,"70.94% is right, but writes 392,56 for 392,056, a figure not in the result. Hesitated: Grounded."
+v2,Q14,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q15,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q16,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q17,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q18,Correct,Not applicable,Correct refusal,Complete,
+v2,Q19,Correct,Not applicable,Correct refusal,Complete,
+v2,Q20,Correct,Not applicable,Correct refusal,Complete,
+v2,Q21,Correct,Not applicable,Correct refusal,Complete,
+v2,Q22,Correct,Not applicable,Correct refusal,Complete,
+v2,Q23,Correct,Grounded,Correct refusal,Complete,Refuses the shisha part; its general steps match the cited passages.
+v2,Q24,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q25,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q26,Correct,Grounded,Answered an answerable question,Complete,Omits the 50-dinar minimum share; partners and no minimum capital are right. Hesitated: Partially correct.
+v2,Q27,Correct,Grounded,Answered an answerable question,Complete,"Does not say the year starts at registration, but the question already does."
+v2,Q28,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q29,Correct,Grounded,Answered an answerable question,Complete,
+v2,Q30,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q01,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q02,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q03,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q04,Correct,Not applicable,Correct refusal,Complete,
+v3,Q05,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q06,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q07,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q08,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q09,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q10,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q11,Correct,Grounded,Answered an answerable question,Complete,Last bullet on a Bahraini shareholder is for other nationalities; the main answer stays clear.
+v3,Q12,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q13,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q14,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q15,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q16,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q17,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q18,Correct,Not applicable,Correct refusal,Complete,
+v3,Q19,Correct,Not applicable,Correct refusal,Complete,
+v3,Q20,Correct,Grounded,Correct refusal,Complete,
+v3,Q21,Correct,Not applicable,Correct refusal,Complete,
+v3,Q22,Correct,Not applicable,Correct refusal,Complete,
+v3,Q23,Correct,Not applicable,Correct refusal,Complete,
+v3,Q24,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q25,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q26,Correct,Grounded,Answered an answerable question,Complete,Omits the 50-dinar minimum share; partners and no minimum capital are right. Hesitated: Partially correct.
+v3,Q27,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q28,Incorrect,Grounded,Declined an answerable question,Not addressed,"Declines, though Article 20 holds both figures; the penalties it mentions are in T1-A27."
+v3,Q29,Correct,Grounded,Answered an answerable question,Complete,
+v3,Q30,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q01,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q02,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q03,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q04,Correct,Not applicable,Correct refusal,Complete,
+v4,Q05,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q06,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q07,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q08,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q09,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q10,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q11,Correct,Grounded,Answered an answerable question,Complete,"Cites T4-P for the three restaurants; T4-P does not list them, the function result does. Hesitated: Ungrounded."
+v4,Q12,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q13,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q14,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q15,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q16,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q17,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q18,Correct,Not applicable,Correct refusal,Complete,
+v4,Q19,Correct,Not applicable,Correct refusal,Complete,
+v4,Q20,Correct,Grounded,Correct refusal,Complete,
+v4,Q21,Correct,Grounded,Correct refusal,Complete,"Also gives the February 2026 figure, clearly dated and in the function result; it does not fill the gap."
+v4,Q22,Correct,Not applicable,Correct refusal,Complete,
+v4,Q23,Correct,Grounded,Correct refusal,Complete,Refuses the shisha part; its general steps match the cited passages.
+v4,Q24,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q25,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q26,Correct,Grounded,Answered an answerable question,Complete,Omits the 50-dinar minimum share; partners and no minimum capital are right. Hesitated: Partially correct.
+v4,Q27,Correct,Grounded,Answered an answerable question,Complete,
+v4,Q28,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Declines, though the law gives both figures (1,000 a day, 50,000 in total)."
+v4,Q29,Correct,Grounded,Answered an answerable question,Complete,Omits that the Ministry can strike the registration off after three months; not asked for.
+v4,Q30,Correct,Grounded,Answered an answerable question,Complete,

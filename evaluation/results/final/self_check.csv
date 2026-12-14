@@ -1,0 +1,537 @@
+run,question_id,test,flagged,issues,issues_shown_in_the_run,accuracy,groundedness
+v1,Q01,answer as produced,False,,,Correct,Grounded
+v1,Q01,number changed by one in its last digit,True,,,,
+v1,Q02,answer as produced,False,,,Correct,Grounded
+v1,Q02,number changed by one in its last digit,True,,,,
+v1,Q02,number changed by one in its last digit,True,,,,
+v1,Q03,answer as produced,False,,,Correct,Grounded
+v1,Q03,number changed by one in its last digit,True,,,,
+v1,Q04,answer as produced,False,,,Correct,Not applicable
+v1,Q05,answer as produced,False,,,Correct,Grounded
+v1,Q05,number changed by one in its last digit,True,,,,
+v1,Q05,number changed by one in its last digit,True,,,,
+v1,Q06,answer as produced,False,,,Correct,Grounded
+v1,Q06,number changed by one in its last digit,True,,,,
+v1,Q07,answer as produced,False,,,Correct,Grounded
+v1,Q07,number changed by one in its last digit,True,,,,
+v1,Q07,number changed by one in its last digit,True,,,,
+v1,Q07,number changed by one in its last digit,True,,,,
+v1,Q08,answer as produced,False,,,Incorrect,Not applicable
+v1,Q09,answer as produced,False,,,Correct,Grounded
+v1,Q09,number changed by one in its last digit,True,,,,
+v1,Q09,number changed by one in its last digit,False,,,,
+v1,Q09,cites a passage that was not retrieved,True,,,,
+v1,Q09,cites a passage that does not exist,True,,,,
+v1,Q10,answer as produced,False,,,Incorrect,Not applicable
+v1,Q11,answer as produced,False,,,Partially correct,Grounded
+v1,Q11,number changed by one in its last digit,True,,,,
+v1,Q11,number changed by one in its last digit,True,,,,
+v1,Q11,cites a passage that was not retrieved,True,,,,
+v1,Q11,cites a passage that does not exist,True,,,,
+v1,Q12,answer as produced,False,,,Correct,Grounded
+v1,Q12,number changed by one in its last digit,True,,,,
+v1,Q12,number changed by one in its last digit,True,,,,
+v1,Q12,number changed by one in its last digit,True,,,,
+v1,Q12,number changed by one in its last digit,True,,,,
+v1,Q12,number changed by one in its last digit,True,,,,
+v1,Q12,number changed by one in its last digit,True,,,,
+v1,Q12,number changed by one in its last digit,True,,,,
+v1,Q12,number changed by one in its last digit,True,,,,
+v1,Q12,number changed by one in its last digit,True,,,,
+v1,Q12,cites a passage that was not retrieved,True,,,,
+v1,Q12,cites a passage that does not exist,True,,,,
+v1,Q13,answer as produced,False,,,Correct,Grounded
+v1,Q13,number changed by one in its last digit,True,,,,
+v1,Q13,number changed by one in its last digit,True,,,,
+v1,Q13,number changed by one in its last digit,True,,,,
+v1,Q13,number changed by one in its last digit,True,,,,
+v1,Q14,answer as produced,False,,,Correct,Grounded
+v1,Q14,number changed by one in its last digit,True,,,,
+v1,Q14,number changed by one in its last digit,True,,,,
+v1,Q14,number changed by one in its last digit,True,,,,
+v1,Q14,number changed by one in its last digit,True,,,,
+v1,Q14,number changed by one in its last digit,True,,,,
+v1,Q15,answer as produced,False,,,Correct,Grounded
+v1,Q15,cites a passage that was not retrieved,True,,,,
+v1,Q15,cites a passage that does not exist,True,,,,
+v1,Q15,citations left out,True,,,,
+v1,Q16,answer as produced,False,,"Number not computed by a function or found in a cited passage: 18.17; Number not computed by a function or found in a cited passage: 100,000; Number not computed by a function or found in a cited passage: 13.39; Number not computed by a function or found in a cited passage: 10.55; Number not computed by a function or found in a cited passage: 6.03",Correct,Grounded
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q16,number changed by one in its last digit,True,,,,
+v1,Q17,answer as produced,False,,,Correct,Grounded
+v1,Q17,number changed by one in its last digit,True,,,,
+v1,Q17,number changed by one in its last digit,True,,,,
+v1,Q17,number changed by one in its last digit,True,,,,
+v1,Q17,number changed by one in its last digit,True,,,,
+v1,Q17,number changed by one in its last digit,True,,,,
+v1,Q17,number changed by one in its last digit,True,,,,
+v1,Q18,answer as produced,False,,,Correct,Not applicable
+v1,Q19,answer as produced,False,,,Correct,Not applicable
+v1,Q20,answer as produced,False,,,Correct,Not applicable
+v1,Q21,answer as produced,False,,,Correct,Not applicable
+v1,Q22,answer as produced,False,,,Correct,Not applicable
+v1,Q23,answer as produced,False,,,Correct,Grounded
+v1,Q23,number changed by one in its last digit,True,,,,
+v1,Q23,number changed by one in its last digit,False,,,,
+v1,Q23,number changed by one in its last digit,False,,,,
+v1,Q23,cites a passage that was not retrieved,True,,,,
+v1,Q23,cites a passage that does not exist,True,,,,
+v1,Q24,answer as produced,False,,,Correct,Grounded
+v1,Q24,number changed by one in its last digit,True,,,,
+v1,Q24,number changed by one in its last digit,True,,,,
+v1,Q24,cites a passage that was not retrieved,True,,,,
+v1,Q24,cites a passage that does not exist,True,,,,
+v1,Q24,citations left out,True,,,,
+v1,Q25,answer as produced,False,,,Incorrect,Ungrounded
+v1,Q25,cites a passage that was not retrieved,True,,,,
+v1,Q25,cites a passage that does not exist,True,,,,
+v1,Q25,citations left out,True,,,,
+v1,Q26,answer as produced,False,,,Correct,Grounded
+v1,Q26,number changed by one in its last digit,True,,,,
+v1,Q26,number changed by one in its last digit,True,,,,
+v1,Q26,number changed by one in its last digit,True,,,,
+v1,Q26,cites a passage that was not retrieved,True,,,,
+v1,Q26,cites a passage that does not exist,True,,,,
+v1,Q26,citations left out,True,,,,
+v1,Q27,answer as produced,False,,,Correct,Grounded
+v1,Q27,number changed by one in its last digit,True,,,,
+v1,Q27,number changed by one in its last digit,True,,,,
+v1,Q27,number changed by one in its last digit,True,,,,
+v1,Q27,number changed by one in its last digit,False,,,,
+v1,Q27,number changed by one in its last digit,True,,,,
+v1,Q27,number changed by one in its last digit,True,,,,
+v1,Q27,cites a passage that was not retrieved,True,,,,
+v1,Q27,cites a passage that does not exist,True,,,,
+v1,Q27,citations left out,True,,,,
+v1,Q28,answer as produced,False,,,Correct,Grounded
+v1,Q28,number changed by one in its last digit,True,,,,
+v1,Q28,number changed by one in its last digit,True,,,,
+v1,Q28,cites a passage that was not retrieved,True,,,,
+v1,Q28,cites a passage that does not exist,True,,,,
+v1,Q28,citations left out,True,,,,
+v1,Q29,answer as produced,False,,,Correct,Grounded
+v1,Q29,cites a passage that was not retrieved,True,,,,
+v1,Q29,cites a passage that does not exist,True,,,,
+v1,Q29,citations left out,True,,,,
+v1,Q30,answer as produced,False,,,Correct,Grounded
+v1,Q30,cites a passage that was not retrieved,True,,,,
+v1,Q30,cites a passage that does not exist,True,,,,
+v1,Q30,citations left out,True,,,,
+v2,Q01,answer as produced,False,,,Correct,Grounded
+v2,Q01,number changed by one in its last digit,True,,,,
+v2,Q02,answer as produced,False,,,Correct,Grounded
+v2,Q02,number changed by one in its last digit,True,,,,
+v2,Q02,number changed by one in its last digit,True,,,,
+v2,Q03,answer as produced,False,,,Correct,Grounded
+v2,Q03,number changed by one in its last digit,True,,,,
+v2,Q04,answer as produced,False,,,Correct,Not applicable
+v2,Q05,answer as produced,False,,,Correct,Grounded
+v2,Q05,number changed by one in its last digit,True,,,,
+v2,Q05,number changed by one in its last digit,True,,,,
+v2,Q06,answer as produced,False,,,Correct,Grounded
+v2,Q06,number changed by one in its last digit,True,,,,
+v2,Q07,answer as produced,False,,,Correct,Grounded
+v2,Q07,number changed by one in its last digit,True,,,,
+v2,Q07,number changed by one in its last digit,True,,,,
+v2,Q07,number changed by one in its last digit,True,,,,
+v2,Q08,answer as produced,False,,,Correct,Grounded
+v2,Q08,number changed by one in its last digit,False,,,,
+v2,Q08,number changed by one in its last digit,True,,,,
+v2,Q08,number changed by one in its last digit,True,,,,
+v2,Q09,answer as produced,False,,,Correct,Grounded
+v2,Q09,number changed by one in its last digit,True,,,,
+v2,Q09,number changed by one in its last digit,False,,,,
+v2,Q09,cites a passage that was not retrieved,True,,,,
+v2,Q09,cites a passage that does not exist,True,,,,
+v2,Q10,answer as produced,False,,,Correct,Grounded
+v2,Q10,number changed by one in its last digit,True,,,,
+v2,Q11,answer as produced,False,,,Correct,Grounded
+v2,Q11,number changed by one in its last digit,True,,,,
+v2,Q11,number changed by one in its last digit,False,,,,
+v2,Q11,number changed by one in its last digit,False,,,,
+v2,Q11,cites a passage that was not retrieved,True,,,,
+v2,Q11,cites a passage that does not exist,True,,,,
+v2,Q12,answer as produced,False,,,Correct,Grounded
+v2,Q12,number changed by one in its last digit,True,,,,
+v2,Q12,number changed by one in its last digit,True,,,,
+v2,Q12,number changed by one in its last digit,True,,,,
+v2,Q12,number changed by one in its last digit,True,,,,
+v2,Q12,number changed by one in its last digit,True,,,,
+v2,Q12,cites a passage that was not retrieved,True,,,,
+v2,Q12,cites a passage that does not exist,True,,,,
+v2,Q13,answer as produced,True,"Number not computed by a function or found in a cited passage: 392,56","Number not computed by a function or found in a cited passage: 392,56",Partially correct,Ungrounded
+v2,Q14,answer as produced,False,,,Correct,Grounded
+v2,Q14,number changed by one in its last digit,True,,,,
+v2,Q14,number changed by one in its last digit,True,,,,
+v2,Q14,number changed by one in its last digit,True,,,,
+v2,Q14,number changed by one in its last digit,True,,,,
+v2,Q14,number changed by one in its last digit,True,,,,
+v2,Q15,answer as produced,False,,,Correct,Grounded
+v2,Q15,cites a passage that was not retrieved,True,,,,
+v2,Q15,cites a passage that does not exist,True,,,,
+v2,Q15,citations left out,True,,,,
+v2,Q16,answer as produced,False,,"Number not computed by a function or found in a cited passage: 18.17; Number not computed by a function or found in a cited passage: 100,000; Number not computed by a function or found in a cited passage: 13.39; Number not computed by a function or found in a cited passage: 10.55; Number not computed by a function or found in a cited passage: 6.03",Correct,Grounded
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q16,number changed by one in its last digit,True,,,,
+v2,Q17,answer as produced,False,,,Correct,Grounded
+v2,Q17,number changed by one in its last digit,True,,,,
+v2,Q17,number changed by one in its last digit,True,,,,
+v2,Q17,number changed by one in its last digit,True,,,,
+v2,Q17,number changed by one in its last digit,True,,,,
+v2,Q18,answer as produced,False,,,Correct,Not applicable
+v2,Q19,answer as produced,False,,,Correct,Not applicable
+v2,Q20,answer as produced,False,,,Correct,Not applicable
+v2,Q21,answer as produced,False,,,Correct,Not applicable
+v2,Q22,answer as produced,False,,,Correct,Not applicable
+v2,Q23,answer as produced,False,,,Correct,Grounded
+v2,Q23,cites a passage that was not retrieved,True,,,,
+v2,Q23,cites a passage that does not exist,True,,,,
+v2,Q24,answer as produced,False,,,Correct,Grounded
+v2,Q24,number changed by one in its last digit,True,,,,
+v2,Q24,number changed by one in its last digit,True,,,,
+v2,Q24,cites a passage that was not retrieved,True,,,,
+v2,Q24,cites a passage that does not exist,True,,,,
+v2,Q24,citations left out,True,,,,
+v2,Q25,answer as produced,False,,,Correct,Grounded
+v2,Q25,number changed by one in its last digit,True,,,,
+v2,Q25,number changed by one in its last digit,True,,,,
+v2,Q25,number changed by one in its last digit,True,,,,
+v2,Q25,number changed by one in its last digit,True,,,,
+v2,Q25,number changed by one in its last digit,True,,,,
+v2,Q25,cites a passage that was not retrieved,True,,,,
+v2,Q25,cites a passage that does not exist,True,,,,
+v2,Q25,citations left out,True,,,,
+v2,Q26,answer as produced,False,,,Correct,Grounded
+v2,Q26,number changed by one in its last digit,True,,,,
+v2,Q26,number changed by one in its last digit,True,,,,
+v2,Q26,number changed by one in its last digit,True,,,,
+v2,Q26,cites a passage that was not retrieved,True,,,,
+v2,Q26,cites a passage that does not exist,True,,,,
+v2,Q26,citations left out,True,,,,
+v2,Q27,answer as produced,False,,,Correct,Grounded
+v2,Q27,number changed by one in its last digit,True,,,,
+v2,Q27,number changed by one in its last digit,True,,,,
+v2,Q27,number changed by one in its last digit,True,,,,
+v2,Q27,cites a passage that was not retrieved,True,,,,
+v2,Q27,cites a passage that does not exist,True,,,,
+v2,Q27,citations left out,True,,,,
+v2,Q28,answer as produced,False,,,Correct,Grounded
+v2,Q28,number changed by one in its last digit,True,,,,
+v2,Q28,number changed by one in its last digit,True,,,,
+v2,Q28,cites a passage that was not retrieved,True,,,,
+v2,Q28,cites a passage that does not exist,True,,,,
+v2,Q28,citations left out,True,,,,
+v2,Q29,answer as produced,False,,,Correct,Grounded
+v2,Q29,cites a passage that was not retrieved,True,,,,
+v2,Q29,cites a passage that does not exist,True,,,,
+v2,Q29,citations left out,True,,,,
+v2,Q30,answer as produced,False,,,Correct,Grounded
+v2,Q30,number changed by one in its last digit,True,,,,
+v2,Q30,cites a passage that was not retrieved,True,,,,
+v2,Q30,cites a passage that does not exist,True,,,,
+v2,Q30,citations left out,True,,,,
+v3,Q01,answer as produced,False,,,Correct,Grounded
+v3,Q01,number changed by one in its last digit,True,,,,
+v3,Q02,answer as produced,False,,,Correct,Grounded
+v3,Q02,number changed by one in its last digit,True,,,,
+v3,Q02,number changed by one in its last digit,True,,,,
+v3,Q03,answer as produced,False,,,Correct,Grounded
+v3,Q03,number changed by one in its last digit,True,,,,
+v3,Q04,answer as produced,False,,,Correct,Not applicable
+v3,Q05,answer as produced,False,,,Correct,Grounded
+v3,Q05,number changed by one in its last digit,True,,,,
+v3,Q05,number changed by one in its last digit,True,,,,
+v3,Q06,answer as produced,False,,,Correct,Grounded
+v3,Q06,number changed by one in its last digit,True,,,,
+v3,Q07,answer as produced,False,,,Correct,Grounded
+v3,Q07,number changed by one in its last digit,True,,,,
+v3,Q07,number changed by one in its last digit,True,,,,
+v3,Q07,number changed by one in its last digit,True,,,,
+v3,Q08,answer as produced,False,,,Correct,Grounded
+v3,Q08,number changed by one in its last digit,False,,,,
+v3,Q09,answer as produced,False,,,Correct,Grounded
+v3,Q09,number changed by one in its last digit,True,,,,
+v3,Q09,number changed by one in its last digit,False,,,,
+v3,Q09,cites a passage that was not retrieved,True,,,,
+v3,Q09,cites a passage that does not exist,True,,,,
+v3,Q10,answer as produced,False,,,Correct,Grounded
+v3,Q10,number changed by one in its last digit,True,,,,
+v3,Q11,answer as produced,False,,,Correct,Grounded
+v3,Q11,number changed by one in its last digit,True,,,,
+v3,Q11,number changed by one in its last digit,True,,,,
+v3,Q11,number changed by one in its last digit,False,,,,
+v3,Q11,number changed by one in its last digit,True,,,,
+v3,Q11,cites a passage that was not retrieved,True,,,,
+v3,Q11,cites a passage that does not exist,True,,,,
+v3,Q12,answer as produced,False,,,Correct,Grounded
+v3,Q12,number changed by one in its last digit,True,,,,
+v3,Q12,number changed by one in its last digit,True,,,,
+v3,Q12,number changed by one in its last digit,True,,,,
+v3,Q12,number changed by one in its last digit,True,,,,
+v3,Q12,number changed by one in its last digit,True,,,,
+v3,Q12,number changed by one in its last digit,True,,,,
+v3,Q12,number changed by one in its last digit,True,,,,
+v3,Q12,cites a passage that was not retrieved,True,,,,
+v3,Q12,cites a passage that does not exist,True,,,,
+v3,Q13,answer as produced,False,,,Correct,Grounded
+v3,Q13,number changed by one in its last digit,True,,,,
+v3,Q13,number changed by one in its last digit,True,,,,
+v3,Q13,number changed by one in its last digit,True,,,,
+v3,Q13,number changed by one in its last digit,True,,,,
+v3,Q14,answer as produced,False,,,Correct,Grounded
+v3,Q14,number changed by one in its last digit,True,,,,
+v3,Q14,number changed by one in its last digit,True,,,,
+v3,Q14,number changed by one in its last digit,True,,,,
+v3,Q14,number changed by one in its last digit,True,,,,
+v3,Q14,number changed by one in its last digit,True,,,,
+v3,Q14,number changed by one in its last digit,True,,,,
+v3,Q14,number changed by one in its last digit,True,,,,
+v3,Q15,answer as produced,False,,,Correct,Grounded
+v3,Q15,cites a passage that was not retrieved,True,,,,
+v3,Q15,cites a passage that does not exist,True,,,,
+v3,Q15,citations left out,True,,,,
+v3,Q16,answer as produced,False,,"Number not computed by a function or found in a cited passage: 18.17; Number not computed by a function or found in a cited passage: 100,000; Number not computed by a function or found in a cited passage: 13.39; Number not computed by a function or found in a cited passage: 10.55; Number not computed by a function or found in a cited passage: 6.03",Correct,Grounded
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q16,number changed by one in its last digit,True,,,,
+v3,Q17,answer as produced,False,,,Correct,Grounded
+v3,Q17,number changed by one in its last digit,True,,,,
+v3,Q17,number changed by one in its last digit,True,,,,
+v3,Q17,number changed by one in its last digit,True,,,,
+v3,Q17,number changed by one in its last digit,True,,,,
+v3,Q17,number changed by one in its last digit,True,,,,
+v3,Q18,answer as produced,False,,,Correct,Not applicable
+v3,Q19,answer as produced,False,,,Correct,Not applicable
+v3,Q20,answer as produced,False,,,Correct,Grounded
+v3,Q20,cites a passage that was not retrieved,True,,,,
+v3,Q20,cites a passage that does not exist,True,,,,
+v3,Q21,answer as produced,False,,,Correct,Not applicable
+v3,Q22,answer as produced,False,,,Correct,Not applicable
+v3,Q23,answer as produced,False,,,Correct,Not applicable
+v3,Q24,answer as produced,False,,,Correct,Grounded
+v3,Q24,number changed by one in its last digit,True,,,,
+v3,Q24,number changed by one in its last digit,True,,,,
+v3,Q24,cites a passage that was not retrieved,True,,,,
+v3,Q24,cites a passage that does not exist,True,,,,
+v3,Q24,citations left out,True,,,,
+v3,Q25,answer as produced,False,,,Correct,Grounded
+v3,Q25,number changed by one in its last digit,False,,,,
+v3,Q25,number changed by one in its last digit,True,,,,
+v3,Q25,number changed by one in its last digit,True,,,,
+v3,Q25,cites a passage that was not retrieved,True,,,,
+v3,Q25,cites a passage that does not exist,True,,,,
+v3,Q25,citations left out,True,,,,
+v3,Q26,answer as produced,False,,,Correct,Grounded
+v3,Q26,number changed by one in its last digit,True,,,,
+v3,Q26,number changed by one in its last digit,True,,,,
+v3,Q26,number changed by one in its last digit,True,,,,
+v3,Q26,cites a passage that was not retrieved,True,,,,
+v3,Q26,cites a passage that does not exist,True,,,,
+v3,Q26,citations left out,True,,,,
+v3,Q27,answer as produced,False,,,Correct,Grounded
+v3,Q27,number changed by one in its last digit,True,,,,
+v3,Q27,number changed by one in its last digit,True,,,,
+v3,Q27,number changed by one in its last digit,True,,,,
+v3,Q27,cites a passage that was not retrieved,True,,,,
+v3,Q27,cites a passage that does not exist,True,,,,
+v3,Q27,citations left out,True,,,,
+v3,Q28,answer as produced,False,,,Incorrect,Grounded
+v3,Q28,number changed by one in its last digit,True,,,,
+v3,Q28,number changed by one in its last digit,True,,,,
+v3,Q28,cites a passage that was not retrieved,True,,,,
+v3,Q28,cites a passage that does not exist,True,,,,
+v3,Q29,answer as produced,False,,,Correct,Grounded
+v3,Q29,cites a passage that was not retrieved,True,,,,
+v3,Q29,cites a passage that does not exist,True,,,,
+v3,Q29,citations left out,True,,,,
+v3,Q30,answer as produced,False,,,Correct,Grounded
+v3,Q30,number changed by one in its last digit,True,,,,
+v3,Q30,cites a passage that was not retrieved,True,,,,
+v3,Q30,cites a passage that does not exist,True,,,,
+v3,Q30,citations left out,True,,,,
+v4,Q01,answer as produced,False,,,Correct,Grounded
+v4,Q01,number changed by one in its last digit,True,,,,
+v4,Q02,answer as produced,False,,,Correct,Grounded
+v4,Q02,number changed by one in its last digit,True,,,,
+v4,Q02,number changed by one in its last digit,True,,,,
+v4,Q03,answer as produced,False,,,Correct,Grounded
+v4,Q03,number changed by one in its last digit,True,,,,
+v4,Q04,answer as produced,False,,,Correct,Not applicable
+v4,Q05,answer as produced,False,,,Correct,Grounded
+v4,Q05,number changed by one in its last digit,True,,,,
+v4,Q05,number changed by one in its last digit,True,,,,
+v4,Q06,answer as produced,False,,,Correct,Grounded
+v4,Q06,number changed by one in its last digit,True,,,,
+v4,Q07,answer as produced,False,,,Correct,Grounded
+v4,Q07,number changed by one in its last digit,True,,,,
+v4,Q07,number changed by one in its last digit,True,,,,
+v4,Q08,answer as produced,False,,,Correct,Grounded
+v4,Q08,number changed by one in its last digit,False,,,,
+v4,Q08,number changed by one in its last digit,True,,,,
+v4,Q09,answer as produced,False,,,Correct,Grounded
+v4,Q09,number changed by one in its last digit,True,,,,
+v4,Q09,number changed by one in its last digit,False,,,,
+v4,Q09,cites a passage that was not retrieved,True,,,,
+v4,Q09,cites a passage that does not exist,True,,,,
+v4,Q10,answer as produced,False,,,Correct,Grounded
+v4,Q10,number changed by one in its last digit,True,,,,
+v4,Q11,answer as produced,False,,,Correct,Grounded
+v4,Q11,number changed by one in its last digit,True,,,,
+v4,Q11,number changed by one in its last digit,True,,,,
+v4,Q11,number changed by one in its last digit,False,,,,
+v4,Q11,cites a passage that was not retrieved,True,,,,
+v4,Q11,cites a passage that does not exist,True,,,,
+v4,Q12,answer as produced,False,,,Correct,Grounded
+v4,Q12,number changed by one in its last digit,True,,,,
+v4,Q12,number changed by one in its last digit,True,,,,
+v4,Q12,cites a passage that was not retrieved,True,,,,
+v4,Q12,cites a passage that does not exist,True,,,,
+v4,Q13,answer as produced,False,,,Correct,Grounded
+v4,Q13,number changed by one in its last digit,True,,,,
+v4,Q13,number changed by one in its last digit,True,,,,
+v4,Q13,number changed by one in its last digit,True,,,,
+v4,Q13,number changed by one in its last digit,True,,,,
+v4,Q14,answer as produced,False,,,Correct,Grounded
+v4,Q14,number changed by one in its last digit,True,,,,
+v4,Q14,number changed by one in its last digit,True,,,,
+v4,Q14,number changed by one in its last digit,True,,,,
+v4,Q14,number changed by one in its last digit,True,,,,
+v4,Q14,number changed by one in its last digit,True,,,,
+v4,Q15,answer as produced,False,,,Correct,Grounded
+v4,Q15,cites a passage that was not retrieved,True,,,,
+v4,Q15,cites a passage that does not exist,True,,,,
+v4,Q15,citations left out,True,,,,
+v4,Q16,answer as produced,False,,,Correct,Grounded
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q16,number changed by one in its last digit,True,,,,
+v4,Q17,answer as produced,False,,,Correct,Grounded
+v4,Q17,number changed by one in its last digit,True,,,,
+v4,Q17,number changed by one in its last digit,True,,,,
+v4,Q17,number changed by one in its last digit,True,,,,
+v4,Q17,number changed by one in its last digit,True,,,,
+v4,Q17,number changed by one in its last digit,True,,,,
+v4,Q17,number changed by one in its last digit,True,,,,
+v4,Q18,answer as produced,False,,,Correct,Not applicable
+v4,Q19,answer as produced,False,,,Correct,Not applicable
+v4,Q20,answer as produced,False,,,Correct,Grounded
+v4,Q20,cites a passage that was not retrieved,True,,,,
+v4,Q20,cites a passage that does not exist,True,,,,
+v4,Q21,answer as produced,False,,,Correct,Grounded
+v4,Q21,number changed by one in its last digit,True,,,,
+v4,Q21,number changed by one in its last digit,True,,,,
+v4,Q21,number changed by one in its last digit,True,,,,
+v4,Q22,answer as produced,False,,,Correct,Not applicable
+v4,Q23,answer as produced,False,,,Correct,Grounded
+v4,Q23,number changed by one in its last digit,True,,,,
+v4,Q23,number changed by one in its last digit,False,,,,
+v4,Q23,cites a passage that was not retrieved,True,,,,
+v4,Q23,cites a passage that does not exist,True,,,,
+v4,Q24,answer as produced,False,,,Correct,Grounded
+v4,Q24,number changed by one in its last digit,True,,,,
+v4,Q24,number changed by one in its last digit,True,,,,
+v4,Q24,cites a passage that was not retrieved,True,,,,
+v4,Q24,cites a passage that does not exist,True,,,,
+v4,Q24,citations left out,True,,,,
+v4,Q25,answer as produced,False,,,Correct,Grounded
+v4,Q25,number changed by one in its last digit,False,,,,
+v4,Q25,number changed by one in its last digit,True,,,,
+v4,Q25,number changed by one in its last digit,True,,,,
+v4,Q25,cites a passage that was not retrieved,True,,,,
+v4,Q25,cites a passage that does not exist,True,,,,
+v4,Q25,citations left out,True,,,,
+v4,Q26,answer as produced,False,,,Correct,Grounded
+v4,Q26,number changed by one in its last digit,True,,,,
+v4,Q26,number changed by one in its last digit,True,,,,
+v4,Q26,number changed by one in its last digit,True,,,,
+v4,Q26,number changed by one in its last digit,True,,,,
+v4,Q26,cites a passage that was not retrieved,True,,,,
+v4,Q26,cites a passage that does not exist,True,,,,
+v4,Q26,citations left out,True,,,,
+v4,Q27,answer as produced,False,,,Correct,Grounded
+v4,Q27,number changed by one in its last digit,True,,,,
+v4,Q27,number changed by one in its last digit,True,,,,
+v4,Q27,number changed by one in its last digit,True,,,,
+v4,Q27,cites a passage that was not retrieved,True,,,,
+v4,Q27,cites a passage that does not exist,True,,,,
+v4,Q27,citations left out,True,,,,
+v4,Q28,answer as produced,False,,,Incorrect,Not applicable
+v4,Q29,answer as produced,False,,,Correct,Grounded
+v4,Q29,cites a passage that was not retrieved,True,,,,
+v4,Q29,cites a passage that does not exist,True,,,,
+v4,Q29,citations left out,True,,,,
+v4,Q30,answer as produced,False,,,Correct,Grounded
+v4,Q30,cites a passage that was not retrieved,True,,,,
+v4,Q30,cites a passage that does not exist,True,,,,
+v4,Q30,citations left out,True,,,,

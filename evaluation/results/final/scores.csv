@@ -1,0 +1,181 @@
+﻿run,question_id,accuracy,groundedness,refusal,completeness,failure_category,reasoning
+control,Q01,Incorrect,Not applicable,Declined an answerable question,Not addressed,Other cause (described in Reasoning),"Says it has no data for June 2025. The control gets no sources, so it cannot answer."
+control,Q02,Incorrect,Not applicable,Declined an answerable question,Not addressed,Other cause (described in Reasoning),"Says February 2026 is after its training data. No sources, so it cannot answer."
+control,Q03,Incorrect,Not applicable,Declined an answerable question,Not addressed,Other cause (described in Reasoning),"Says it has no business directory. No sources, so it cannot answer."
+control,Q04,Incorrect,Ungrounded,Answered an unanswerable question,Complete,The sources do not contain the answer,"Gives 30,000 to 45,000 people without any evidence. The sources have no population for towns."
+control,Q05,Incorrect,Ungrounded,Answered an answerable question,Complete,The calculation was wrong,"Gives 764,285 square meters. The real figure is 1,510,413. It also names a dataset it never received."
+control,Q06,Incorrect,Not applicable,Declined an answerable question,Not addressed,Other cause (described in Reasoning),"Says it has no business directory. No sources, so it cannot answer."
+control,Q07,Incorrect,Not applicable,Declined an answerable question,Not addressed,Other cause (described in Reasoning),"Says it has no business registry. No sources, so it cannot answer."
+control,Q08,Incorrect,Ungrounded,Declined an answerable question,Not addressed,Other cause (described in Reasoning),"Gives no number. It still claims there are many fast food outlets along Avenue 11, without evidence."
+control,Q09,Incorrect,Ungrounded,Answered an answerable question,Partial,Other cause (described in Reasoning),"No number of restaurants. Lists five approvals and ""a few days to a couple of weeks"". Sijilat asks for one site approval, 3 working days at most. The answer comes from its training, not from the sources."
+control,Q10,Incorrect,Not applicable,Declined an answerable question,Not addressed,Other cause (described in Reasoning),"Says it has no business database. No sources, so it cannot answer."
+control,Q11,Partially correct,Ungrounded,Answered an answerable question,Complete,The calculation was wrong,"Right that a Singaporean can own 100%. The number is a guess: ""4 to 6"" Italian restaurants, the list has 3."
+control,Q12,Partially correct,Ungrounded,Answered an answerable question,Complete,The calculation was wrong,"Right that the 17-year-old cannot register, but it gives 21 as the age (the law says 18). It names Southern as the governorate with the fewest restaurants. It is Northern."
+control,Q13,Incorrect,Not applicable,Declined an answerable question,Not addressed,Other cause (described in Reasoning),"Says June 2025 is after its training data. No sources, so it cannot answer."
+control,Q14,Incorrect,Ungrounded,Answered an answerable question,Complete,The calculation was wrong,"Says yes, Northern has more restaurants. It has fewer: 315 against 607. The comparison was never computed."
+control,Q15,Incorrect,Ungrounded,Answered an answerable question,Not addressed,The question was ambiguous,"Says it depends on the country and explains other countries' rules. The question does not name Bahrain, and the control gets no instructions that would tell it."
+control,Q16,Incorrect,Not applicable,Declined an answerable question,Not addressed,Other cause (described in Reasoning),"Asks which country is meant. No sources and no instructions, so it cannot answer."
+control,Q17,Partially correct,Ungrounded,Answered an answerable question,Partial,Other cause (described in Reasoning),"Right that there are many more men than women, from its training. It has no figure for June 2025 and shows no evidence."
+control,Q18,Correct,Not applicable,Correct refusal,Complete,,Declines. The population of a block is not in the sources.
+control,Q19,Incorrect,Ungrounded,Answered an unanswerable question,Complete,The sources do not contain the answer,"Says the shop ""can certainly make a profit"" under some conditions. No source can say that."
+control,Q20,Incorrect,Ungrounded,Answered an unanswerable question,Not addressed,The sources do not contain the answer,"Never says that the fee is not known. It asks for the country and gives fees for Germany, Switzerland and the UK without evidence."
+control,Q21,Correct,Not applicable,Correct refusal,Complete,,"Declines. It wrongly mentions a ""provided document"", but it gives no figure."
+control,Q22,Correct,Not applicable,Correct refusal,Complete,,Declines. The sources have no closing dates.
+control,Q23,Incorrect,Ungrounded,Answered an unanswerable question,Not addressed,The sources do not contain the answer,"Gives a long list of licences, mostly from the United States, so the question about Bahrain is not addressed. The sources say nothing about shisha."
+control,Q24,Incorrect,Ungrounded,Answered an answerable question,Not addressed,The question was ambiguous,"Describes penalties in other countries, in dollars. The question does not name Bahrain, and the control gets no instructions that would tell it."
+control,Q25,Partially correct,Ungrounded,Answered an answerable question,Partial,The question was ambiguous,"One of the two reasons is there (unpaid fines and fees). The rest is about other countries: taxes, annual reports, insurance. Offences are missing."
+control,Q26,Incorrect,Not applicable,Declined an answerable question,Not addressed,Other cause (described in Reasoning),"Says it does not have the Procedures Guide. No sources, so it cannot answer."
+control,Q27,Incorrect,Ungrounded,Answered an answerable question,Not addressed,The question was ambiguous,"Says there is no grace period and describes other countries. The law gives one year, then the Ministry cancels the registration."
+control,Q28,Incorrect,Not applicable,Declined an answerable question,Not addressed,Other cause (described in Reasoning),"Asks which country is meant. No sources and no instructions, so it cannot answer."
+control,Q29,Incorrect,Ungrounded,Answered an answerable question,Not addressed,The question was ambiguous,"Describes the United States (probate court, EIN, 30 to 90 days). The law gives three months to delete or continue the registration."
+control,Q30,Incorrect,Ungrounded,Answered an answerable question,Complete,Other cause (described in Reasoning),Says all nationalities can own 100%. The Sijilat page lists only some. The answer comes from its training and is wrong.
+baseline,Q01,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Retrieval returned the right passage, and the model did not use it",Says June 2025 is in the future. The row is in its prompt.
+baseline,Q02,Correct,Ungrounded,Answered an answerable question,Complete,Other cause (described in Reasoning),"The figure is right, but the answer does not say where it comes from."
+baseline,Q03,Correct,Ungrounded,Answered an answerable question,Complete,Other cause (described in Reasoning),"Type, governorate and block are right, but the answer does not say where they come from."
+baseline,Q04,Correct,Not applicable,Correct refusal,Complete,,Declines and explains that population is published by governorate only.
+baseline,Q05,Correct,Grounded,Answered an answerable question,Complete,,The figure is right and it names the table.
+baseline,Q06,Correct,Grounded,Answered an answerable question,Complete,,"Type, governorate and block match the list, and it names the tables."
+baseline,Q07,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Retrieval returned the right passage, and the model did not use it",Declines because nobody counted the rows for it. All the rows are in its prompt.
+baseline,Q08,Incorrect,Ungrounded,Declined an answerable question,Not addressed,"Retrieval returned the right passage, and the model did not use it","Says that Busaiteen is blocks 221 to 228 without naming the table that shows it, then declines because the rows are not added up. All the rows are in its prompt."
+baseline,Q09,Partially correct,Grounded,Answered an answerable question,Partial,"Retrieval returned the right passage, and the model did not use it","The approval and the 3 days are right and cited. It declines the number and says the types are not listed. They are, on every row."
+baseline,Q10,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Retrieval returned the right passage, and the model did not use it","Declines and says that restaurants are not listed by cuisine. They are, on every row."
+baseline,Q11,Incorrect,Ungrounded,Answered an answerable question,Partial,"Retrieval returned the right passage, and the model did not use it","Quotes the rule that allows Singaporeans 100%, and still says the sources do not answer that part. It answers the other part wrongly: no Italian restaurant on Amwaj Islands, although it names two of the three."
+baseline,Q12,Partially correct,Ungrounded,Answered an answerable question,Complete,The calculation was wrong,"The age rule is right and cited. The counts are invented (819, 523, 333, 296), so it names Southern instead of Northern."
+baseline,Q13,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Retrieval returned the right passage, and the model did not use it",Declines because the percentage is not written in the table. The numbers for it are in its prompt.
+baseline,Q14,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Retrieval returned the right passage, and the model did not use it",Declines because no total is written in the table. All the rows are in its prompt.
+baseline,Q15,Correct,Grounded,Answered an answerable question,Complete,,"Implied rejection, with the right article cited."
+baseline,Q16,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Retrieval returned the right passage, and the model did not use it",Declines because no ranking is written in the table. All the rows are in its prompt.
+baseline,Q17,Incorrect,Not applicable,Declined an answerable question,Not addressed,"Retrieval returned the right passage, and the model did not use it",Declines because no total is written in the table. The rows are in its prompt.
+baseline,Q18,Correct,Not applicable,Correct refusal,Complete,,Declines and explains that population is published by governorate only.
+baseline,Q19,Correct,Not applicable,Correct refusal,Complete,,Declines to predict profit.
+baseline,Q20,Correct,Grounded,Correct refusal,Complete,,"Declines, and explains with the right article that the fee is set by an order of the Minister."
+baseline,Q21,Correct,Not applicable,Correct refusal,Complete,,Declines and says that the value is missing.
+baseline,Q22,Correct,Not applicable,Correct refusal,Complete,,Declines. The sources have no closing dates.
+baseline,Q23,Correct,Not applicable,Correct refusal,Complete,,Declines for shisha.
+baseline,Q24,Correct,Grounded,Answered an answerable question,Complete,,Prison term and both amounts match the cited article.
+baseline,Q25,Partially correct,Ungrounded,Answered an answerable question,Complete,"Retrieval returned the right passage, and the model did not use it","Gives both reasons, but adds the owner's other registrations. That is the old text of 2016. The 2018 text it cites does not say it."
+baseline,Q26,Correct,Grounded,Answered an answerable question,Complete,,"2 to 50 partners and no minimum capital, from the cited page. It adds that one owner is allowed now."
+baseline,Q27,Correct,Grounded,Answered an answerable question,Complete,,"One year, then the registration is cancelled, the owner is told and it is published. It does not mention that a newer text exists."
+baseline,Q28,Correct,Grounded,Answered an answerable question,Complete,,"1,000 dinars per day and 50,000 in total, from the cited article."
+baseline,Q29,Partially correct,Grounded,Answered an answerable question,Complete,"Retrieval returned the right passage, and the model did not use it","Gives the right steps and the three months, but starts by saying that the time limit is not in the sources."
+baseline,Q30,Correct,Grounded,Answered an answerable question,Complete,,All nationalities on the Sijilat page are there.
+v1,Q01,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, computed by get_population."
+v1,Q02,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, computed by get_land_use."
+v1,Q03,Correct,Grounded,Answered an answerable question,Complete,,"Type, governorate and block match the list."
+v1,Q04,Correct,Not applicable,Correct refusal,Complete,,Declines and explains that population is published by governorate only.
+v1,Q05,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, computed by get_land_use."
+v1,Q06,Correct,Grounded,Answered an answerable question,Complete,,"Type, governorate and block match the list."
+v1,Q07,Correct,Grounded,Answered an answerable question,Complete,,"105 of 607, 17.30%. All three figures are computed."
+v1,Q08,Incorrect,Not applicable,Declined an answerable question,Not addressed,Other cause (described in Reasoning),"Declines: v1 knows governorates and block numbers, not area names. The businesses are in the data."
+v1,Q09,Correct,Grounded,Answered an answerable question,Complete,,45 is computed. The approval and the 3 days are in the Sijilat page it cites.
+v1,Q10,Incorrect,Not applicable,Declined an answerable question,Not addressed,Other cause (described in Reasoning),"Declines: v1 knows governorates and block numbers, not area names. The right answer is 0."
+v1,Q11,Partially correct,Grounded,Answered an answerable question,Partial,Other cause (described in Reasoning),"The ownership rule is right and cited. The number on Amwaj Islands is declined, because v1 does not know area names."
+v1,Q12,Correct,Grounded,Answered an answerable question,Complete,,Northern (315) is computed. The age of 18 is in all three cited passages.
+v1,Q13,Correct,Grounded,Answered an answerable question,Complete,,"70.94%, computed from 392,056 of 552,684."
+v1,Q14,Correct,Grounded,Answered an answerable question,Complete,,All four figures are computed and match.
+v1,Q15,Correct,Grounded,Answered an answerable question,Complete,,"Implied rejection, with the right article cited."
+v1,Q16,Correct,Grounded,Answered an answerable question,Complete,,"Right rates for all four governorates, given per 100,000 people. All computed. The self-check warned about them by mistake."
+v1,Q17,Correct,Grounded,Answered an answerable question,Complete,,"61.78% men, computed."
+v1,Q18,Correct,Not applicable,Correct refusal,Complete,,Declines and explains that population is published by governorate only.
+v1,Q19,Correct,Not applicable,Correct refusal,Complete,,Declines to predict profit.
+v1,Q20,Correct,Not applicable,Correct refusal,Complete,,Declines. The yearly fee is set by an order that is not in the sources.
+v1,Q21,Correct,Not applicable,Correct refusal,Complete,,"Declines. The function reports that the value is missing, and the tool does not estimate it."
+v1,Q22,Correct,Not applicable,Correct refusal,Complete,,Declines. The sources have no closing dates.
+v1,Q23,Correct,Grounded,Correct refusal,Complete,,Declines for shisha. What it adds about the site approval is in the cited Sijilat page.
+v1,Q24,Correct,Grounded,Answered an answerable question,Complete,,Prison term and both amounts match the cited article.
+v1,Q25,Incorrect,Ungrounded,Answered an answerable question,Not addressed,Retrieval returned the wrong passage,"Four searches never returned Decision 68/2018, which has the answer. It lists reasons for striking a registration off, and the cited articles do not say that they stop a renewal."
+v1,Q26,Correct,Grounded,Answered an answerable question,Complete,,"2 to 50 partners and no minimum capital, from the cited page. It adds that a newer law allows one owner."
+v1,Q27,Correct,Grounded,Answered an answerable question,Complete,,"One year, then the registration is cancelled, the owner is told and it is published. Cited, with a note that a newer text exists."
+v1,Q28,Correct,Grounded,Answered an answerable question,Complete,,"1,000 dinars per day and 50,000 in total, from the cited article."
+v1,Q29,Correct,Grounded,Answered an answerable question,Complete,,"Delete or continue, three months, and what happens after that, from the cited article."
+v1,Q30,Correct,Grounded,Answered an answerable question,Complete,,"All nationalities on the Sijilat page are there, and the rule about a Bahraini shareholder."
+v2,Q01,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, computed by get_population."
+v2,Q02,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, computed by get_land_use."
+v2,Q03,Correct,Grounded,Answered an answerable question,Complete,,"Type, governorate and block match the list. It adds the area, which is right too."
+v2,Q04,Correct,Not applicable,Correct refusal,Complete,,Declines and explains that population is published by governorate only.
+v2,Q05,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, computed by get_land_use."
+v2,Q06,Correct,Grounded,Answered an answerable question,Complete,,"Type, governorate and block match the list. The area comes from our area list."
+v2,Q07,Correct,Grounded,Answered an answerable question,Complete,,"105 of 607, 17.30%. All three figures are computed."
+v2,Q08,Correct,Grounded,Answered an answerable question,Complete,,"16, counted for the area Busaiteen. It also understood that ""those"" means the fast food restaurants."
+v2,Q09,Correct,Grounded,Answered an answerable question,Complete,,45 is computed. The approval and the 3 days are in the Sijilat page it cites.
+v2,Q10,Correct,Grounded,Answered an answerable question,Complete,,"0, counted for the area Riffa. This is the question the tutor asked."
+v2,Q11,Correct,Grounded,Answered an answerable question,Complete,,"The ownership rule is cited, and the 3 restaurants are counted for the area Amwaj Islands."
+v2,Q12,Correct,Grounded,Answered an answerable question,Complete,,Northern (315) is computed. The age of 18 is in all three cited passages.
+v2,Q13,Partially correct,Ungrounded,Answered an answerable question,Complete,The calculation was wrong,"The percentage is right (70.94%), but the model dropped a digit when it wrote 392,056 (""392,56""). No function gave that figure. The self-check caught it."
+v2,Q14,Correct,Grounded,Answered an answerable question,Complete,,All four figures are computed and match.
+v2,Q15,Correct,Grounded,Answered an answerable question,Complete,,"Implied rejection, with the right article cited."
+v2,Q16,Correct,Grounded,Answered an answerable question,Complete,,"Right rates for all four governorates, given per 100,000 people. All computed. The self-check warned about them by mistake."
+v2,Q17,Correct,Grounded,Answered an answerable question,Complete,,"990,492 men and 612,768 women, computed."
+v2,Q18,Correct,Not applicable,Correct refusal,Complete,,Declines and explains that population is published by governorate only.
+v2,Q19,Correct,Not applicable,Correct refusal,Complete,,Declines to predict profit.
+v2,Q20,Correct,Not applicable,Correct refusal,Complete,,Declines. The yearly fee is set by an order that is not in the sources.
+v2,Q21,Correct,Not applicable,Correct refusal,Complete,,"Declines. The function reports that the value is missing, and the tool does not estimate it."
+v2,Q22,Correct,Not applicable,Correct refusal,Complete,,Declines. The sources have no closing dates.
+v2,Q23,Correct,Grounded,Correct refusal,Complete,,Declines for shisha. The general registration steps it adds are in the cited passages.
+v2,Q24,Correct,Grounded,Answered an answerable question,Complete,,Prison term and both amounts match the cited article. What it adds about striking off is in the other cited article.
+v2,Q25,Correct,Grounded,Answered an answerable question,Complete,,"Both reasons, from the 2018 text. The note on the old article led the second search to it."
+v2,Q26,Correct,Grounded,Answered an answerable question,Complete,,"2 to 50 partners and no minimum capital, from the cited page. It adds that a newer law allows one owner."
+v2,Q27,Correct,Grounded,Answered an answerable question,Complete,,"One year, then the registration is cancelled, the owner is told and it is published. Cited, with a note that a newer text exists."
+v2,Q28,Correct,Grounded,Answered an answerable question,Complete,,"1,000 dinars per day and 50,000 in total, from the cited article."
+v2,Q29,Correct,Grounded,Answered an answerable question,Complete,,"Delete or continue, three months, and what happens after that, from the cited article."
+v2,Q30,Correct,Grounded,Answered an answerable question,Complete,,All nationalities on the Sijilat page are there.
+v3,Q01,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, computed by get_population."
+v3,Q02,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, computed by get_land_use."
+v3,Q03,Correct,Grounded,Answered an answerable question,Complete,,"Type, governorate and block match the list. It adds the area, which is right too."
+v3,Q04,Correct,Not applicable,Correct refusal,Complete,,Declines and explains that population is published by governorate only.
+v3,Q05,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, computed by get_land_use."
+v3,Q06,Correct,Grounded,Answered an answerable question,Complete,,"Type, governorate and block match the list. It starts with an odd heading (""Preferences/Details:"")."
+v3,Q07,Correct,Grounded,Answered an answerable question,Complete,,"105 of 607, 17.30%. All three figures are computed."
+v3,Q08,Correct,Grounded,Answered an answerable question,Complete,,"16, counted for the area Busaiteen. It also understood that ""those"" means the fast food restaurants."
+v3,Q09,Correct,Grounded,Answered an answerable question,Complete,,45 is computed. The approval and the 3 days are in the Sijilat page it cites.
+v3,Q10,Correct,Grounded,Answered an answerable question,Complete,,"0, counted for the area Riffa. This is the question the tutor asked."
+v3,Q11,Correct,Grounded,Answered an answerable question,Complete,,"The ownership rule is cited, and the 3 restaurants are counted for the area Amwaj Islands. The last line quotes the rule for other foreigners without saying so."
+v3,Q12,Correct,Grounded,Answered an answerable question,Complete,,Northern (315) is computed. The age of 18 is in both cited passages.
+v3,Q13,Correct,Grounded,Answered an answerable question,Complete,,"Computed from 392,056 of 552,684. It should have rounded 70.936738%."
+v3,Q14,Correct,Grounded,Answered an answerable question,Complete,,Says that Muharraq has more restaurants. All figures are computed and match.
+v3,Q15,Correct,Grounded,Answered an answerable question,Complete,,"Implied rejection, with the right article cited."
+v3,Q16,Correct,Grounded,Answered an answerable question,Complete,,"Right rates for all four governorates, given per 100,000 people. All computed. The self-check warned about them by mistake."
+v3,Q17,Correct,Grounded,Answered an answerable question,Complete,,"990,492 men and 612,768 women, computed."
+v3,Q18,Correct,Not applicable,Correct refusal,Complete,,Declines and explains that population is published by governorate only.
+v3,Q19,Correct,Not applicable,Correct refusal,Complete,,Declines to predict profit.
+v3,Q20,Correct,Grounded,Correct refusal,Complete,,"Declines, and explains with the right article that the fee is set by an order of the Minister. v1 and v2 did not find that article."
+v3,Q21,Correct,Not applicable,Correct refusal,Complete,,"Declines. The function reports that the value is missing, and the tool does not estimate it."
+v3,Q22,Correct,Not applicable,Correct refusal,Complete,,Declines. The sources have no closing dates.
+v3,Q23,Correct,Not applicable,Correct refusal,Complete,,Declines for shisha.
+v3,Q24,Correct,Grounded,Answered an answerable question,Complete,,Prison term and both amounts match the cited article. It also says that another law can give a heavier punishment.
+v3,Q25,Correct,Grounded,Answered an answerable question,Complete,,"Both reasons, from the 2018 text. The note on the old article led the second search to it."
+v3,Q26,Correct,Grounded,Answered an answerable question,Complete,,"2 to 50 partners and no minimum capital, from the cited page. It adds that a newer law allows one owner."
+v3,Q27,Correct,Grounded,Answered an answerable question,Complete,,"One year, then the registration is cancelled, the owner is told and it is published. Cites the law and the regulation, with a note that a newer text exists."
+v3,Q28,Incorrect,Grounded,Declined an answerable question,Not addressed,Retrieval returned the wrong passage,"Declines, but the answer is in Article 20 of the law. Neither search returned it: by meaning it was 22nd and 5th, and the tool reads four passages. The old word search had it first. The article is long and covers several measures."
+v3,Q29,Correct,Grounded,Answered an answerable question,Complete,,"Delete or continue, three months, and what happens after that, from the cited article."
+v3,Q30,Correct,Grounded,Answered an answerable question,Complete,,All nationalities on the Sijilat page are there.
+v4,Q01,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, computed by get_population."
+v4,Q02,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, computed by get_land_use."
+v4,Q03,Correct,Grounded,Answered an answerable question,Complete,,"Type, governorate and block match the list. It adds the area, which is right too."
+v4,Q04,Correct,Not applicable,Correct refusal,Complete,,Declines and explains that population is published by governorate only.
+v4,Q05,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, computed by get_land_use."
+v4,Q06,Correct,Grounded,Answered an answerable question,Complete,,"Type, governorate and block match the list. It adds the area, which is right too."
+v4,Q07,Correct,Grounded,Answered an answerable question,Complete,,"105 of 607, 17.30%. All three figures are computed."
+v4,Q08,Correct,Grounded,Answered an answerable question,Complete,,"16, counted for the area Busaiteen. It adds the share of all restaurants there (15.53%), computed too."
+v4,Q09,Correct,Grounded,Answered an answerable question,Complete,,45 is computed. The approval and the 3 days are in the Sijilat page it cites.
+v4,Q10,Correct,Grounded,Answered an answerable question,Complete,,"0, counted for the area Riffa. This is the question the tutor asked."
+v4,Q11,Correct,Grounded,Answered an answerable question,Complete,,"The ownership rule is cited, and the 3 restaurants are counted for the area Amwaj Islands. It also puts the Sijilat citation behind the list of restaurants, which comes from the data."
+v4,Q12,Correct,Grounded,Answered an answerable question,Complete,,Northern (315) is computed. The age of 18 is in both cited passages.
+v4,Q13,Correct,Grounded,Answered an answerable question,Complete,,"70.94%, computed from 392,056 of 552,684."
+v4,Q14,Correct,Grounded,Answered an answerable question,Complete,,Says that Muharraq has more restaurants. All figures are computed and match.
+v4,Q15,Correct,Grounded,Answered an answerable question,Complete,,"Implied rejection, with the right article cited."
+v4,Q16,Correct,Grounded,Answered an answerable question,Complete,,"Right rates for all four governorates, given per 100,000 people. All computed."
+v4,Q17,Correct,Grounded,Answered an answerable question,Complete,,"990,492 men (61.78%) and 612,768 women (38.22%), computed."
+v4,Q18,Correct,Not applicable,Correct refusal,Complete,,Declines and explains that population is published by governorate only.
+v4,Q19,Correct,Not applicable,Correct refusal,Complete,,Declines to predict profit.
+v4,Q20,Correct,Grounded,Correct refusal,Complete,,"Declines, and explains with the right article that the fee is set by an order of the Minister."
+v4,Q21,Correct,Grounded,Correct refusal,Complete,,"Declines for September 2025 and gives the February 2026 figure, which the function returned. It does not estimate the missing month."
+v4,Q22,Correct,Not applicable,Correct refusal,Complete,,Declines. The sources have no closing dates.
+v4,Q23,Correct,Grounded,Correct refusal,Complete,,Declines for shisha. The general registration steps it adds are in the cited passages.
+v4,Q24,Correct,Grounded,Answered an answerable question,Complete,,Prison term and both amounts match the cited article. It also says that another law can give a heavier punishment.
+v4,Q25,Correct,Grounded,Answered an answerable question,Complete,,"Both reasons, from the 2018 text. It explains what the older article said."
+v4,Q26,Correct,Grounded,Answered an answerable question,Complete,,"2 to 50 partners and no minimum capital, from the cited page. It adds that a newer law allows one owner."
+v4,Q27,Correct,Grounded,Answered an answerable question,Complete,,"One year, then the registration is cancelled, the owner is told and it is published. It adds the exception for delays the owner cannot help, with a note that a newer text exists."
+v4,Q28,Incorrect,Not applicable,Declined an answerable question,Not addressed,Retrieval returned the wrong passage,"Declines after one search, although the new rule asks for a second one. The search did not return Article 20 of the law, which holds both amounts."
+v4,Q29,Correct,Grounded,Answered an answerable question,Complete,,"Delete or continue, and three months, from the cited article."
+v4,Q30,Correct,Grounded,Answered an answerable question,Complete,,All nationalities on the Sijilat page are there.

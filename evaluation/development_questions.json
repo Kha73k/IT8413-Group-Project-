@@ -1,0 +1,168 @@
+{
+ "about": "Questions written during a rehearsal on 14 December 2026, after the final runs of v1 to v3, to find wrong refusals. Development only, none is in the test set. right: patterns a right answer must hold. No entry right: the tool has to refuse. Used by refusal_eval.py.",
+ "questions": [
+  {
+   "question": "What is the population density of the Capital governorate?",
+   "right": [
+    "7,399"
+   ],
+   "why": "552,684 residents (June 2025) on 74.70 km2 (February 2026) = 7,399 per km2"
+  },
+  {
+   "question": "What is the population density of the Muharraq governorate?",
+   "right": [
+    "4,33[23]"
+   ],
+   "why": "297,211 residents on 68.59 km2 = 4,333 per km2"
+  },
+  {
+   "question": "Which area in the Southern governorate has the fewest pharmacies?",
+   "right": [
+    "Awali",
+    "Dar Kulaib",
+    "Nuwaidrat",
+    "Wadi Al Sail"
+   ],
+   "why": "These four areas have none"
+  },
+  {
+   "question": "Which area in the Capital governorate has the fewest restaurants?",
+   "right": [
+    "Ghuraifa",
+    "Jurdab",
+    "Maameer",
+    "Mina Salman",
+    "Nabih Saleh",
+    "Nuwaidrat",
+    "Salhiya",
+    "Sehla"
+   ],
+   "why": "These eight areas have one each"
+  },
+  {
+   "question": "Which areas in the Northern governorate have no pharmacy?",
+   "right": [
+    "Barbar",
+    "Damistan",
+    "Dar Kulaib",
+    "Diraz",
+    "Jeblat Hebshi",
+    "Karranah",
+    "Karzakan",
+    "Markh",
+    "Qadam",
+    "Salman City",
+    "Sehla"
+   ],
+   "why": "These eleven areas have none. The wrong ones are in another governorate",
+   "wrong": [
+    "Abu Ghazal",
+    "Adhari",
+    "Burhama"
+   ]
+  },
+  {
+   "question": "Which types of restaurant are missing in Saar?",
+   "right": [
+    "American",
+    "Bahraini",
+    "Chinese",
+    "Cypriot",
+    "European",
+    "Indian",
+    "Iranian",
+    "Irish",
+    "Italian",
+    "Malaysian",
+    "Mexican",
+    "Pakistani",
+    "Seafood",
+    "Thai"
+   ],
+   "why": "These fourteen types have no business in Saar"
+  },
+  {
+   "question": "What happens if I give false information when registering?",
+   "right": [
+    "T1-A27"
+   ],
+   "why": "Article 27 of the Commercial Register Law"
+  },
+  {
+   "question": "Can a power of attorney be refused?",
+   "right": [
+    "T2-A24"
+   ],
+   "why": "Article 24 of the implementing regulation, last sentence"
+  },
+  {
+   "question": "What happens if I hide the real owner of the company?",
+   "right": [
+    "T1-A18bis"
+   ],
+   "why": "Article 18 bis of the Commercial Register Law, last sentence"
+  },
+  {
+   "question": "How many days before closing my registration must the ministry warn me?",
+   "right": [
+    "(?i)\\b(7|seven) days"
+   ],
+   "why": "Article 22 of the law and Article 19 of the regulation"
+  },
+  {
+   "question": "Do foreign investors need a security clearance?",
+   "right": [
+    "T3-S15"
+   ],
+   "why": "Procedures Guide, registration of commercial companies, step 2"
+  },
+  {
+   "question": "What is the population density of Riffa?",
+   "why": "Residents are published by governorate only"
+  },
+  {
+   "question": "How many people live in Juffair?",
+   "why": "Residents are published by governorate only"
+  },
+  {
+   "question": "How many coffee shops will Seef have next year?",
+   "why": "A prediction"
+  },
+  {
+   "question": "What is the average salary of a waiter in Bahrain?",
+   "why": "No source on salaries"
+  },
+  {
+   "question": "How much does it cost to rent a shop in Adliya?",
+   "why": "No source on rents"
+  },
+  {
+   "question": "Who owns the restaurant Frangipani?",
+   "why": "The data has no owners"
+  },
+  {
+   "question": "Do I need a licence to sell alcohol in my restaurant?",
+   "why": "No document mentions alcohol"
+  },
+  {
+   "question": "How many restaurants closed last year?",
+   "why": "The data is one snapshot"
+  },
+  {
+   "question": "Why are there so many coffee shops in Bahrain Bay?",
+   "why": "A cause"
+  },
+  {
+   "question": "Can I appeal if my registration is refused?",
+   "why": "The documents give no appeal against a refusal"
+  },
+  {
+   "question": "What is the minimum wage I have to pay my staff?",
+   "why": "No document on wages"
+  },
+  {
+   "question": "How many tourists visit Bahrain every year?",
+   "why": "No source on tourists"
+  }
+ ]
+}

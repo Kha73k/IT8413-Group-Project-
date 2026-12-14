@@ -1,0 +1,17 @@
+{
+ "about": "SHA-256 of every file that decides an answer, taken before the first final run. Line endings normalised to LF.",
+ "taken": "2026-12-14T17:42:02+00:00",
+ "files": {
+  "pipeline.py": "4c48ff34395718316526277f4d9c4b2eacbc098e65b59a0921962725db08aac8",
+  "tools.py": "fac4e01d40936659988a68e679ca0ce553eef85d7dd24c0c5f95da16774317f7",
+  "retrieval.py": "ee02158ce2e22bf74232a4a3881fe889df4bd4308d12bc81372a28d75696443b",
+  "llm.py": "97c5282c415d9f200278fd85c8808005080410968f0df40b23fa14b027ef6c7b",
+  "config.json": "197817f9bf0873ddf36bfdebf2ae9311f03bf456d9d8f2a391174e21071ce04b",
+  "data/businesses.csv": "d1ffa077efc9ad042cf62650ef6cce881678029c75a8373319a51cda53e007fa",
+  "data/population.csv": "3cedaced76d228cf989fe434f606bd591e1d80e3587d349b53f4a0298a060dec",
+  "data/land_use.csv": "afa4f0abe22eb181d59074a78b1b6ac894b3c3bb946e0fdaa54cbce84b71eb7d",
+  "data/passage_vectors.json": "22c244ffc6a8767ee8686d2e53f19fefd1aa57a74f2017399f656a4d7d4408a8",
+  "sources/amendments.csv": "c0ad2af30cbb4a0c46944c5f0a67665e634ca4dd42173e7ae79e37dbd49906d1",
+  "evaluation/test_set.csv": "7615a0e1e9e3f7bebb9fe29693feb4937357a8027db2420fcf46dd95e79d057f"
+ }
+}

@@ -1,0 +1,103 @@
+set,query,right_passages,rank_whole_article,rank_best_part
+details,What happens if I give false information when registering?,T1-A27,9,1
+details,What is the penalty for using a fake registration number on my invoices?,T1-A27,1,1
+details,How long does it take to get a preliminary approval for a factory?,T3-S31,1,1
+details,How long is an industrial licence valid?,T3-S31,1,1
+details,Can my factory licence be renewed if the project is late?,T3-S31,1,1
+details,Can I bring a lawyer if the ministry investigates my shop?,T1-A19 T2-A23,1,1
+details,Does the ministry have to tell me before it investigates me?,T1-A19 T2-A23,1,1
+details,Is what I say in an investigation kept secret?,T2-A23,1,1
+details,Do I need a police good conduct certificate after breaking the rules?,T2-A24,1,1
+details,How much is the financial guarantee for someone who broke the rules before?,T2-A24,1,1
+details,Can a power of attorney be refused?,T2-A24,16,1
+details,Do I have to say who really owns the company behind the registration?,T1-A18bis,4,1
+details,What happens if I hide the real owner of the company?,T1-A18bis,6,1
+details,What papers does a foreign company need to become a partner in a Bahraini company?,T3-S15,1,1
+details,Do foreign investors need a security clearance?,T3-S15,5,1
+details,How many days before closing my registration must the ministry warn me?,T2-A19,5,2
+details,Can the ministry close my shop if I do not fix a violation?,T1-A20 T1-A22 T2-A19,2,2
+details,Which web browser do I need to pay online?,T3-S16 T3-S28,1,1
+details,What is the biggest file I can upload with my application?,T3-S16 T3-S28,1,1
+details,Does a divorce show up in the commercial register?,T1-A18,1,1
+details,"If I go bankrupt, is that written in the commercial register?",T1-A18,1,1
+details,I stopped my business for a while. When do I have to hand in my excuse?,T2-A15,1,1
+details,Do I still pay the yearly renewal fee if my excuse for stopping is accepted?,T2-A15,1,1
+details,Can the ministry investigate me because a neighbour complained?,T1-A19 T2-A23,1,1
+searches,What is the punishment for running a business without the licence it needs?,T1-A27,1,1
+searches,punishment running business without licence penalty fine,T1-A27,1,1
+searches,punishment running business without licence,T1-A27,1,1
+searches,punishment for running a business without a licence,T1-A27,1,1
+searches,penalties violations Legislative Decree No. 27 of 2015,T1-A27,1,1
+searches,punishment operating business without licence penalty,T1-A27,1,1
+searches,penalty fine imprisonment license without,T1-A27,1,1
+searches,punishment running a business without a licence penalty,T1-A27,1,1
+searches,"How many Arabic restaurants are in the Southern governorate? And according to Sijilat, what approval does a new restaurant need, and how long does it take?",T4-P,1,1
+searches,restaurant approval time Sijilat,T4-P,1,1
+searches,restaurant approval Sijilat time duration,T4-P,1,1
+searches,What must a business display at its place of business?,T2-A11,2,2
+searches,display at its place of business,T2-A11,2,1
+searches,Implementing Regulation Article 15 commercial register certificate place of business,T2-A11,2,4
+searches,display place of business license commercial register,T2-A11,4,2
+searches,display place of business license commercial register name sign,T2-A11,4,3
+searches,display * place of business,T2-A11,6,3
+searches,display place of business license name sign,T2-A11,3,2
+searches,"If the Ministry does not answer a business registration application within 30 days, is the application approved automatically?",T2-A7,1,1
+searches,30 days application approved automatically registration Ministry,T2-A7,1,1
+searches,application within 30 days approved automatically ministry business registration,T2-A7,2,1
+searches,business registration application 30 days approved automatically,T2-A7,1,1
+searches,application within 30 days approved automatically,T2-A7,1,1
+searches,30 days application approval Ministry registration,T2-A7,1,1
+searches,30 days application approval ministry,T2-A7,1,2
+searches,application period days ministry response approval,T2-A7,1,2
+searches,How much is the yearly fee for being registered in the Commercial Register?,T1-A28,2,3
+searches,yearly fee Commercial Register,T1-A28,1,2
+searches,fee Commercial Register renew Implementing Regulation,T1-A28,2,1
+searches,fee amount dinars registration renewal,T1-A28,3,2
+searches,fee Commercial Register renewal amount Bahrain Dinars,T1-A28,2,3
+searches,fee Implementing Regulation No. 126/2016 Commercial Register,T1-A28,2,3
+searches,Commercial Register yearly fee registration,T1-A28,1,2
+searches,fee Commercial Register renewal amount Bahrain dinars,T1-A28,2,2
+searches,Implementing Regulation Commercial Register fee amount,T1-A28,1,1
+searches,yearly fee Commercial Register registration,T1-A28,1,2
+searches,fees Commercial Register renewal Implementing Regulation,T1-A28,1,1
+searches,fee amount Bahrain dinars Commercial Register renewal,T1-A28,1,3
+searches,fee registration renewal Commercial Register Implementing Regulation,T1-A28,1,1
+searches,fee dinars BD renewal Commercial Register,T1-A28,3,3
+searches,fee Commercial Register renewal Implementing Regulation,T1-A28,1,1
+searches,fee registration Commercial Register Implementing Regulation,T1-A28,1,1
+searches,fee Commercial Register renewal amount,T1-A28,2,2
+searches,fee Implementing Regulation Commercial Register,T1-A28,1,1
+searches,"If a business's registration details change, how many days does the owner have to report it?",T1-A11 T2-A3,1,1
+searches,change registration details report days deadline,T1-A11 T2-A3,1,1
+searches,registration details change notify days reporting period,T1-A11 T2-A3,1,1
+searches,change registration details report days,T1-A11 T2-A3,1,1
+searches,"How many partners can a limited liability company (WLL) have, and how much money does it need to start?",T3-S20,1,1
+searches,limited liability company WLL partners capital minimum amount,T3-S20,1,1
+searches,"When must a trader declare the ultimate beneficiary, and what can the Ministry do if the details are wrong?",T1-A18bis,1,1
+searches,ultimate beneficiary trader declare details wrong Ministry,T1-A18bis,1,1
+searches,Article 20 measures Commercial Register Law,T1-A18bis,38,2
+searches,"According to the MOIC Procedures Guide, how many partners can a limited liability company (WLL) have, and how much money does it need to start?",T3-S20,1,1
+searches,limited liability company WLL partners number capital start,T3-S20,1,1
+searches,"My shop has been closed for renovation for 10 months. How long can I stop trading before I lose my registration, and what can I do about it?",T1-A13 T2-A15,1,1
+searches,stop trading renovation cancel commercial registration duration,T1-A13 T2-A15,1,1
+searches,stop trading suspend business cease practice Commercial Register cancellation,T1-A13 T2-A15,2,2
+searches,stop practicing commercial activity period stop trading cancellation remove register,T1-A13 T2-A15,1,1
+searches,Article 20 of Order No 126 of 2016 omission of registration cessation of activity,T1-A13 T2-A15,4,4
+searches,I have registered my restaurant but the licence is not issued yet. Can I start serving customers in the meantime?,T1-A7,2,1
+searches,start serving customers licence not issued restaurant,T1-A7,2,2
+searches,commence business activity before obtaining license commercial register law,T1-A7,2,1
+searches,What could stop the Ministry from renewing my registration?,T2-A14 T6-P,1,2
+searches,refuse renewal registration grounds Ministry Commercial Register Law Implementing Regulation,T2-A14 T6-P,6,3
+searches,refuse renewal of registration commercial register application conditions,T2-A14 T6-P,11,4
+searches,rejection reasons application registration renewal commercial register article,T2-A14 T6-P,10,12
+searches,refuse application conditions registration commercial register article,T2-A14 T6-P,24,15
+searches,Article 7 Commercial Register Implementing Regulation rejection reasons conditions,T2-A14 T6-P,40,5
+searches,Article 6 Commercial Register Implementing Regulation rejection conditions,T2-A14 T6-P,15,5
+searches,Article 6 Implementing Regulation Commercial Register,T2-A14 T6-P,28,12
+searches,ultimate beneficiary renewal registration Commercial Register Article 18 bis,T2-A14 T6-P,8,5
+searches,What could stop the Ministry from renewing my business registration?,T2-A14 T6-P,1,4
+searches,renewing business registration stop refuse reasons,T2-A14 T6-P,4,10
+searches,Decision No. 68 of 2018 Article 14 renewal,T2-A14 T6-P,1,2
+searches,Decision No. 68 of 2018 Article 14 renewal registration,T2-A14 T6-P,2,2
+searches,"I want to open a fast food restaurant in the governorate that has the fewest of them. Which one is it, how many are there, and what approval will I need?",T4-P,1,1
+searches,fast food restaurant approval license requirements Sijilat,T4-P,1,1

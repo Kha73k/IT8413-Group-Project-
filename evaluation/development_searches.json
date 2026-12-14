@@ -1,0 +1,200 @@
+{
+ "about": "Document searches the tool made while answering development questions and development probes (14 Dec 2026 and earlier; never a held-out question), plus each question as the user typed it. right_passages: the passages that answer the question, any one is enough. Used by retrieval_eval.py to compare rankings.",
+ "questions": [
+  {
+   "question": "What is the punishment for running a business without the licence it needs?",
+   "right_passages": [
+    "T1-A27"
+   ],
+   "searches": [
+    "What is the punishment for running a business without the licence it needs?",
+    "punishment running business without licence penalty fine",
+    "punishment running business without licence",
+    "punishment for running a business without a licence",
+    "penalties violations Legislative Decree No. 27 of 2015",
+    "punishment operating business without licence penalty",
+    "penalty fine imprisonment license without",
+    "punishment running a business without a licence penalty"
+   ],
+   "repeat_test": true
+  },
+  {
+   "question": "How many Arabic restaurants are in the Southern governorate? And according to Sijilat, what approval does a new restaurant need, and how long does it take?",
+   "right_passages": [
+    "T4-P"
+   ],
+   "searches": [
+    "How many Arabic restaurants are in the Southern governorate? And according to Sijilat, what approval does a new restaurant need, and how long does it take?",
+    "restaurant approval time Sijilat",
+    "restaurant approval Sijilat time duration"
+   ],
+   "repeat_test": true
+  },
+  {
+   "question": "What must a business display at its place of business?",
+   "right_passages": [
+    "T2-A11"
+   ],
+   "searches": [
+    "What must a business display at its place of business?",
+    "display at its place of business",
+    "Implementing Regulation Article 15 commercial register certificate place of business",
+    "display place of business license commercial register",
+    "display place of business license commercial register name sign",
+    "display * place of business",
+    "display place of business license name sign"
+   ],
+   "repeat_test": true
+  },
+  {
+   "question": "If the Ministry does not answer a business registration application within 30 days, is the application approved automatically?",
+   "right_passages": [
+    "T2-A7"
+   ],
+   "searches": [
+    "If the Ministry does not answer a business registration application within 30 days, is the application approved automatically?",
+    "30 days application approved automatically registration Ministry",
+    "application within 30 days approved automatically ministry business registration",
+    "business registration application 30 days approved automatically",
+    "application within 30 days approved automatically",
+    "30 days application approval Ministry registration",
+    "30 days application approval ministry",
+    "application period days ministry response approval"
+   ],
+   "repeat_test": true
+  },
+  {
+   "question": "How much is the yearly fee for being registered in the Commercial Register?",
+   "right_passages": [
+    "T1-A28"
+   ],
+   "searches": [
+    "How much is the yearly fee for being registered in the Commercial Register?",
+    "yearly fee Commercial Register",
+    "fee Commercial Register renew Implementing Regulation",
+    "fee amount dinars registration renewal",
+    "fee Commercial Register renewal amount Bahrain Dinars",
+    "fee Implementing Regulation No. 126/2016 Commercial Register",
+    "Commercial Register yearly fee registration",
+    "fee Commercial Register renewal amount Bahrain dinars",
+    "Implementing Regulation Commercial Register fee amount",
+    "yearly fee Commercial Register registration",
+    "fees Commercial Register renewal Implementing Regulation",
+    "fee amount Bahrain dinars Commercial Register renewal",
+    "fee registration renewal Commercial Register Implementing Regulation",
+    "fee dinars BD renewal Commercial Register",
+    "fee Commercial Register renewal Implementing Regulation",
+    "fee registration Commercial Register Implementing Regulation",
+    "fee Commercial Register renewal amount",
+    "fee Implementing Regulation Commercial Register"
+   ],
+   "repeat_test": true
+  },
+  {
+   "question": "If a business's registration details change, how many days does the owner have to report it?",
+   "right_passages": [
+    "T1-A11",
+    "T2-A3"
+   ],
+   "searches": [
+    "If a business's registration details change, how many days does the owner have to report it?",
+    "change registration details report days deadline",
+    "registration details change notify days reporting period",
+    "change registration details report days"
+   ]
+  },
+  {
+   "question": "How many partners can a limited liability company (WLL) have, and how much money does it need to start?",
+   "right_passages": [
+    "T3-S20"
+   ],
+   "searches": [
+    "How many partners can a limited liability company (WLL) have, and how much money does it need to start?",
+    "limited liability company WLL partners capital minimum amount"
+   ]
+  },
+  {
+   "question": "When must a trader declare the ultimate beneficiary, and what can the Ministry do if the details are wrong?",
+   "right_passages": [
+    "T1-A18bis"
+   ],
+   "searches": [
+    "When must a trader declare the ultimate beneficiary, and what can the Ministry do if the details are wrong?",
+    "ultimate beneficiary trader declare details wrong Ministry",
+    "Article 20 measures Commercial Register Law"
+   ],
+   "repeat_test": true
+  },
+  {
+   "question": "According to the MOIC Procedures Guide, how many partners can a limited liability company (WLL) have, and how much money does it need to start?",
+   "right_passages": [
+    "T3-S20"
+   ],
+   "searches": [
+    "According to the MOIC Procedures Guide, how many partners can a limited liability company (WLL) have, and how much money does it need to start?",
+    "limited liability company WLL partners number capital start"
+   ],
+   "repeat_test": true
+  },
+  {
+   "question": "My shop has been closed for renovation for 10 months. How long can I stop trading before I lose my registration, and what can I do about it?",
+   "right_passages": [
+    "T1-A13",
+    "T2-A15"
+   ],
+   "searches": [
+    "My shop has been closed for renovation for 10 months. How long can I stop trading before I lose my registration, and what can I do about it?",
+    "stop trading renovation cancel commercial registration duration",
+    "stop trading suspend business cease practice Commercial Register cancellation",
+    "stop practicing commercial activity period stop trading cancellation remove register",
+    "Article 20 of Order No 126 of 2016 omission of registration cessation of activity"
+   ],
+   "repeat_test": true
+  },
+  {
+   "question": "I have registered my restaurant but the licence is not issued yet. Can I start serving customers in the meantime?",
+   "right_passages": [
+    "T1-A7"
+   ],
+   "searches": [
+    "I have registered my restaurant but the licence is not issued yet. Can I start serving customers in the meantime?",
+    "start serving customers licence not issued restaurant",
+    "commence business activity before obtaining license commercial register law"
+   ],
+   "repeat_test": true
+  },
+  {
+   "question": "What could stop the Ministry from renewing my business registration?",
+   "right_passages": [
+    "T2-A14",
+    "T6-P"
+   ],
+   "searches": [
+    "What could stop the Ministry from renewing my registration?",
+    "refuse renewal registration grounds Ministry Commercial Register Law Implementing Regulation",
+    "refuse renewal of registration commercial register application conditions",
+    "rejection reasons application registration renewal commercial register article",
+    "refuse application conditions registration commercial register article",
+    "Article 7 Commercial Register Implementing Regulation rejection reasons conditions",
+    "Article 6 Commercial Register Implementing Regulation rejection conditions",
+    "Article 6 Implementing Regulation Commercial Register",
+    "ultimate beneficiary renewal registration Commercial Register Article 18 bis",
+    "What could stop the Ministry from renewing my business registration?",
+    "renewing business registration stop refuse reasons",
+    "Decision No. 68 of 2018 Article 14 renewal",
+    "Decision No. 68 of 2018 Article 14 renewal registration"
+   ],
+   "repeat_test": true
+  },
+  {
+   "question": "I want to open a fast food restaurant in the governorate that has the fewest of them. Which one is it, how many are there, and what approval will I need?",
+   "right_passages": [
+    "T4-P"
+   ],
+   "searches": [
+    "I want to open a fast food restaurant in the governorate that has the fewest of them. Which one is it, how many are there, and what approval will I need?",
+    "fast food restaurant approval license requirements Sijilat"
+   ]
+  }
+ ]
+}
