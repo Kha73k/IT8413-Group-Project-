@@ -1,0 +1,265 @@
+block,area,town,basis,evidence
+101,Hidd,Hidd,Official place name,"Hidd Fisherman Port (data.gov.bh, seaports)"
+102,Hidd,Hidd,Official place name,"Hidd Primary & Intermediate Boys School (data.gov.bh, public-schools)"
+104,Hidd,Hidd,OpenStreetMap,Place 'Al-Hidd' is 0.18 km from the block's businesses
+106,Hidd,Hidd,Official place name,"Hidd Primary Boys School (data.gov.bh, public-schools)"
+107,Hidd,Hidd,Official place name,"Hidd Charity Social Center (data.gov.bh, social-centers)"
+108,Hidd,Hidd,Official place name,"Hidd South Mosque (data.gov.bh, religious-places)"
+109,Hidd,Hidd,Official place name,"Hidd Plaza (data.gov.bh, shopping-malls)"
+110,Hidd,Hidd,Official place name,"Hidd Secondary Girls School (data.gov.bh, public-schools)"
+111,Hidd,Hidd,Neighbouring blocks,"Nearest confirmed blocks: 112 (0.85 km) and 110 (1.26 km), both Hidd"
+112,Hidd,Hidd,Official place name,"Hidd Garden 112 (data.gov.bh, gardens)"
+113,Hidd,Hidd,Official place name,"Post Office - Lulu Mall Hidd (data.gov.bh, government-offices)"
+115,Hidd,Hidd,Official place name,"Hidd Petrol Station (data.gov.bh, petrol-stations)"
+116,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+128,Hidd,Hidd,Official place name,"Police Station - Hidd (data.gov.bh, police-and-fire-department)"
+202,Muharraq City,Muharraq City,Official place name,"Muharraq Al Khubra Garden (data.gov.bh, gardens)"
+203,Muharraq City,Muharraq City,Official place name,"Muharraq Social Welfare Center (data.gov.bh, social-centers)"
+204,Muharraq City,Muharraq City,Official place name,"Al Muharraq Secondary Boys School (data.gov.bh, public-schools)"
+205,Muharraq City,Muharraq City,Neighbouring blocks,"Nearest confirmed blocks: 203 (0.27 km) and 204 (0.39 km), both Muharraq City"
+206,Muharraq City,Muharraq City,Official place name,"Muharraq Garden 206 (data.gov.bh, gardens)"
+207,Muharraq City,Muharraq City,Official place name,"Muharraq Garden 207 (data.gov.bh, gardens)"
+208,Muharraq City,Muharraq City,OpenStreetMap,Place 'Muharraq' is 0.63 km from the block's businesses
+209,Muharraq City,Muharraq City,Neighbouring blocks,"Nearest confirmed blocks: 211 (0.38 km) and 206 (0.47 km), both Muharraq City"
+210,Muharraq City,Muharraq City,Official place name,"Al Muharraq Primary Girls School (data.gov.bh, public-schools)"
+211,Muharraq City,Muharraq City,Official place name,"Muharraq Security Complex (data.gov.bh, government-offices)"
+212,Muharraq City,Muharraq City,Neighbouring blocks,"Nearest confirmed blocks: 210 (0.26 km) and 206 (0.53 km), both Muharraq City"
+213,Muharraq City,Muharraq City,OpenStreetMap,Place 'Muharraq' is 0.47 km from the block's businesses
+214,Muharraq City,Muharraq City,OpenStreetMap,Place 'Muharraq' is 0.24 km from the block's businesses
+215,Muharraq City,Muharraq City,Official place name,"Post Office - Muharraq (data.gov.bh, government-offices)"
+216,Muharraq City,Muharraq City,Official place name,"Public Security - Muharraq (data.gov.bh, police-and-fire-department)"
+221,Busaiteen,Busaiteen,Official place name,"Al Busaiteen Primary Boys School (data.gov.bh, public-schools)"
+222,Busaiteen,Busaiteen,Ministry of Housing,Listed under this area on the ministry's 'Corners annexation in housing areas' page
+223,Busaiteen,Busaiteen,Official place name,"Busaiteen Club Mosque (data.gov.bh, religious-places)"
+224,Busaiteen,Busaiteen,Official place name,"Al Busaiteen Intermediate Boys School (data.gov.bh, public-schools)"
+225,Busaiteen,Busaiteen,Official place name,"Busaiteen Garden 225 (data.gov.bh, gardens)"
+226,Busaiteen,Busaiteen,Official place name,"Busaiteen Garden 226 (data.gov.bh, gardens)"
+227,Busaiteen,Busaiteen,Official place name,"Busaiteen South Mosque (data.gov.bh, religious-places)"
+228,Busaiteen,Busaiteen,Official place name,"Al Busaiteen Intermediate Girls School (data.gov.bh, public-schools)"
+231,Dair,Dair,Official place name,"Al Dair Garden (data.gov.bh, gardens)"
+232,Dair,Dair,Official place name,"Al Dair East Mosque (data.gov.bh, religious-places)"
+233,Dair,Dair,Official place name,"Al Dair Primary & Intermediate Girls School (data.gov.bh, public-schools)"
+234,Samaheej,Samaheej,Official place name,"Samaheej Cemetery (data.gov.bh, cemeteries)"
+235,Samaheej,Samaheej,Official place name,"Samaheej Fitness Youth Center (data.gov.bh, youth-centers)"
+236,Samaheej,Samaheej,Official place name,"Samaheej Primary & Intermediate Boys School (data.gov.bh, public-schools)"
+240,Arad,Arad,Official place name,"Arad Intermediate Girls School (data.gov.bh, public-schools)"
+241,Arad,Arad,Official place name,"Arad Cemetery (data.gov.bh, cemeteries)"
+242,Arad,Arad,Official place name,"Arad Youth Center (data.gov.bh, youth-centers)"
+243,Arad,Arad,Official place name,"Arad Garden 243 (data.gov.bh, gardens)"
+244,Arad,Arad,Official place name,"Arad Garden 244 (data.gov.bh, gardens)"
+246,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+251,Galali,Galali,Official place name,"Qalali Garden (data.gov.bh, gardens)"
+252,Galali,Galali,Official place name,"Qalali West Mosque (data.gov.bh, religious-places)"
+253,Galali,Galali,Official place name,"Qalali Northern Mosque (data.gov.bh, religious-places)"
+254,Galali,Galali,Official place name,"Qalali Primary Boys School (data.gov.bh, public-schools)"
+255,Galali,Galali,Official place name,"Qalali Petrol Station (data.gov.bh, petrol-stations)"
+257,Amwaj Islands,Amwaj Islands,Official place name,"Amwaj Marina Club (data.gov.bh, other-sports-facilities)"
+258,Amwaj Islands,Amwaj Islands,Official place name,"Amwaj Drive (data.gov.bh, shopping-malls)"
+263,Diyar Al Muharraq,Diyar Al Muharraq,Official place name,"Diyar Medical Center (data.gov.bh, health-medical-centers)"
+264,Diyar Al Muharraq,Diyar Al Muharraq,Official place name,"Al Diyar Garden (data.gov.bh, gardens)"
+269,Dilmunia,Dilmunia,Official place name,"Dilmunia Island (data.gov.bh, landmarks)"
+301,Manama Centre,Manama,Official place name,"Manama Secondary Girls School (data.gov.bh, public-schools)"
+302,Manama Centre,Manama,OpenStreetMap,Place 'Manama' is 0.94 km from the block's businesses
+303,Naim,Manama,Official place name,"Al Naim Health Center (data.gov.bh, health-medical-centers)"
+304,Manama Centre,Manama,Official place name,"Post Office - Manama (data.gov.bh, government-offices)"
+305,Manama (other),Manama,Neighbouring blocks,"Nearest confirmed blocks: 306 (0.39 km) and 301 (0.53 km), both in Manama"
+306,Ras Rumman,Manama,Official place name,"Ras Rumman Garden (data.gov.bh, gardens)"
+307,Hoora,Manama,Official place name,"Al Hoora Mosque - Haddadah (data.gov.bh, religious-places)"
+308,Gudaibiya,Manama,Official place name,"Police Station - Al Qudaybiyah (data.gov.bh, police-and-fire-department)"
+309,Salmaniya,Manama,Official place name,"Al Salmaniya Garden (data.gov.bh, gardens)"
+311,Salmaniya,Manama,Official place name,"Alsalmaniya Intermediate Boys School (data.gov.bh, public-schools)"
+312,Qufool,Manama,Official place name,"Al Guful Garden (data.gov.bh, gardens)"
+313,Naim,Manama,OpenStreetMap,Place 'Naim' is 0.41 km from the block's businesses
+314,Naim,Manama,Official place name,"Naim Secondary Boys School (data.gov.bh, public-schools)"
+315,Manama Centre,Manama,Official place name,"Manama Municipality (data.gov.bh, government-offices)"
+316,Manama (other),Manama,Neighbouring blocks,"Nearest confirmed blocks: 306 (0.43 km) and 304 (0.81 km), both in Manama"
+317,Diplomatic Area,Manama,Official place name,"Post Office - Diplomatic (data.gov.bh, government-offices)"
+318,Hoora,Manama,Official place name,"Al Hoora Secondary Girls School (data.gov.bh, public-schools)"
+319,Hoora,Manama,Official place name,"Al Hoora Health Center (data.gov.bh, health-medical-centers)"
+320,Hoora,Manama,Official place name,"Al Hoora Plaza 1 (data.gov.bh, hotels-apartments)"
+321,Gudaibiya,Manama,Official place name,"Alqudaybiyah Mosque - Shaikh Isa Mosque (data.gov.bh, religious-places)"
+322,Hoora,Manama,Neighbouring blocks,"Nearest confirmed blocks: 320 (0.44 km) and 319 (0.58 km), both Hoora"
+323,Hoora,Manama,OpenStreetMap,Place 'Al Hoora' is 0.33 km from the block's businesses
+324,Juffair,Manama,Official place name,"Al Juffair Mall (data.gov.bh, shopping-malls)"
+326,Gudaibiya,Manama,Official place name,"Alqudaybiyah Garden (data.gov.bh, gardens)"
+327,Adliya,Manama,Official place name,"Aladliyah Garden (data.gov.bh, gardens)"
+328,Segaya,Manama,OpenStreetMap,Place 'Al-Suqayya' is 0.34 km from the block's businesses
+329,Salmaniya,Manama,Official place name,"Al Salmaniya Cemetery (data.gov.bh, cemeteries)"
+330,Abu Ghazal,Manama,Official place name,"Bughazal Cemetery (data.gov.bh, cemeteries)"
+331,Abu Ghazal,Manama,Official place name,"Abu Ghazal Garden (data.gov.bh, gardens)"
+332,Bu Ashira,Manama,Official place name,"Buashirah Garden (data.gov.bh, gardens)"
+333,Umm Al Hassam,Manama,Ministry of Housing,Listed under this area on the ministry's 'Corners annexation in housing areas' page
+334,Mahooz,Manama,Official place name,"Al Mahuz Garden (data.gov.bh, gardens)"
+335,Umm Al Hassam,Manama,Official place name,"Umm Alhassam Garden (data.gov.bh, gardens)"
+336,Adliya,Manama,Official place name,"Post Office - Aladliyah (data.gov.bh, government-offices)"
+337,Umm Al Hassam,Manama,Official place name,"Umm Alhassam Primary Boys School (data.gov.bh, public-schools)"
+338,Adliya,Manama,Published address,"News of Bahrain, 8 November 2026, on Decision 1211 of 2026: 'Block 338, Adliya' (https://www.newsofbahrain.com/en/article/new-look-for-adliya-dining-district)"
+339,Umm Al Hassam,Manama,Official place name,"Police Station - Umm Alhassam (data.gov.bh, police-and-fire-department)"
+340,Juffair,Manama,Official place name,"Al Juffair Garden (data.gov.bh, gardens)"
+341,Juffair,Manama,Official place name,"Al Juffair Cemetery (data.gov.bh, cemeteries)"
+342,Ghuraifa,Manama,OpenStreetMap,Place 'Al Ghurayfah' is 0.15 km from the block's businesses
+343,Mina Salman,Manama,OpenStreetMap,Place 'Mina Salman' is 0.81 km from the block's businesses
+345,Juffair,Manama,Official place name,"Juffair Square (data.gov.bh, shopping-malls)"
+346,Bahrain Bay,Manama,Official place name,"Bahrain Bay Mosque (data.gov.bh, religious-places)"
+351,Manama (other),Manama,Neighbouring blocks,"Nearest confirmed blocks: 346 (0.78 km) and 314 (1.31 km), both in Manama"
+354,Burhama,Manama,OpenStreetMap,Place 'Al-Burhama' is 0.23 km from the block's businesses
+356,Salhiya,Manama,Official place name,"Salihiya Eastern Mosque (data.gov.bh, religious-places)"
+357,Burhama,Manama,Official place name,"Al Burhama Cemetery (data.gov.bh, cemeteries)"
+358,Zinj,Manama,OpenStreetMap,Place 'Zinj' is 0.31 km from the block's businesses
+359,Zinj,Manama,Official place name,"Al Zenj Garden (data.gov.bh, gardens)"
+363,Bilad Al Qadeem,Manama,OpenStreetMap,Place 'Bilad Al Qadeem' is 0.21 km from the block's businesses
+364,Bilad Al Qadeem,Manama,OpenStreetMap,Place 'Bilad Al Qadeem' is 0.7 km from the block's businesses
+366,Adhari,Manama,Official place name,"Adhari Park (data.gov.bh, gardens)"
+368,Sehla,Sehla,Official place name,"Southern Sehla Youth Center (data.gov.bh, youth-centers)"
+373,Abu Ghazal,Manama,Neighbouring blocks,"Nearest confirmed blocks: 331 (0.62 km) and 330 (0.81 km), both Abu Ghazal"
+381,Nabih Saleh,Nabih Saleh,Official place name,"Police Station - Nabih Saleh (data.gov.bh, police-and-fire-department)"
+405,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+406,Sanabis,Sanabis,Official place name,"Sanabis Cemetery (data.gov.bh, cemeteries)"
+407,Tashan,Tashan,OpenStreetMap,Place 'Tashan' is 0.2 km from the block's businesses
+408,Sanabis,Sanabis,Official place name,"Alsanabis Intermediate Girls School (data.gov.bh, public-schools)"
+410,Sanabis,Sanabis,OpenStreetMap,Place 'Sanabis' is 0.46 km from the block's businesses
+411,Musalla,Musalla,OpenStreetMap,Place 'Al Musalla' is 0.31 km from the block's businesses
+412,Daih,Daih,Official place name,"Al Daih Charity Society (data.gov.bh, social-services)"
+413,Musalla,Musalla,OpenStreetMap,Place 'Al Musalla' is 0.51 km from the block's businesses
+414,Daih,Daih,Official place name,"Al Daih Primary & Intermediate Girls School (data.gov.bh, public-schools)"
+419,Jidhafs,Jidhafs,Official place name,"Jidhafs Social Center (data.gov.bh, social-centers)"
+421,Jidhafs,Jidhafs,Official place name,"Jidhafs Secondary Girls School (data.gov.bh, public-schools)"
+422,Jidhafs,Jidhafs,OpenStreetMap,Place 'Jid Hafs' is 0.71 km from the block's businesses
+423,Jidhafs,Jidhafs,Official place name,"Jidhafs Municipality (data.gov.bh, government-offices)"
+425,Jidhafs,Jidhafs,Official place name,"Jidhafs Primary Boys School (data.gov.bh, public-schools)"
+426,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+428,Seef,Seef,Official place name,"Al Seef Mosque (data.gov.bh, religious-places)"
+431,Jeblat Hebshi,Jeblat Hebshi,Official place name,"Jeblat Hibshi Cemetery (data.gov.bh, cemeteries)"
+433,Jeblat Hebshi,Jeblat Hebshi,Official place name,"Jeblat Hibshi Youth Center (data.gov.bh, youth-centers)"
+434,Karbabad,Karbabad,Official place name,"Karbabad Youth Center (data.gov.bh, youth-centers)"
+435,Jeblat Hebshi,Jeblat Hebshi,OpenStreetMap,Place 'Jeblat Hebshi' is 0.13 km from the block's businesses
+436,Seef,Seef,Official place name,"Al Seef Service Station (data.gov.bh, petrol-stations)"
+439,Sehla,Sehla,Official place name,"Al Sehla Primary & Intermediate Boys School (data.gov.bh, public-schools)"
+441,Sehla,Sehla,Official place name,"South Sehla Cemetery (data.gov.bh, cemeteries)"
+449,Qadam,Qadam,Official place name,"Al Qadam Cemetery (data.gov.bh, cemeteries)"
+450,Maqsha,Maqsha,Official place name,"Al Maqsha Cemetery (data.gov.bh, cemeteries)"
+457,Abu Quwa,Abu Quwa,Official place name,"Bu Quwah Cemetery (data.gov.bh, cemeteries)"
+458,Karranah,Karranah,Official place name,"Karranah Cemetery (data.gov.bh, cemeteries)"
+469,Abu Saiba,Abu Saiba,Official place name,"Abu Sayba Charity Fund (data.gov.bh, social-services)"
+473,Abu Saiba,Abu Saiba,Official place name,"Abu Saibea Primary Boys School (data.gov.bh, public-schools)"
+502,Jannusan,Jannusan,Official place name,"Jannusan Cemetery (data.gov.bh, cemeteries)"
+504,Jannusan,Jannusan,OpenStreetMap,Place 'Jannusan' is 0.77 km from the block's businesses
+505,Magaba,Magaba,OpenStreetMap,Place 'Muqaba' is 0.87 km from the block's businesses
+509,Magaba,Magaba,Official place name,"Maqabah Charity Fund (data.gov.bh, social-services)"
+513,Magaba,Magaba,OpenStreetMap,Place 'Muqaba' is 0.97 km from the block's businesses
+515,Saar,Saar,Official place name,"Sar Service Station (data.gov.bh, petrol-stations)"
+517,Saar,Saar,Neighbouring blocks,"Nearest confirmed blocks: 523 (0.37 km) and 527 (0.99 km), both Saar"
+518,Barbar,Barbar,Official place name,"Bar Bar Cemetery (data.gov.bh, cemeteries)"
+523,Saar,Saar,Official place name,"Sar Primary Boys School (data.gov.bh, public-schools)"
+525,Saar,Saar,Official place name,"Sar Mall (data.gov.bh, shopping-malls)"
+527,Saar,Saar,Official place name,"Sar Cemetery (data.gov.bh, cemeteries)"
+533,Markh,Markh,OpenStreetMap,Place 'Al Markh' is 0.61 km from the block's businesses
+536,Diraz,Diraz,Ministry of Housing,Listed under this area on the ministry's 'Corners annexation in housing areas' page
+537,Bani Jamra,Bani Jamra,OpenStreetMap,Place 'Bani Jamrah' is 0.42 km from the block's businesses
+539,Bani Jamra,Bani Jamra,OpenStreetMap,Place 'Bani Jamrah' is 0.14 km from the block's businesses
+541,Bani Jamra,Bani Jamra,Official place name,"Bani Jamrah Cemetery (data.gov.bh, cemeteries)"
+552,Budaiya,Budaiya,Official place name,"Budaiya Coastal Clinic (data.gov.bh, health-medical-centers)"
+553,Budaiya,Budaiya,Official place name,"Northern Area Municipality - Budaiya (data.gov.bh, government-offices)"
+555,Budaiya,Budaiya,Official place name,"Al Budaiya Primary & Intermediate Girls School (data.gov.bh, public-schools)"
+561,Janabiya,Janabiya,Official place name,"Al Janabiyah Cemetery (data.gov.bh, cemeteries)"
+571,Janabiya,Janabiya,Official place name,"The Park Janabiyah (data.gov.bh, shopping-malls)"
+575,Janabiya,Janabiya,Official place name,"Al Janabiyah Garden (data.gov.bh, gardens)"
+579,Janabiya,Janabiya,Published address,"District 1 Mall is in this block (data.gov.bh, shopping-malls) and the Bahrain Tourism and Exhibitions Authority places District 1 in Al Janabiya (https://www.bahrain.com/en/district)"
+581,Salman City,Salman City,Official place name,"Madinat Salman Petrol Station (data.gov.bh, petrol-stations)"
+601,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+604,Sitra,Sitra,Official place name,"Sitra Primary Girls School (data.gov.bh, public-schools)"
+606,Sitra,Sitra,Official place name,"Sitra Charity Society (data.gov.bh, social-services)"
+608,Sitra,Sitra,Official place name,"Sitra Intermediate Girls School (data.gov.bh, public-schools)"
+611,Sitra,Sitra,Official place name,"Sitra Mall (data.gov.bh, shopping-malls)"
+615,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+623,Eker,Eker,Official place name,"Western Al Akr Mosque (data.gov.bh, religious-places)"
+624,Eker,Eker,OpenStreetMap,Place 'Al Eker' is 0.65 km from the block's businesses
+626,Eker,Eker,Official place name,"Al Akr Garden (data.gov.bh, gardens)"
+633,Maameer,Maameer,Official place name,"New MaʻAmeer South Mosque (data.gov.bh, religious-places)"
+634,Maameer,Maameer,Official place name,"Al MaʻAmeer Mosque (data.gov.bh, religious-places)"
+635,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+643,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+644,Nuwaidrat,Nuwaidrat,Official place name,"Nuwaidrat Primary Girls School (data.gov.bh, public-schools)"
+646,Nuwaidrat,Nuwaidrat,Official place name,"Al Nuwaidrat Cemetery (data.gov.bh, cemeteries)"
+701,Tubli,Tubli,Neighbouring blocks,"Nearest confirmed blocks: 705 (0.96 km) and 713 (0.98 km), both Tubli"
+702,Salmabad,Salmabad,OpenStreetMap,Place 'Salmabad' is 0.55 km from the block's businesses
+704,Salmabad,Salmabad,Official place name,"Salimabad Cemetery (data.gov.bh, cemeteries)"
+705,Tubli,Tubli,Official place name,"Tubli Primary Girls School (data.gov.bh, public-schools)"
+706,Salmabad,Salmabad,Official place name,"Salimabad Primary Girls School (data.gov.bh, public-schools)"
+707,Tubli,Tubli,Neighbouring blocks,"Nearest confirmed blocks: 713 (0.53 km) and 705 (0.57 km), both Tubli"
+711,Tubli,Tubli,Official place name,"Tubli Educational Garden (data.gov.bh, gardens)"
+712,Salmabad,Salmabad,Official place name,"Salmabad Petrol Services Station (data.gov.bh, petrol-stations)"
+713,Tubli,Tubli,Official place name,"Tubli Center For Environmental Health - Public Health Department (data.gov.bh, government-offices)"
+714,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+718,Zayed Town,Zayed Town,OpenStreetMap,Place 'Zayed Town' is 0.49 km from the block's businesses
+720,Zayed Town,Zayed Town,Official place name,"Police Station - Zayed Town (data.gov.bh, police-and-fire-department)"
+721,Jid Ali,Jid Ali,Official place name,"Jidd Ali Cemetery (data.gov.bh, cemeteries)"
+729,Jurdab,Jurdab,Official place name,"Jerdab Garden (data.gov.bh, gardens)"
+732,Aali,Aali,Official place name,"AʻAli Primary Boys School (data.gov.bh, public-schools)"
+734,Aali,Aali,Official place name,"AʻAli Intermediate Boys School (data.gov.bh, public-schools)"
+738,Aali,Aali,Official place name,"A'Ali Burial Mounds (data.gov.bh, historical-sites)"
+740,Aali,Aali,Official place name,"AʻAli Sports Club (data.gov.bh, sports-facilities)"
+745,Sanad,Sanad,Official place name,"Post Office - Sanad (data.gov.bh, government-offices)"
+806,Isa Town,Isa Town,Ministry of Housing,Listed under this area on the ministry's 'Corners annexation in housing areas' page
+809,Isa Town,Isa Town,Official place name,"Police Station - Isa Town (data.gov.bh, police-and-fire-department)"
+810,Isa Town,Isa Town,Official place name,"Isa Town Intermediate Boys School (data.gov.bh, public-schools)"
+812,Isa Town,Isa Town,Official place name,"Isa Town Petrol Station (data.gov.bh, petrol-stations)"
+813,Isa Town,Isa Town,Official place name,"Isa Town Secondary Boys School (data.gov.bh, public-schools)"
+814,Isa Town,Isa Town,Official place name,"Isa Town Secondary Girls School (data.gov.bh, public-schools)"
+815,Isa Town,Isa Town,Ministry of Housing,Listed under this area on the ministry's 'Corners annexation in housing areas' page
+816,Isa Town,Isa Town,Ministry of Housing,Listed under this area on the ministry's 'Corners annexation in housing areas' page
+901,East Riffa,Riffa,Official place name,"East Riffa Souq (data.gov.bh, traditional-markets-souqs)"
+902,West Riffa,Riffa,Official place name,"West Riffa Cemetery (data.gov.bh, cemeteries)"
+903,East Riffa,Riffa,Official place name,"East Riffa Primary Boys School (data.gov.bh, public-schools)"
+904,West Riffa,Riffa,Neighbouring blocks,"Nearest confirmed blocks: 902 (0.44 km) and 912 (0.52 km), both West Riffa"
+905,East Riffa,Riffa,Neighbouring blocks,"Nearest confirmed blocks: 903 (0.22 km) and 901 (0.41 km), both East Riffa"
+907,East Riffa,Riffa,Official place name,"East Riffa Primary Girls School (data.gov.bh, public-schools)"
+908,West Riffa,Riffa,Official place name,"West Riffa Primary Girls School (data.gov.bh, public-schools)"
+909,East Riffa,Riffa,Official place name,"Police Station - Riffa (data.gov.bh, police-and-fire-department)"
+910,West Riffa,Riffa,Official place name,"West Riffa Intermediate Girls School (data.gov.bh, public-schools)"
+911,East Riffa,Riffa,Neighbouring blocks,"Nearest confirmed blocks: 909 (0.18 km) and 907 (0.39 km), both East Riffa"
+912,West Riffa,Riffa,Official place name,"West Riffa Secondary Girls School (data.gov.bh, public-schools)"
+913,Bu Kowara,Riffa,Official place name,"Al Bukowarah Garden (data.gov.bh, gardens)"
+914,Bu Kowara,Riffa,Official place name,"Al Bukowarah Mosque (data.gov.bh, religious-places)"
+915,Riffa (other),Riffa,Neighbouring blocks,"Nearest confirmed blocks: 913 (0.62 km) and 914 (0.75 km), both in Riffa"
+917,Riffa (other),Riffa,Neighbouring blocks,"Nearest confirmed blocks: 901 (0.41 km) and 913 (0.71 km), both in Riffa"
+923,East Riffa,Riffa,Neighbouring blocks,"Nearest confirmed blocks: 933 (0.35 km) and 935 (0.88 km), both East Riffa"
+925,East Riffa,Riffa,Official place name,"East Riffa Secondary Boys School (data.gov.bh, public-schools)"
+927,Riffa (other),Riffa,Neighbouring blocks,"Nearest confirmed blocks: 925 (0.43 km) and 931 (0.48 km), both in Riffa"
+928,Wadi Al Sail,Riffa,Official place name,"Wadi Alsail Primary & Intermediate Boys School (data.gov.bh, public-schools)"
+929,East Riffa,Riffa,Ministry of Housing,Listed under this area on the ministry's 'Corners annexation in housing areas' page
+931,East Riffa,Riffa,Ministry of Housing,Listed under this area on the ministry's 'Corners annexation in housing areas' page
+932,Wadi Al Sail,Riffa,Official place name,"Wadi Alsail Garden (data.gov.bh, gardens)"
+933,East Riffa,Riffa,Official place name,"Riffa Petrol Station (data.gov.bh, petrol-stations)"
+934,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+935,East Riffa,Riffa,Official place name,"East Riffa Intermediate Girls School (data.gov.bh, public-schools)"
+939,Buhair,Riffa,Official place name,"Buhair Youth Center (data.gov.bh, youth-centers)"
+941,Riffa (other),Riffa,Neighbouring blocks,"Nearest confirmed blocks: 937 (0.86 km) and 933 (1.31 km), both in Riffa"
+942,Riffa Views,Riffa,Official place name,"Al Riffa Jogging Track (data.gov.bh, entertainment-areas)"
+943,Riffa Views,Riffa,Official place name,"Riffa Views Mosque (data.gov.bh, religious-places)"
+945,Awali,Awali,Official place name,"Post Office - Awali (data.gov.bh, government-offices)"
+948,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+949,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+952,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+957,Khalifa City,Khalifa City,Official place name,"Madinat Khalifa Mosque (data.gov.bh, religious-places)"
+999,Durrat Al Bahrain,Durrat Al Bahrain,Official place name,"Medical Center - Durrat Al Bahrain (data.gov.bh, health-medical-centers)"
+1012,Hamala,Hamala,OpenStreetMap,Place 'Hamalah' is 0.72 km from the block's businesses
+1014,Hamala,Hamala,Published address,"Hotel owner's page: 'Building 282, Road 1403, Block 1014, Al Liwan Mall, Al Hamala' (https://www.frasersproperty.com/hospitality/what-we-do/fs-al-liwan-bahrain)"
+1019,Damistan,Damistan,Official place name,"Damistan Cemetery (data.gov.bh, cemeteries)"
+1022,Damistan,Damistan,Official place name,"Damistan Youth Center (data.gov.bh, youth-centers)"
+1025,Karzakan,Karzakan,Official place name,"Karzakkan Youth Center (data.gov.bh, youth-centers)"
+1032,Malkiya,Malkiya,Official place name,"Almalkiya Petrol Station (data.gov.bh, petrol-stations)"
+1033,Malkiya,Malkiya,Official place name,"Al Malkiya Primary & Intermediate Girls School (data.gov.bh, public-schools)"
+1034,Malkiya,Malkiya,Official place name,"Almalkiya Garden (data.gov.bh, gardens)"
+1038,Sadad,Sadad,Official place name,"Sadad Youth Center (data.gov.bh, youth-centers)"
+1046,Dar Kulaib,Dar Kulaib,Official place name,"Dar Kulaib Sports Club (data.gov.bh, sports-facilities)"
+1048,Dar Kulaib,Dar Kulaib,Official place name,"Dar Kulaib Cemetery (data.gov.bh, cemeteries)"
+1054,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+1056,Zallaq,Zallaq,Official place name,"Al Zallaq Primary & Intermediate Boys School (data.gov.bh, public-schools)"
+1057,Zallaq,Zallaq,Official place name,"Zallaq Youth Center (data.gov.bh, youth-centers)"
+1058,Area not confirmed,Area not confirmed,Not confirmed,No published source found for this block
+1203,Hamad Town,Hamad Town,Official place name,"Police Station - Madinat Hamad (data.gov.bh, police-and-fire-department)"
+1204,Hamad Town,Hamad Town,Official place name,"Hamad Town Intermediate Girls School (data.gov.bh, public-schools)"
+1206,Hamad Town,Hamad Town,Official place name,"Hamad Town Primary Boys School (data.gov.bh, public-schools)"
+1215,Hamad Town,Hamad Town,Ministry of Housing,Listed under this area on the ministry's 'Corners annexation in housing areas' page
+1218,Hamad Town,Hamad Town,Official place name,"Hamad Town Secondary Girls School (data.gov.bh, public-schools)"
