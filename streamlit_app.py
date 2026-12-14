@@ -24,7 +24,7 @@ import retrieval
 ROOT = Path(__file__).resolve().parent
 DESIGN = ROOT / "design"
 MAX_QUESTION = 1000
-EXAMPLES = ["Which governorate has the most coffee shops?", "What must a business display at its place of business?",
+EXAMPLES = ["How many coffee shops are there in Juffair?", "What must a business display at its place of business?",
             "How much Agriculture land does the Northern governorate have?", "Will a bakery succeed in Riffa?"]
 GROUPS = [("governorate", "Governorate"), ("category", "Business category"), ("subtype", "Business type"),
           ("land_category", "Land use"), ("nationality", "Nationality"), ("sex", "Sex")]
@@ -350,7 +350,9 @@ def show_turn(r):
         if computed:
             with st.expander(f"Computed figures ({len(computed)})", icon=":material/calculate:"):
                 for c in computed:
-                    st.code(f"{c['name']}({json.dumps(c['args'])})\n{json.dumps(c['result'], indent=1)}", language="text")
+                    # Lists of plain values (block numbers) go on one line, or a town fills the screen with digits.
+                    result = re.sub(r"\[[^][{}]*\]", lambda m: " ".join(m[0].split()), json.dumps(c["result"], indent=1))
+                    st.code(f"{c['name']}({json.dumps(c['args'])})\n{result}", language="text", wrap_lines=True)
         st.caption(f"{r['model']}, {r['mode']}, {r['latency_s']} s, {r['tokens']['total']:,} tokens, "
                    f"{r['requests']} request{'' if r['requests'] == 1 else 's'}")
 
@@ -366,9 +368,9 @@ def new_session():
 
 
 with tab_ask:
-    # The page always answers with the final version of the tool: v2 once the intervention is set, v1 until then.
+    # The page always answers with the final version of the tool: the latest intervention set in config.json.
     # Control and baseline are evaluation runs only (evaluation/run_eval.py); the Query log tab shows the settings.
-    mode = "v2" if pipeline.varied_setting()["changed"] else "v1"
+    mode = pipeline.final_version()
     with st.container(horizontal=True, vertical_alignment="center"):
         st.caption(f"Answers by {cfg['model']}, tool version {mode}. Settings are on the Query log tab.")
         st.button("New session", on_click=new_session, icon=":material/restart_alt:")
@@ -400,16 +402,18 @@ with tab_ask:
 
 with tab_log:
     left, right = st.columns(2)
-    with left, card("model", "Model and settings", f"Requests logged today: {pipeline.requests_today()} of "
-                    f"{cfg['limits']['requests_per_day']} (free-tier daily limit, resets midnight Pacific)."):
-        st.table({"setting": ["model", *pipeline.settings("v1")],
-                  "value": [cfg["model"], *map(str, pipeline.settings("v1").values())]}, hide_index=True)
+    with left, card("model", "Model and settings", f"Model requests logged here today: {pipeline.requests_today()}. "
+                    f"The free tier allows {cfg['limits']['requests_per_day']} a day for each key and resets at midnight Pacific."):
+        now = pipeline.settings(pipeline.final_version())
+        st.table({"setting": ["model", "tool version", *now],
+                  "value": [cfg["model"], pipeline.final_version(), *map(str, now.values())]}, hide_index=True)
         st.caption(cfg["limits"]["source"])
-    with right, card("varied", "Setting varied between v1 and v2", pipeline.varied_setting()["reason"]):
-        changed = pipeline.varied_setting()["changed"]
-        if changed:
-            st.table([{"setting": s, "v1": str(v["v1"]), "v2": str(v["v2"])} for s, v in changed.items()], hide_index=True)
-        else:
+    with right, card("varied", "Setting varied between versions", "Each version changes one setting of the version before it."):
+        for v in pipeline.interventions():
+            for name, values in v["changed"].items():
+                st.table({"setting": [name], **{version: [str(value)] for version, value in values.items()}}, hide_index=True)
+            st.caption(literal(v["reason"]))
+        if not pipeline.interventions():
             st.markdown("None yet: v2 is identical to v1 until the intervention is chosen.")
 
     with card("log", "Every question asked", "Newest first. Each row is one record in logs/query_log.jsonl."):
@@ -421,7 +425,12 @@ with tab_log:
                 "citations": ", ".join(c["id"] for c in r["citations"]), "latency (s)": r["latency_s"],
                 "tokens": r["tokens"]["total"], "checks": f"{len(r['verification']['issues'])} flagged"
                 if (r.get("verification") or {}).get("issues") else ""} for r in rows]),
-                hide_index=True, height=420, alt="Query log: every question with its answer, citations, latency and tokens")
+                hide_index=True, height=420, column_config={
+                    "time (UTC)": st.column_config.Column(width=145), "mode": st.column_config.Column(width=60),
+                    "question": st.column_config.Column(width=190), "answer": st.column_config.Column(width=190),
+                    "citations": st.column_config.Column(width=90), "latency (s)": st.column_config.Column(width=75),
+                    "tokens": st.column_config.Column(width=60), "checks": st.column_config.Column(width=70)},
+                alt="Query log: every question with its answer, citations, latency and tokens")
             st.download_button("Download log (JSONL)", data=pipeline.LOG.read_bytes(), file_name="query_log.jsonl",
                                mime="application/x-ndjson", on_click="ignore", icon=":material/download:")
         else:
@@ -436,9 +445,13 @@ with tab_src:
         st.dataframe(pd.DataFrame([{"ID": s["id"], "Source": s["title"], "Publisher": s["publisher"], "Link": s["url"],
                                     "Retrieved": s["retrieved"], "In this copy": "no" if s["id"] in gone else "yes"}
                                    for s in a["sources"]]),
-                     hide_index=True, column_config={"Link": st.column_config.LinkColumn(display_text="Open")},
+                     hide_index=True, column_config={
+                         "ID": st.column_config.Column(width=40), "Source": st.column_config.Column(width=340),
+                         "Publisher": st.column_config.Column(width=220), "Retrieved": st.column_config.Column(width=90),
+                         "Link": st.column_config.LinkColumn(display_text="Open", width=60)},
                      alt="Sources: datasets and documents with publisher, link and retrieval date")
     with card("limits", "Limits of use", ""):
         st.markdown(literal(a["limits"]))
     with card("licence", "Licence and attribution", ""):
-        st.markdown(f"{literal(a['licence'])}\n\n{literal(a['analysis'])}\n\nData extracted: {', '.join(a['extracted'])}")
+        st.markdown(f"{literal(a['licence'])}\n\n{literal(a['areas'])}\n\n{literal(a['analysis'])}\n\n"
+                    f"Data extracted: {', '.join(a['extracted'])}")

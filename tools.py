@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
 
+import llm
 import retrieval
 
 ROOT = Path(__file__).resolve().parent
@@ -40,6 +41,13 @@ def values(table, field):
 
 
 GOVERNORATES = ["Capital", "Muharraq", "Northern", "Southern"]
+UNKNOWN_AREA = "Area not confirmed"
+
+
+def areas():
+    """{lower-case name: name} of every area and town a business block was matched to (source D5)."""
+    names = {n for r in data()["businesses"] for n in (r["area"], r["town"])}
+    return {n.lower(): n for n in sorted(names) if n != UNKNOWN_AREA and not n.endswith("(other)")}
 
 
 def _match(table, field, wanted, partial=False):
@@ -71,29 +79,49 @@ def _filters(table, spec):
     return keep, chosen, None
 
 
-def count_businesses(governorate=None, category=None, subtype=None, block=None, name=None, group_by=None):
+def count_businesses(governorate=None, category=None, subtype=None, block=None, name=None, group_by=None, area=None,
+                     area_lookup=False):
+    """area_lookup is the v2 setting (call() passes it): without it the function knows governorates and blocks only."""
+    if area and not area_lookup:
+        return {"error": "bad arguments for count_businesses: unknown argument 'area'"}
+    place = areas().get(area.strip().lower()) if area else None
+    if area and not place:
+        return {"error": f"unknown area '{area}'. Valid values: {', '.join(areas().values())}"}
     keep, applied, err = _filters("businesses", {"governorate": (governorate, False), "category": (category, True),
                                                  "subtype": (subtype, True)})
     if err:
         return {"error": err}
-    rows = [r for r in data()["businesses"] if keep(r)
-            and (block is None or r["block"] == int(block))
-            and (not name or name.strip().lower() in r["name"].lower())]
+    in_place = lambda r: (r["governorate"] in applied.get("governorate", GOVERNORATES) and (block is None or r["block"] == int(block))
+                          and (not place or place in (r["area"], r["town"])))
+    rows = [r for r in data()["businesses"] if keep(r) and in_place(r) and (not name or name.strip().lower() in r["name"].lower())]
     if block is not None:
         applied["block"] = int(block)
     if name:
         applied["name contains"] = name
+    if place:
+        applied["area"] = place
     out = {"dataset": "businesses (restaurants & cafes + other shops, registration snapshot)",
            "filters_applied": applied, "count": len(rows)}
+    if place:
+        out["blocks_in_area"] = sorted({r["block"] for r in data()["businesses"] if place in (r["area"], r["town"])})
+    fields = ("governorate", "category", "subtype", "block") + (("area",) if area_lookup else ())
     if group_by:
-        if group_by not in ("governorate", "category", "subtype", "block"):
-            return {"error": "group_by must be governorate, category, subtype or block"}
+        if group_by not in fields:
+            return {"error": f"group_by must be {', '.join(fields[:-1])} or {fields[-1]}"}
         groups = Counter(r[group_by] for r in rows)
-        out["groups"] = dict(groups.most_common(25))
-        if len(groups) > 25:
-            out["note"] = f"{len(groups)} groups; the 25 largest are shown"
+        # Every group, also the ones with none: "which area has the fewest" and "where is there no pharmacy yet" need
+        # all of them. Places are compared within the chosen place, types within the chosen type.
+        by_place = group_by in ("governorate", "block", "area")
+        same_type = _filters("businesses", {"category": (category, True), "subtype": (subtype, True)})[0]
+        groups.update({r[group_by]: 0 for r in data()["businesses"] if (in_place(r) if by_place else same_type(r))})
+        out["groups"] = dict(groups.most_common())
+        named = {g: n for g, n in groups.items() if g != UNKNOWN_AREA}
+        if named and group_by in ("area", "subtype"):  # long lists: the code names both ends, so the model cannot pick the wrong line
+            for end, n in (("most", max(named.values())), ("fewest", min(named.values()))):
+                out[end] = {"count": n, "in": sorted(g for g in named if named[g] == n)}
     if name or len(rows) <= 10:
-        out["rows"] = [{k: r[k] for k in ("name", "category", "subtype", "block", "governorate")} for r in rows[:20]]
+        shown = ("name", "category", "subtype", "block", "governorate") + (("area",) if area_lookup else ())
+        out["rows"] = [{k: r[k] for k in shown} for r in rows[:20]]
     return out
 
 
@@ -156,7 +184,9 @@ def get_land_use(period=None, governorate=None, category=None, group_by=None):
         out["area_m2"] = out["area_km2"] = None
         out["note"] = "No published value for this selection."
         return out
-    out["area_m2"], out["area_km2"] = round(sum(known), 1), round(sum(known) / 1e6, 3)
+    km2 = sum(known) / 1e6
+    # As many decimals as people quote: given 37.315, the model rounded again and wrote 37.32 for 37.3146.
+    out["area_m2"], out["area_km2"] = round(sum(known), 1), round(km2, 2 if km2 >= 1 else 4)
     if group_by:
         if group_by not in ("governorate", "category"):
             return {"error": "group_by must be governorate, category or period"}
@@ -194,9 +224,16 @@ def calculate(expression):
         return {"error": f"cannot calculate '{expression}': {e}"}
 
 
-def search_documents(query, k=4, chunking="structure"):
-    hits = retrieval.search(query, k, chunking)
-    return {"query": query, "passages": [{"id": p["id"], "document": p["document"], "title": p["title"],
+def search_documents(query, k=4, chunking="structure", ranking="bm25"):
+    note = {}
+    try:
+        hits = retrieval.search(query, k, chunking, ranking)
+    except (llm.LLMError, llm.QuotaExhausted):
+        if ranking == "bm25":
+            raise
+        # The embedding service is down or its quota is used up: search by words instead, and say so in the log.
+        hits, note = retrieval.search(query, k, chunking), {"ranking": "bm25, because the embedding service did not answer"}
+    return {"query": query, **note, "passages": [{"id": p["id"], "document": p["document"], "title": p["title"],
                                           "page": p["page"], "text": p["text"], **({"note": p["note"]} if p["note"] else {})}
                                          for p in hits]}
 
@@ -204,12 +241,12 @@ def search_documents(query, k=4, chunking="structure"):
 FUNCTIONS = {f.__name__: f for f in (count_businesses, get_population, get_land_use, calculate, search_documents)}
 
 
-def declarations():
+def declarations(settings):
     """Gemini function declarations, with the real labels so the model can pick valid values."""
     gov = {"type": "string", "enum": GOVERNORATES, "description": "One governorate. Omit for all of Bahrain."}
     s = lambda d: {"type": "string", "description": d}
     pop_periods, land_periods = values("population", "period"), values("land_use", "period")
-    return [
+    found = [
         {"name": "count_businesses",
          "description": "Count registered businesses (restaurants, cafes and other shops) by location and type. "
                         "Location is known by governorate and block only. Returns the count, optional groups, "
@@ -250,16 +287,30 @@ def declarations():
          "parameters": {"type": "object", "properties": {"query": s("What to look for, in plain words")},
                         "required": ["query"]}},
     ]
+    if settings.get("area_lookup"):  # v2: the same function, which now also understands area names
+        count = found[0]
+        count["description"] = count["description"].replace("governorate and block only", "governorate, block and area name")
+        count["parameters"]["properties"]["area"] = s(
+            "A town or neighbourhood, for any place that is not one of the four governorates. 'Muharraq' means the "
+            "governorate unless the user says the city. Values: " + ", ".join(areas().values()))
+        count["parameters"]["properties"]["group_by"]["enum"].append("area")
+    if settings.get("ranking") == "embeddings":  # v3: the search compares meaning, so it needs a question, not keywords
+        found[-1]["parameters"]["properties"]["query"] = s(
+            "The question to answer, as one full sentence in the user's own words; for a follow-up, include what it "
+            "refers to. The search compares meaning, so do not send a list of keywords.")
+    return found
 
 
 def call(name, args, settings):
     if name not in FUNCTIONS:
         return {"error": f"unknown function {name}"}
     if name == "search_documents":
-        args = dict(args, k=settings["top_k"], chunking=settings["chunking"])
+        args = dict(args, k=settings["top_k"], chunking=settings["chunking"], ranking=settings.get("ranking", "bm25"))
+    if name == "count_businesses":
+        args = dict(args, area_lookup=settings.get("area_lookup", False))
     try:
         return FUNCTIONS[name](**args)
-    except TypeError as e:
+    except (TypeError, ValueError) as e:
         return {"error": f"bad arguments for {name}: {e}"}
 
 
@@ -282,4 +333,25 @@ if __name__ == "__main__":
     assert checks[3]["area_m2"] is None and checks[3]["missing_values"]
     assert "error" in calculate("9 ** 9 ** 9")
     assert "error" in checks[5] and "error" in checks[6]
+    assert get_land_use(period="2026-02", governorate="Northern", category="Residential")["area_km2"] == 37.31
+    assert "error" in call("count_businesses", {"block": "near 346"}, {})
+    # Areas: Riffa takes in East and West Riffa; v1 knows no areas; blocks without a confirmed area are never counted.
+    riffa = count_businesses(area="riffa", subtype="American Restaurants", area_lookup=True)
+    assert riffa["count"] == 0 and {903, 910} <= set(riffa["blocks_in_area"]) and 718 not in riffa["blocks_in_area"]
+    assert count_businesses(area="Riffa", area_lookup=True)["count"] > count_businesses(area="East Riffa", area_lookup=True)["count"] > 0
+    assert "error" in count_businesses(area="Riffa") and "error" in count_businesses(group_by="area")
+    assert "error" in count_businesses(area="Muharraq", area_lookup=True) and "Area not confirmed" not in areas().values()
+    assert "area" not in json.dumps(declarations({})[0]["parameters"])
+    # A comparison sees every group, also the ones with none, and only those inside the chosen place or type.
+    cafes = count_businesses(governorate="Muharraq", subtype="Coffee Shops", group_by="area", area_lookup=True)
+    assert cafes["most"] == {"count": 28, "in": ["Busaiteen"]} and cafes["fewest"] == {"count": 6, "in": ["Dilmunia"]}
+    unknown = next(r["block"] for r in data()["businesses"] if r["area"] == UNKNOWN_AREA)
+    assert "most" not in count_businesses(block=unknown, group_by="area", area_lookup=True)  # no named area to compare
+    by_area = count_businesses(governorate="Capital", category="Restaurants & cafes", group_by="area", area_lookup=True)["groups"]
+    assert len(by_area) == 43 and min(by_area.values()) == 1 and sum(by_area.values()) == 1128
+    assert count_businesses(governorate="Southern", subtype="Pharmacies", group_by="area", area_lookup=True)["groups"]["Awali"] == 0
+    saar = count_businesses(area="Saar", category="Restaurants & cafes", group_by="subtype", area_lookup=True)["groups"]
+    assert saar["Coffee Shops"] == 11 and saar["Thai Restaurants"] == 0 and "Pharmacies" not in saar
+    assert "area" in declarations({"area_lookup": True})[0]["parameters"]["properties"]
+    assert declarations({"area_lookup": True})[-1] == declarations({})[-1] != declarations({"ranking": "embeddings"})[-1]
     print("tool self-checks passed")

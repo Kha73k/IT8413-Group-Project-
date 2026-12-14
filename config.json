@@ -12,6 +12,11 @@
     "output_usd_per_million_tokens": 2.50,
     "source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, Gemini 3.5 Flash-Lite), checked 2026-09-29. Thinking tokens are billed as output. Used only to estimate cost: the project runs on the free tier."
   },
+  "embedding": {
+    "model": "gemini-embedding-2",
+    "dimensions": 768,
+    "source": "https://ai.google.dev/gemini-api/docs/embeddings, checked 2026-12-14. Free tier, with its own quota: more than 100 texts in a minute were refused when tested that day. Paid price $0.20 per 1M tokens: a search is about 20 tokens, so this adds less than $0.01 per 1,000 questions and is left out of the cost metric."
+  },
   "versions": {
     "v1": {
       "prompt": "v1",
@@ -20,12 +25,24 @@
       "max_output_tokens": 1024,
       "top_k": 4,
       "chunking": "structure",
+      "ranking": "bm25",
+      "area_lookup": false,
       "max_model_calls": 8
     },
     "v2": {
       "base": "v1",
-      "change": {},
-      "reason": "Not decided yet. Set after the v1 failure analysis (PDF 7.5): change exactly one setting, aimed at the failure category with the most failures."
+      "change": {"area_lookup": true},
+      "reason": "Largest failure group of v1 on the development questions: questions about a named place, such as Riffa. v1 knew governorates and block numbers only, so it declined questions the data can answer. v2 lets count_businesses find and group businesses by area name (source D5), and the rules say so. Nothing else changed."
+    },
+    "v3": {
+      "base": "v2",
+      "change": {"ranking": "embeddings"},
+      "reason": "Second failure group of v1 on the development questions: the search did not return the right article, because people use other words than the law (yearly fee for annual fees, punishment for penalties, refuse for refrain). v3 searches by meaning instead of by shared words: the model sends the question as a full sentence instead of keywords, and the four passages closest in meaning are returned (four, as before). On the 78 searches the tool made during development, a right passage was in the top four 68 times instead of 39 (evaluation/retrieval_eval.py). Nothing else changed."
+    },
+    "v4": {
+      "base": "v3",
+      "change": {"look_first": true},
+      "reason": "Largest failure group of v3 on 46 new questions typed in a rehearsal after the final runs of v1 to v3 (none from the test set): it said 'Not available in the sources' although it could work the figure out or find the article, for example for the population density of a governorate. v4 adds to the refusal rule that a figure the functions can give is available, and that a search is repeated in other words before refusing. On 11 new questions asked twice, 18 of 22 answers were right instead of 11, and all 12 new questions without an answer were still refused (evaluation/refusal_eval.py). Nothing else changed."
     }
   },
   "notes": {

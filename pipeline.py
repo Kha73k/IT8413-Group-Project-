@@ -1,10 +1,10 @@
-"""Question answering in the four evaluated configurations (PDF 7.2).
+"""Question answering in the evaluated configurations (PDF 7.2).
 
   control   the question exactly as asked: no system prompt, sources, retrieval or tools
   baseline  every source pasted into the prompt as text: no retrieval, no tools
   v1        the tool: data functions (F4), document retrieval (F5), combined (F6),
             refusal (F7) and follow-ups (F8), with the v1 settings from config.json
-  v2        v1 plus the single change recorded in config.json
+  v2 to v4  the version before, plus the single change recorded in config.json
 
 answer() is the one entry point, used by the web app and by evaluation/run_eval.py alike,
 so evaluated results come from exactly the code the app runs. Every call is logged (F10).
@@ -27,7 +27,8 @@ import tools
 
 ROOT = Path(__file__).resolve().parent
 LOG = ROOT / "logs" / "query_log.jsonl"
-MODES = ("control", "baseline", "v1", "v2")
+VERSIONS = tuple(json.loads((ROOT / "config.json").read_text(encoding="utf-8"))["versions"])  # v1, v2, ...
+MODES = ("control", "baseline", *VERSIONS)
 REFUSAL = "Not available in the sources:"
 # Any passage id counts, so "[T1-A15, T2-A11]" gives two citations, not none.
 CITATION = re.compile(r"\b([A-Z]\d-[A-Z]\w*)\b")
@@ -58,8 +59,40 @@ Questions that need both: use the data functions and search_documents.
 {RULES}""",
 }
 
+# What the area_lookup setting (v2) changes in the rules: the wording must match what the function can now do.
+# The baseline has no function, so there the last sentence names the table in its prompt instead.
+AREA_RULES = (
+    ("area statistics below governorate level", "residents or land use below governorate level"),
+    ("Business locations are known by governorate and block.",
+     "Business locations are known by\n   governorate, block and area: a place that is not a governorate, such as Budaiya or "
+     "Saar, is an area."))
+
+
+def with_areas(text, how="Never guess which blocks belong to a place."):
+    for old, new in AREA_RULES:
+        text = text.replace(old, new + ("\n   " + how if new.endswith("is an area.") else ""))
+    return text
+
+
+# What the look_first setting (v4) adds to rule 2: when the tool may say that something is not available.
+NO_GAPS = "   Never fill a gap from general knowledge."
+LOOK_FIRST = NO_GAPS + """
+   Look before you refuse. A figure you can work out with the functions is available, even if nobody publishes it: people
+   per km2, a share, a difference, the area with the most, the fewest or none (group_by lists every area, also those
+   with 0). The documents use other words than people do, so if a search does not give the answer, search once more in
+   the words of a law. Use the opening phrase above only if the answer is still missing after that."""
+
+
+def system_prompt(s):
+    """The instructions of a version, from its settings."""
+    prompt = PROMPTS[s["prompt"]]
+    if s.get("area_lookup"):
+        prompt = with_areas(prompt)
+    return prompt.replace(NO_GAPS, LOOK_FIRST) if s.get("look_first") else prompt
+
+
 BASELINE = """You answer questions for advisors at a government business support centre in Bahrain, using only the
-sources below: three data tables (CSV) and the registration and licensing documents (passages with ids).
+sources below: four data tables (CSV) and the registration and licensing documents (passages with ids).
 
 {rules}
 
@@ -77,18 +110,25 @@ def config():
 
 
 def settings(version):
-    """Resolved settings for v1/v2; v2 is v1 plus exactly the recorded change."""
-    versions = config()["versions"]
-    v = versions[version]
-    if "base" in v:
-        return {**versions[v["base"]], **v["change"]}
-    return dict(v)
+    """Resolved settings: v1 as written, and each later version as its base plus exactly the recorded change."""
+    v = config()["versions"][version]
+    return {**settings(v["base"]), **v["change"]} if "base" in v else dict(v)
 
 
-def varied_setting():
-    v2 = config()["versions"]["v2"]
-    base = settings(v2["base"])
-    return {"changed": {k: {"v1": base.get(k), "v2": val} for k, val in v2["change"].items()}, "reason": v2["reason"]}
+def interventions():
+    """[{version, base, changed: {setting: {base: old, version: new}}, reason}] for every version that has a change."""
+    out = []
+    for name, v in config()["versions"].items():
+        if v.get("change"):
+            before = settings(v["base"])
+            out.append({"version": name, "base": v["base"], "reason": v["reason"],
+                        "changed": {k: {v["base"]: before.get(k, False), name: new} for k, new in v["change"].items()}})
+    return out
+
+
+def final_version():
+    """The version the app answers with: the latest one whose change is set."""
+    return interventions()[-1]["version"] if interventions() else "v1"
 
 
 @lru_cache(maxsize=None)
@@ -103,6 +143,8 @@ def baseline_sources():
         buf = io.StringIO()
         csv.writer(buf).writerows([r["name"], r["subtype"], r["block"]] for r in rows)
         parts.append(f"# category: {category}, governorate: {governorate}\n{buf.getvalue()}")
+    parts.append("--- block_areas.csv (block,area,town) ---\n" + "\n".join(
+        f"{b},{a},{t}" for b, a, t in sorted({(r["block"], r["area"], r["town"]) for r in d["businesses"]})))
     for name, cols in (("population", ["period", "governorate", "nationality", "sex", "population"]),
                        ("land_use", ["period", "governorate", "category", "area_m2"])):
         buf = io.StringIO()
@@ -141,7 +183,8 @@ def answer(question, history=(), mode="v1", session_id=None, run=None):
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
     cfg, start = config(), time.time()
-    s = settings(mode) if mode in ("v1", "v2") else settings("v1")
+    is_tool = mode in VERSIONS
+    s = settings(mode if is_tool else "v1")
     usage = {"prompt": 0, "output": 0, "thoughts": 0, "total": 0}
     calls, requests, retries, text, error, quota_exhausted = [], 0, 0, "", None, False
     working = 0.0  # seconds in the model and tools, without waiting for the rate limit: that is the latency metric
@@ -153,16 +196,20 @@ def answer(question, history=(), mode="v1", session_id=None, run=None):
     elif mode == "baseline":
         data, docs = baseline_sources()
         payload = {"contents": contents, "generationConfig": _generation(s), "systemInstruction":
-                   {"parts": [{"text": BASELINE.format(rules=RULES, data=data, documents=docs)}]}}
+                   {"parts": [{"text": BASELINE.format(
+                       rules=with_areas(RULES, "block_areas.csv gives the area and town of each block."), data=data, documents=docs)}]}}
         shown_settings = {k: s[k] for k in ("prompt", "temperature", "thinking_level", "max_output_tokens")}
     else:
         payload = {"contents": contents, "generationConfig": _generation(s),
-                   "systemInstruction": {"parts": [{"text": PROMPTS[s["prompt"]]}]},
-                   "tools": [{"functionDeclarations": tools.declarations()}]}
+                   "systemInstruction": {"parts": [{"text": system_prompt(s)}]},
+                   "tools": [{"functionDeclarations": tools.declarations(s)}]}
         shown_settings = s
 
     try:
-        for _ in range(s["max_model_calls"] if mode in ("v1", "v2") else 1):
+        for n in range(s["max_model_calls"] if is_tool else 1):
+            if is_tool and n == s["max_model_calls"] - 1:
+                # The last call may not ask for another function, so a question always ends in an answer or a refusal.
+                payload["toolConfig"] = {"functionCallingConfig": {"mode": "NONE"}}
             response, seconds, r = llm.generate(cfg["model"], payload, cfg["limits"])
             requests, retries, working = requests + 1, retries + r, working + seconds
             meta = response.get("usageMetadata", {})
@@ -194,24 +241,20 @@ def answer(question, history=(), mode="v1", session_id=None, run=None):
     except llm.LLMError as e:
         error = str(e)
 
-    chunking = s["chunking"] if mode in ("v1", "v2") else "structure"
-    ids = list(dict.fromkeys(CITATION.findall(text)))
-    citations = [p for p in (retrieval.passage(i, chunking) for i in ids) if p]
-    retrieved = {p["id"] for c in calls if c["name"] == "search_documents" for p in c["result"].get("passages", [])}
+    checked = check(mode, text, question, list(history), calls, s["chunking"] if is_tool else "structure")
     price = cfg["pricing"]
     cost = (usage["prompt"] * price["input_usd_per_million_tokens"]
             + (usage["output"] + usage["thoughts"]) * price["output_usd_per_million_tokens"]) / 1e6
-    invalid = [i for i in ids if i not in {p["id"] for p in citations}]
-    unsupported = unsupported_numbers(text, question, list(history), calls, citations) if mode in ("v1", "v2") else None
     record = {
-        "verification": verify(mode, text, calls, citations, retrieved, invalid, unsupported),
+        "verification": checked["verification"],
         "id": uuid.uuid4().hex[:12], "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "run": run, "session_id": session_id, "turn": len(history) + 1, "mode": mode,
         "model": cfg["model"], "settings": shown_settings, "question": question, "answer": text,
         "refused": text.startswith(REFUSAL) if mode != "control" else None,
         "citations": [{"id": p["id"], "document": p["document"], "title": p["title"], "page": p["page"],
-                       "url": p["url"], "text": p["text"], "note": p["note"], "retrieved": p["id"] in retrieved} for p in citations],
-        "invalid_citations": invalid, "unsupported_numbers": unsupported,
+                       "url": p["url"], "text": p["text"], "note": p["note"], "retrieved": p["id"] in checked["retrieved"]}
+                      for p in checked["citations"]],
+        "invalid_citations": checked["invalid"], "unsupported_numbers": checked["unsupported"],
         "tool_calls": calls, "latency_s": round(working, 2), "waited_s": round(time.time() - start - working, 2), "requests": requests,
         "retries": retries, "tokens": usage, "cost_usd": round(cost, 6), "error": error,
         "quota_exhausted": quota_exhausted,
@@ -220,7 +263,24 @@ def answer(question, history=(), mode="v1", session_id=None, run=None):
     return record
 
 
-def verify(mode, text, calls, citations, retrieved, invalid, unsupported):
+def check(mode, text, question, history, calls, chunking="structure"):
+    """Everything the code can tell about an answer: what it cites, whether that exists and was retrieved, and which numbers
+    nothing supports. Also used by evaluation/self_check_eval.py."""
+    ids = list(dict.fromkeys(CITATION.findall(text)))
+    citations = [p for p in (retrieval.passage(i, chunking) for i in ids) if p]
+    retrieved = {p["id"] for c in calls if c["name"] == "search_documents" for p in c["result"].get("passages", [])}
+    invalid = [i for i in ids if i not in {p["id"] for p in citations}]
+    unsupported = unsupported_numbers(text, question, history, calls, citations) if mode in VERSIONS else None
+    return {"citations": citations, "retrieved": retrieved, "invalid": invalid, "unsupported": unsupported,
+            "verification": verify(mode, text, question, calls, citations, retrieved, invalid, unsupported)}
+
+
+def _words(text):
+    """Its numbers and the first four letters of its longer words, so that showroom matches showrooms."""
+    return set(re.findall(r"\b[^\W\d_]{4}|\d+", text.lower()))
+
+
+def verify(mode, text, question, calls, citations, retrieved, invalid, unsupported):
     """Enhancement: the tool checks its own answer, in code, at no API cost. Flags, never edits.
 
     Evaluated by how often it catches answers people scored as ungrounded or wrong.
@@ -228,7 +288,7 @@ def verify(mode, text, calls, citations, retrieved, invalid, unsupported):
     if mode == "control":
         return {"checked": False, "issues": []}
     issues = [f"Cites a passage that does not exist: {i}" for i in invalid]
-    if mode in ("v1", "v2"):
+    if mode in VERSIONS:
         issues += [f"Cites {p['id']}, which the search did not return for this question"
                    for p in citations if p["id"] not in retrieved]
         issues += [f"Number not computed by a function or found in a cited passage: {n}" for n in unsupported or []]
@@ -236,6 +296,10 @@ def verify(mode, text, calls, citations, retrieved, invalid, unsupported):
         if searched and text and not citations and not text.startswith(REFUSAL) and \
                 not any(c["name"] != "search_documents" for c in calls):
             issues.append("Answers from the documents but cites no passage")
+        # The small model can break off after a lookup: one of 90 answers in the second run was just "uz".
+        evidence = question + json.dumps([[c["args"], c["result"]] for c in calls], ensure_ascii=False)
+        if calls and text and not _words(text) & _words(evidence):
+            issues.append("Says nothing about the question or the data. Please ask again")
     return {"checked": True, "issues": issues}
 
 
@@ -285,8 +349,8 @@ def _numbers(value, out):
     return out
 
 
-# Unit conversions a calculation may use without a source: percentages, per 10,000 residents, m2 to km2.
-_CONVERSIONS = {1.0, 100.0, 1_000.0, 10_000.0, 1_000_000.0}
+# Unit conversions a calculation may use without a source: percentages, per 10,000 or 100,000 residents, m2 to km2.
+_CONVERSIONS = {1.0, 100.0, 1_000.0, 10_000.0, 100_000.0, 1_000_000.0}
 
 
 def _supported(raw, known):
@@ -307,11 +371,13 @@ def unsupported_numbers(text, question, history, calls, citations):
     for call in calls:
         if call["name"] != "calculate":
             _numbers(call["result"], known)
-        elif all(_supported(n, known | _CONVERSIONS) for n in NUMBER.findall(str(call["args"].get("expression", "")))):
-            if "result" in call["result"]:
-                known.add(float(call["result"]["result"]))
+        elif "result" in call["result"]:
+            inputs = NUMBER.findall(str(call["args"].get("expression", "")))
+            if all(_supported(n, known | _CONVERSIONS | {k / 1e6 for k in known}) for n in inputs):
+                known |= {float(n.replace(",", "")) for n in inputs} | {float(call["result"]["result"])}
     known |= {k / 1e6 for k in known}
-    bad = [raw for raw in NUMBER.findall(CITATION.sub(" ", text)) if not _supported(raw, known)]
+    text = re.sub(r"(?m)^\s*\d{1,2}[.)]\s", " ", CITATION.sub(" ", text))  # 1. 2. 3. of a list are not figures
+    bad = [raw for raw in NUMBER.findall(text) if not _supported(raw, known)]
     return list(dict.fromkeys(bad))
 
 
@@ -352,6 +418,15 @@ if __name__ == "__main__":
     assert unsupported_numbers("39 of 315, 12.38%", "", [], [count, total, calc("39 / 315 * 100", 12.380952)], []) == []
     assert unsupported_numbers("136 of 774, 17.57%", "", [], [count, total, calc("136 / 774 * 100", 17.571059)], [])         == ["136", "774", "17.57"]
     assert unsupported_numbers("39 of 315, 12.38%", "", [], [count, total], []) == ["12.38"]
+    assert unsupported_numbers("12,380.95 per 100,000", "", [], [count, total, calc("39 / 315 * 100000", 12380.952381)], []) == []
+    assert unsupported_numbers("1. Seef: 39\n2. Hoora: 315", "", [], [count, total], []) == []
+    land = {"name": "get_land_use", "args": {}, "result": {"area_m2": 74696721.0}}
+    assert unsupported_numbers("7,399.04 per km2", "", [], [land, dict(count, result={"count": 552684}), calc("552684 / 74.696721", 7399.039752)], []) == []
     assert unsupported_numbers("2.5 km2", "", [], [{"name": "get_land_use", "args": {}, "result": {"area_m2": 2500000}}], []) == []
+    assert all(old in PROMPTS["v1"] and old in RULES for old, _ in AREA_RULES) and "such as Budaiya" in with_areas(RULES)
+    assert settings("v1") == config()["versions"]["v1"] and all(len(v["changed"]) == 1 for v in interventions())
     assert CITATION.findall("[T1-A15, T2-A11] and [T1-W03]") == ["T1-A15", "T2-A11", "T1-W03"]
+    roma = {"name": "count_businesses", "args": {"name": "Roma Motors"}, "result": {"rows": [{"subtype": "Car Showrooms"}]}}
+    flags = lambda text, calls: check("v3", text, "What is Roma Motors?", [], calls)["verification"]["issues"]  # noqa: E731
+    assert len(flags("uz", [roma])) == 1 and flags("A car showroom.", [roma]) == [] and flags("Hello!", []) == []
     print("pipeline self-checks passed")

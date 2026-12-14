@@ -1,4 +1,4 @@
-"""F5 retrieval: split the documents into citable passages and rank them with BM25.
+"""F5 retrieval: split the documents into citable passages and rank them for a question.
 
 Two chunking configurations (compared in evaluation/retrieval_eval.py):
   structure - one passage per law/regulation article, per Procedures Guide section (titles
@@ -6,10 +6,15 @@ Two chunking configurations (compared in evaluation/retrieval_eval.py):
               Citations then read like "T1-A27" = Law No. 27/2015, Article 27.
   window    - fixed windows of WINDOW words, overlapping by OVERLAP words, per document.
 
-BM25 needs no API calls, so retrieval costs nothing against the free-tier quota and
-always returns the same passages for the same question (reproducible results).
+Two rankings (the "ranking" setting, compared in the same script):
+  bm25       - by shared words. No API calls.
+  embeddings - by meaning: the query's vector against the stored vector of every passage. The law says "annual fees"
+               and "penalties" where people say "yearly fee" and "punishment", which shared words cannot match.
+               The passage vectors are in data/passage_vectors.json, made by: python retrieval.py --embed
 """
 import csv
+import hashlib
+import json
 import logging
 import math
 import re
@@ -21,7 +26,10 @@ from xml.etree import ElementTree
 
 import pypdf
 
+import llm
+
 ROOT = Path(__file__).resolve().parent
+VECTORS = ROOT / "data" / "passage_vectors.json"
 WINDOW, OVERLAP = 120, 40
 
 # Repeated page furniture that is not document content.
@@ -174,8 +182,15 @@ def index(chunking):
     return passages, docs, df, avg
 
 
-def search(query, k=4, chunking="structure"):
-    """Top-k passages by BM25 (k1=1.5, b=0.75). Each result carries its score."""
+def search(query, k=4, chunking="structure", ranking="bm25"):
+    """Top-k passages, each with its score."""
+    scored = {"bm25": _by_words, "embeddings": _by_meaning}[ranking](query, chunking)
+    scored.sort(key=lambda x: -x[0])
+    return [dict(p, score=round(s, 3)) for s, p in scored[:k]]
+
+
+def _by_words(query, chunking):
+    """BM25 (k1=1.5, b=0.75)."""
     passages, docs, df, avg = index(chunking)
     n, q = len(passages), tokens(query)
     scored = []
@@ -185,8 +200,41 @@ def search(query, k=4, chunking="structure"):
                 for t in q if t in d)
         if s > 0:
             scored.append((s, p))
-    scored.sort(key=lambda x: -x[0])
-    return [dict(p, score=round(s, 2)) for s, p in scored[:k]]
+    return scored
+
+
+# The text formats Google documents for this embedding model: https://ai.google.dev/gemini-api/docs/embeddings
+_as_query, _as_document = "task: search result | query: {}".format, "title: {title} | text: {text}".format_map
+
+
+def _key(p):
+    return hashlib.sha256(_as_document(p).encode()).hexdigest()[:16]
+
+
+@lru_cache(maxsize=None)
+def _vectors():
+    return json.loads(VECTORS.read_text(encoding="utf-8"))
+
+
+def _by_meaning(query, chunking):
+    """Cosine similarity of the query and every passage (the vectors have length 1). One embedding request."""
+    stored = _vectors()
+    q = llm.embed([_as_query(query)], stored["model"], stored["dimensions"])[0]
+    missing = [p["id"] for p in index(chunking)[0] if _key(p) not in stored["vectors"]]
+    if missing:
+        raise LookupError(f"no stored vector for {missing[:5]}: run python retrieval.py --embed")
+    return [(sum(a * b for a, b in zip(q, stored["vectors"][_key(p)])), p) for p in index(chunking)[0]]
+
+
+def build_vectors(model, dimensions, batch=40):
+    """One vector per structure passage, keyed by the passage text, so a changed passage cannot use an old vector."""
+    passages, vectors = all_passages(), {}
+    for i in range(0, len(passages), batch):
+        part = passages[i:i + batch]
+        for p, v in zip(part, llm.embed([_as_document(p) for p in part], model, dimensions, max_retries=6)):
+            vectors[_key(p)] = [round(x, 5) for x in v]
+        print(f"{min(i + batch, len(passages))} of {len(passages)} passages")
+    VECTORS.write_text(json.dumps({"model": model, "dimensions": dimensions, "vectors": vectors}), encoding="utf-8")
 
 
 def passage(pid, chunking="structure"):
@@ -200,6 +248,9 @@ def all_passages(chunking="structure"):
 if __name__ == "__main__":
     import sys
     sys.stdout.reconfigure(encoding="utf-8")
+    if "--embed" in sys.argv:
+        embedding = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))["embedding"]
+        build_vectors(embedding["model"], embedding["dimensions"])
     for c in ("structure", "window"):
         ps = all_passages(c)
         print(f"{c}: {len(ps)} passages", Counter(p["doc"] for p in ps))
@@ -216,4 +267,5 @@ if __name__ == "__main__":
     assert len(ids) == len(set(ids)), "passage ids must be unique"
     assert set(notes()) <= set(ids), "every note must point at a passage"
     assert passage("T2-A14")["note"] and passage("T2-A15")["note"] is None
+    assert {_key(p) for p in all_passages()} <= set(_vectors()["vectors"]), "a passage has no vector: run with --embed"
     print("retrieval self-checks passed")
