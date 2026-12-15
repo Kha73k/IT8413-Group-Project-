@@ -81,7 +81,8 @@ Held-out questions run only in the final evaluation, with `--final --label final
 | `parts_trial.py` | A trial that is not in the tool: searching the parts of long articles |
 | `benchmark_pack.py` | Writes the files for the benchmark in Claude Projects |
 
-Results are in `evaluation/results/`: `final/` holds the scored runs, `second_run/` the same questions asked once more,
+Results are in `evaluation/results/`: `final/` holds the scored runs and the benchmark with its
+screenshots (plus four questions checked in a free account), `second_run/` the same questions asked once more,
 `development/` the runs that led to v2, v3 and v4, and `checkpoint/` the control run of week 10.
 
 ## How it works

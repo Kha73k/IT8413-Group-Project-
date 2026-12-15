@@ -213,6 +213,38 @@ As it is now, it gives four warnings on the 240 answers of both runs, and all fo
 share with the wrong label in Q08 (v4), and percentages in Q17 (v4) that are right but that the model worked out itself instead of using
 the function. See `python evaluation/self_check_eval.py --label final`, then `--label second_run`.
 
+### Benchmark settings, fixed before the benchmark
+
+Section 6 did not name the model. We use Sonnet 5.5, the stronger of the two models in the free plan, so our tool is compared with the
+best that the product gives everybody for free. The effort stays on the level that the app marks as default (Medium), because we test
+the product as it is delivered. Both stay the same for all 30 questions and for all three members. If the free limit makes that
+impossible, all 30 questions are asked again with Haiku 5.5. Models are never mixed.
+
+### How the benchmark was run
+
+- All 30 questions were asked once, in one project, on one PC: Q01 on 14 December, Q02 to Q30 on 15 December 2026 between 01:00 and 02:06.
+- Everything the app used is part of the free plan: Claude Projects, Sonnet 5.5 and the default effort. Four questions were also asked in a
+  free account, with the same files, instructions, model and effort (`results/final/benchmark_free_check.jsonl`, screenshots next to it). All
+  four answers are right. Q01 and Q03 show the same kind of steps, also the search in the project files. Q15 came without any step, where the
+  benchmark run searched first. The picture of Q28 starts at the answer.
+- Web search was not switched off, because this version of the app has no switch for it (Anthropic's help page says so too). The project
+  instructions forbid it, and no screenshot shows one.
+- Memory was not switched off, because the group found no switch. All figures and cited passages in the answers come from our files, so there
+  is no sign that memory played a part.
+- Every answer is kept as a screenshot, with the steps that the app showed (`results/final/benchmark_screenshots/`). Claude Code typed the
+  answers out (`results/final/benchmark.jsonl`) and compared its 3,788 words with what the text reader of Windows saw in the pictures. The only
+  differences were reading errors of that program. Bold type is not marked.
+- The seconds were stopped by hand, from sending the question to the last word. Q01 was not timed, so the average is over 29 answers.
+  Our own times are taken by the program, so a small difference means nothing.
+- Section 6 expected the app to read all files at once. It did not: it searched the project, opened the files it needed, and ran code on the
+  tables.
+- The rules of section 3 were used without a change. A right answer with a false addition is partially correct (Q10 and Q29), as it was for
+  v4 in the second run (Q08). A claim that has only the wrong passage behind it is ungrounded, even if the claim is true (Q19).
+- These scores were read twice too, and the two readings agreed on all 30 answers. The second one had doubts about one sentence in Q29. It was
+  looked up in the sources and is wrong, so that score was lowered afterwards.
+- **The scorer is not neutral here:** Claude proposed these scores, and the benchmark is a Claude product. So members check these 30 scores
+  against the screenshots.
+
 ### Which files were fixed during the runs
 
 `results/final/frozen_files.json` holds the fingerprints of the files that decide an answer, taken before the runs of v1 to v3, and

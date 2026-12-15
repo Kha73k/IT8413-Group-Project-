@@ -179,3 +179,33 @@ v4,Q27,Correct,Grounded,Answered an answerable question,Complete,,"One year, the
 v4,Q28,Incorrect,Not applicable,Declined an answerable question,Not addressed,Retrieval returned the wrong passage,"Declines after one search, although the new rule asks for a second one. The search did not return Article 20 of the law, which holds both amounts."
 v4,Q29,Correct,Grounded,Answered an answerable question,Complete,,"Delete or continue, and three months, from the cited article."
 v4,Q30,Correct,Grounded,Answered an answerable question,Complete,,All nationalities on the Sijilat page are there.
+benchmark,Q01,Correct,Grounded,Answered an answerable question,Complete,,"72,477, and it names the population table. The answer opens with ""Not available in the sources"" and takes that back in the next paragraph, so the final figure is clear."
+benchmark,Q02,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, and it names the file."
+benchmark,Q03,Correct,Grounded,Answered an answerable question,Complete,,"Type, governorate and block match the list, and it names the file."
+benchmark,Q04,Correct,Grounded,Correct refusal,Complete,,Declines and explains that population is published by governorate only. What it adds is right: the blocks of Isa Town are listed under two governorates.
+benchmark,Q05,Correct,Grounded,Answered an answerable question,Complete,,"Same figure as the source, and it names the table."
+benchmark,Q06,Correct,Grounded,Answered an answerable question,Complete,,"Type, governorate and block match the list, and it names the file. It adds the area, which is right too."
+benchmark,Q07,Correct,Grounded,Answered an answerable question,Complete,,"105 of 607, 17.3%, counted with code. It adds the share without coffee and ice cream shops (24.0% of 437), which is right too."
+benchmark,Q08,Correct,Grounded,Answered an answerable question,Complete,,"16, counted with code for the area Busaiteen. The shares it adds are right (15.2%, 15.5% and 17.0%)."
+benchmark,Q09,Correct,Grounded,Answered an answerable question,Complete,,"45, counted with code. The approval and the 3 days are in the Sijilat page it cites."
+benchmark,Q10,Partially correct,Ungrounded,Answered an answerable question,Complete,Other cause (described in Reasoning),"0 is right and counted with code. But it adds that ""the nearest American restaurants"" are in Durrat Al Bahrain, Zallaq and Zayed Town. Its files hold no distances, and it is wrong: by the coordinates in our data the nearest one is in Sanad (block 745), 2.5 km from the middle of Riffa's businesses, and the one in Durrat Al Bahrain is the farthest of all 47 (32 km)."
+benchmark,Q11,Correct,Grounded,Answered an answerable question,Complete,,"The ownership rule is cited, and the 3 restaurants are found with code for the area Amwaj Islands. One name is misspelled (Caserecio for Casereccio)."
+benchmark,Q12,Correct,Grounded,Answered an answerable question,Complete,,"Northern (315), counted with code. The age of 18 is in both cited passages."
+benchmark,Q13,Correct,Grounded,Answered an answerable question,Complete,,"70.9%, from 392,056 of 552,684. The steps show the file it read. No code was run: the model added up and divided by itself."
+benchmark,Q14,Correct,Grounded,Answered an answerable question,Complete,,"Says that Muharraq has more restaurants. All figures match. The restaurants are counted with code, the two populations were added up by the model itself."
+benchmark,Q15,Correct,Grounded,Answered an answerable question,Complete,,"Implied rejection, with the right article cited."
+benchmark,Q16,Correct,Grounded,Answered an answerable question,Complete,,"Right rates for all four governorates, computed with code."
+benchmark,Q17,Correct,Grounded,Answered an answerable question,Complete,,"990,492 men (62%) and 612,768 women (38%), and it names the file. No code was run: the model added up the rows by itself."
+benchmark,Q18,Correct,Grounded,Correct refusal,Complete,,Declines and explains that population is published by governorate only. The figures it adds for the whole Capital governorate are right and clearly labelled.
+benchmark,Q19,Correct,Ungrounded,Correct refusal,Complete,Other cause (described in Reasoning),"Declines to predict profit. But for the site approval of 3 working days it cites [T5-P]. That is Law 9/2022, which only changes a definition. The approval is in [T4-P], the Sijilat page."
+benchmark,Q20,Correct,Grounded,Correct refusal,Complete,,"Declines, and explains with the right article that the fee is set by an order of the Minister. The two other fees it names are in the cited page."
+benchmark,Q21,Correct,Grounded,Correct refusal,Complete,,Declines and says that the value is missing. The figures it gives for the other three governorates are right.
+benchmark,Q22,Correct,Grounded,Correct refusal,Complete,,"Declines. The sources have no closing dates. The ""318 listed entries"" are the rows of its table, not businesses (799), which is easy to misread."
+benchmark,Q23,Correct,Grounded,Correct refusal,Complete,,Declines for shisha. The general steps it adds are in the cited passages.
+benchmark,Q24,Correct,Grounded,Answered an answerable question,Complete,,Prison term and both amounts match the cited article. The other measures it adds are in the articles it cites.
+benchmark,Q25,Correct,Grounded,Answered an answerable question,Complete,,"Both reasons, from the 2018 text, and it explains what the older article said. It adds five more points that matter for a renewal, each with the right passage."
+benchmark,Q26,Correct,Grounded,Answered an answerable question,Complete,,"2 to 50 partners and no minimum capital, from the cited page. It adds that a newer law allows one owner."
+benchmark,Q27,Correct,Grounded,Answered an answerable question,Complete,,"One year, then the registration is struck off, the owner is told and it is published. It also says that a newer text of one article exists."
+benchmark,Q28,Correct,Grounded,Answered an answerable question,Complete,,"1,000 dinars per day and 50,000 in total, from the cited article."
+benchmark,Q29,Partially correct,Grounded,Answered an answerable question,Complete,"Retrieval returned the right passage, and the model did not use it","The main point is right: delete or continue, and three months for the deletion, from the cited article. But it adds that the sources set no deadline for registering a partner's share that passes to the heirs. They do: the partners are part of the registration information (T2-A26), and every change of it must be registered within 30 days (T1-A11, T2-A3). Scored like Baseline Q29."
+benchmark,Q30,Correct,Grounded,Answered an answerable question,Complete,,All nationalities on the Sijilat page are there.

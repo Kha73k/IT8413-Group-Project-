@@ -7,7 +7,8 @@ Writes  evaluation/IT8413_G1_Test_Set_and_Results.xlsx in place, cell by cell, s
         and the formulas stay as the tutor made them (openpyxl would drop the lists).
 
 A score that is already in the workbook is kept: members correct scores in Excel and a rebuild does not undo them.
-The Benchmark rows get their question only; the group fills in the rest. Close the file in Excel before running this.
+benchmark.jsonl was typed out from the screenshots in benchmark_screenshots/: Claude Projects shows no tokens, and the
+seconds were stopped by hand. Close the file in Excel before running this.
 """
 import argparse
 import csv
@@ -36,6 +37,11 @@ CONFIGURATION = {
                 "passage), with the tool's answering rules. No retrieval, no tools.",
     "v1": "The tool as first built: functions compute every figure, BM25 retrieval over article-sized passages, citations, "
           "refusal rule, follow-ups.",
+    "benchmark": "Claude Projects (claude.ai), used by hand with Sonnet 5.5 and the default effort, all part of the free plan: the same data rows, area names and "
+                 "document passages as project files, the tool's answering rules as project instructions, a new chat for every question "
+                 "(Q08 in the chat of Q07), first answer kept. No switch for web search or memory was found, no answer shows either. "
+                 "Answers typed out from screenshots, seconds stopped by hand. The app shows no tokens. Four questions also asked in a "
+                 "free account show the same kind of steps (results/final/benchmark_free_check.jsonl).",
 }
 # Columns of the Results sheet that people judge; everything else comes from the run.
 SCORES = {"G": "accuracy", "H": "groundedness", "I": "refusal", "J": "completeness", "N": "failure_category", "O": "reasoning"}
@@ -43,7 +49,7 @@ CELL = re.compile(r'<c r="([A-Z]+)(\d+)"([^>]*?)(?:/>|>(.*?)</c>)', re.S)
 
 
 def evidence(record):
-    """What the answer showed as its source: cited passages, and the logged function calls behind the figures."""
+    """What the answer showed as its source: cited passages, and the logged function calls (benchmark: the steps on the screen)."""
     out = [f"[{c['id']}] {c['document']}, {c['title']}" + (f", page {c['page']}" if c["page"] else "") for c in record["citations"]]
     for c in record["tool_calls"]:
         if c["name"] != "search_documents":
@@ -52,7 +58,7 @@ def evidence(record):
                 result.pop("rows", None)  # a long list of businesses proves nothing the count does not
             out.append(f"{c['name']}({', '.join(f'{k}={v}' for k, v in c['args'].items())}) = "
                        + json.dumps(result, ensure_ascii=False)[:700])
-    return "\n".join(out) or "None"
+    return "\n".join(out + record.get("steps", [])) or "None"
 
 
 def settings_text(record):
@@ -69,13 +75,14 @@ def workbook_cells(questions, label, scores):
     row = 2
     for run in (*pipeline.MODES, "benchmark"):
         name = run if run in pipeline.VERSIONS else run.capitalize()
-        records = {} if run == "benchmark" else run_eval.read_results(run_eval.RESULTS / label / f"{run}.jsonl")
+        records = run_eval.read_results(run_eval.RESULTS / label / f"{run}.jsonl")
         for q in questions:
             r, out = records.get(q["id"]), {"A": name, "B": q["id"]}
             if r:
                 t = r["tokens"]
-                out |= {"E": r["answer"] or f"(no answer: {r['error']})", "F": evidence(r), "K": t["prompt"],
-                        "L": t["output"] + t["thoughts"], "M": r["latency_s"]}
+                out |= {"E": r["answer"] or f"(no answer: {r['error']})", "F": evidence(r), "M": r["latency_s"]}
+                if t:
+                    out |= {"K": t["prompt"], "L": t["output"] + t["thoughts"]}
                 out |= {c: scores.get((run, q["id"]), {}).get(field) for c, field in SCORES.items()}
             cells["Results"].update({f"{c}{row}": v for c, v in out.items() if v not in (None, "")})
             row += 1
