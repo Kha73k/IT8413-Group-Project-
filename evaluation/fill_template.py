@@ -7,6 +7,7 @@ Writes  evaluation/IT8413_G1_Test_Set_and_Results.xlsx in place, cell by cell, s
         and the formulas stay as the tutor made them (openpyxl would drop the lists).
 
 A score that is already in the workbook is kept: members correct scores in Excel and a rebuild does not undo them.
+After a change in scores.csv itself, --scores-from-csv writes all scores from scores.csv instead.
 benchmark.jsonl was typed out from the screenshots in benchmark_screenshots/: Claude Projects shows no tokens, and the
 seconds were stopped by hand. Close the file in Excel before running this.
 """
@@ -37,7 +38,8 @@ CONFIGURATION = {
                 "passage), with the tool's answering rules. No retrieval, no tools.",
     "v1": "The tool as first built: functions compute every figure, BM25 retrieval over article-sized passages, citations, "
           "refusal rule, follow-ups.",
-    "benchmark": "Claude Projects (claude.ai), used by hand with Sonnet 5.5 and the default effort, all part of the free plan: the same data rows, area names and "
+    "benchmark": "Claude Projects (claude.ai), used by hand with Sonnet 5.5 at the default effort (Medium). All of us have a paid Claude plan and the questions "
+                 "were asked in one of these accounts, but Projects, this model and this effort are in the free plan too. The same data rows, area names and "
                  "document passages as project files, the tool's answering rules as project instructions, a new chat for every question "
                  "(Q08 in the chat of Q07), first answer kept. No switch for web search or memory was found, no answer shows either. "
                  "Answers typed out from screenshots, seconds stopped by hand. The app shows no tokens. Four questions also asked in a "
@@ -84,7 +86,7 @@ def workbook_cells(questions, label, scores):
                 if t:
                     out |= {"K": t["prompt"], "L": t["output"] + t["thoughts"]}
                 out |= {c: scores.get((run, q["id"]), {}).get(field) for c, field in SCORES.items()}
-            cells["Results"].update({f"{c}{row}": v for c, v in out.items() if v not in (None, "")})
+            cells["Results"].update({f"{c}{row}": v for c, v in out.items() if v is not None and (v != "" or c in SCORES)})  # "" clears a score
             row += 1
         line = 2 + ["control", "baseline", "v1", "v2", "v3", "v4", "benchmark"].index(run)
         if records:
@@ -110,6 +112,8 @@ def fill(xml, values, keep_filled):
             return m[0]
         style = re.search(r' s="\d+"', attributes)
         head = f'<c r="{column}{number}"{style[0] if style else ""}'
+        if value == "":
+            return f"{head}/>"
         if isinstance(value, (int, float)):
             return f"{head}><v>{value}</v></c>"
         text = html.escape(re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", str(value)), quote=False)
@@ -120,7 +124,7 @@ def fill(xml, values, keep_filled):
     return xml
 
 
-def write(path, cells):
+def write(path, cells, keep_scores=True):
     with zipfile.ZipFile(path) as z:
         files = {i.filename: z.read(i.filename) for i in z.infolist()}
     book = files["xl/workbook.xml"].decode("utf-8")
@@ -129,7 +133,7 @@ def write(path, cells):
     for name, rid in re.findall(r'<sheet name="([^"]+)"[^>]*r:id="(rId\d+)"', book):
         if name in cells:
             part = "xl/" + targets[rid].removeprefix("/xl/")
-            files[part] = fill(files[part].decode("utf-8"), cells[name], SCORES if name == "Results" else ()).encode("utf-8")
+            files[part] = fill(files[part].decode("utf-8"), cells[name], SCORES if name == "Results" and keep_scores else ()).encode("utf-8")
     book = re.sub(r"<calcPr[^>]*/>", '<calcPr calcId="191029" fullCalcOnLoad="1"/>', book)
     files["xl/workbook.xml"] = book.encode("utf-8")
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
@@ -161,6 +165,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--label", default="final", help="results folder name, default: final")
     ap.add_argument("--book", type=Path, default=BOOK)
+    ap.add_argument("--scores-from-csv", action="store_true", help="overwrite the scores in the workbook with scores.csv")
     args = ap.parse_args()
     path = run_eval.RESULTS / args.label / "scores.csv"
     scores = {}
@@ -168,7 +173,7 @@ def main():
         with open(path, encoding="utf-8-sig", newline="") as f:
             scores = {(r["run"], r["question_id"]): r for r in csv.DictReader(f)}
     cells = workbook_cells(run_eval.load_test_set(), args.label, scores)
-    write(args.book, cells)
+    write(args.book, cells, keep_scores=not args.scores_from_csv)
     finish_in_excel(args.book.resolve())
     print(f"{args.book.name}: {len(cells['Test Set']) // 6} questions, "
           f"{sum(k.startswith('E') for k in cells['Results'])} answers, {len(scores)} scored answers.")

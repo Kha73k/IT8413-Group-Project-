@@ -73,7 +73,8 @@ way. Prices: $0.30 per 1M input tokens and $2.50 per 1M output tokens. The proje
 because it depends on the account and not on the design.
 
 **Who scores:** Claude Code proposed every score with a short reason. A member then checks each one against the answer,
-the ground truth and the log, and corrects it in the workbook. The report says this.
+the ground truth and the log, and corrects it in the workbook. The report says this. Each of us checked 70 of the 210
+proposed scores. This was an absolute headache to do manually, but we did for the sake of this course.
 
 ## 4. Failure analysis
 
@@ -223,27 +224,53 @@ impossible, all 30 questions are asked again with Haiku 5.5. Models are never mi
 ### How the benchmark was run
 
 - All 30 questions were asked once, in one project, on one PC: Q01 on 14 December, Q02 to Q30 on 15 December 2026 between 01:00 and 02:06.
-- Everything the app used is part of the free plan: Claude Projects, Sonnet 5.5 and the default effort. Four questions were also asked in a
-  free account, with the same files, instructions, model and effort (`results/final/benchmark_free_check.jsonl`, screenshots next to it). All
-  four answers are right. Q01 and Q03 show the same kind of steps, also the search in the project files. Q15 came without any step, where the
-  benchmark run searched first. The picture of Q28 starts at the answer.
+- All of us have a paid Claude plan, and the 30 questions were asked in one of these accounts. Every model that answered the test questions
+  is free, as the course requires: Gemini 3.5 Flash-Lite (and its embedding model) on the free tier of Google AI Studio for our tool, and
+  Claude Sonnet 5.5 at medium effort in Claude Projects, which the free plan offers as well. Four questions were also asked in a free account,
+  with the same files, instructions, model and effort (`results/final/benchmark_free_check.jsonl`, screenshots next to it). All four answers
+  are right. Q01 and Q03 read the same files as in the benchmark run, and Q03 also searched the project files. Q15 came without any step,
+  where the benchmark run searched first. The picture of Q28 starts at the answer.
 - Web search was not switched off, because this version of the app has no switch for it (Anthropic's help page says so too). The project
   instructions forbid it, and no screenshot shows one.
 - Memory was not switched off, because the group found no switch. All figures and cited passages in the answers come from our files, so there
   is no sign that memory played a part.
 - Every answer is kept as a screenshot, with the steps that the app showed (`results/final/benchmark_screenshots/`). Claude Code typed the
-  answers out (`results/final/benchmark.jsonl`) and compared its 3,788 words with what the text reader of Windows saw in the pictures. The only
-  differences were reading errors of that program. Bold type is not marked.
+  answers out (`results/final/benchmark.jsonl`) and compared its roughly 3,800 words with what the text reader of Windows saw in the pictures. The only
+  differences were reading errors of that program. Bold type is not marked. The time in `benchmark.jsonl` is when the screenshot was
+  saved, so Q03 and Q04 are not in order.
 - The seconds were stopped by hand, from sending the question to the last word. Q01 was not timed, so the average is over 29 answers.
   Our own times are taken by the program, so a small difference means nothing.
 - Section 6 expected the app to read all files at once. It did not: it searched the project, opened the files it needed, and ran code on the
   tables.
-- The rules of section 3 were used without a change. A right answer with a false addition is partially correct (Q10 and Q29), as it was for
-  v4 in the second run (Q08). A claim that has only the wrong passage behind it is ungrounded, even if the claim is true (Q19).
-- These scores were read twice too, and the two readings agreed on all 30 answers. The second one had doubts about one sentence in Q29. It was
-  looked up in the sources and is wrong, so that score was lowered afterwards.
-- **The scorer is not neutral here:** Claude proposed these scores, and the benchmark is a Claude product. So members check these 30 scores
-  against the screenshots.
+- The rules of section 3 were used without a change. A right answer with a false addition is partially correct (Q10), as it was for v4 in
+  the second run (Q08). A claim whose citation does not support it is ungrounded, even if the claim is true, as the brief says (Q19, and our
+  own v4 in Q11, see below). An answer that starts with "Not available in the sources", withdraws that itself and then gives the right
+  answer is correct (Q01). One that keeps both statements is partially correct (baseline Q29).
+- These scores were read twice too, and the two readings agreed on all 30 answers. The second one had doubts about the last sentence of Q29
+  (that the sources set no deadline for registering a partner's share that passes to the heirs). Claude then lowered Q29, but the check
+  below found that no passage settles this, so Q29 counts as correct, with the doubt in its reasoning.
+- **The scorer is not neutral here:** Claude proposed these scores, and the benchmark is a Claude product. So members checked these 30
+  scores against the screenshots.
+
+### Six questions replaced on 14 December
+
+The tutor asked for harder questions, so on 14 December 2026, before the final runs, six questions were replaced: Q08, Q10 and Q25
+(development) and Q04, Q11 and Q29 (held-out). Q10 is the tutor's own question about American restaurants in Riffa, for which v2 adds
+area names. The questions they replaced are in commit e4af21d. No held-out question was run before the final runs: the first one in
+the query log is the control run of 14 December, 17:42 UTC. Read the results with this in mind: on the 24 questions from the proposal
+stage, v1 is 24 of 24 and v2, v3 and v4 are 23 of 24 each. All four failures of v1 are among the six new questions, and three of them
+need area names (Q08, Q10, Q11).
+
+### Checks before submission (15 December)
+
+- The six new questions were signed off by the members on 15 December (Q04 and Q08 Khalifa, Q10 and Q11 Ahmed, Q25 and Q29 Rashed).
+  They gave it by word, and Claude Code entered it in `test_set.csv`.
+- An independent check by another AI agent (Claude Fable 5.2, medium effort) compared every cell of the workbook with the result files
+  and recomputed the summary: all match. It found two scores judged differently from the rest. Both were changed, one against our own
+  tool and one in favour of the app: v4 Q11 is now ungrounded, because it puts the Sijilat citation [T4-P] behind the three restaurants,
+  which that page does not list, and benchmark Q29 is correct again (see above).
+- Q07: "all Muharraq restaurants" means every business in the category Restaurants & cafes, 607, because the raw file types them all as
+  restaurants. Without the 145 coffee shops and 25 ice cream shops it would be 105 of 437, 24.0%.
 
 ### Which files were fixed during the runs
 
