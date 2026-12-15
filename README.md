@@ -56,7 +56,8 @@ The online copy has T1, T5, T6 and T7 only (see step 2) and keeps its query log 
 
 How every run is done and scored: [`evaluation/EVALUATION_PLAN.md`](evaluation/EVALUATION_PLAN.md). The questions are in
 `evaluation/test_set.csv`, split into development and held-out. The test set, all answers and all scores are in
-[`evaluation/IT8413_G1_Test_Set_and_Results.xlsx`](evaluation/IT8413_G1_Test_Set_and_Results.xlsx).
+[`evaluation/IT8413_G1_Test_Set_and_Results.xlsx`](evaluation/IT8413_G1_Test_Set_and_Results.xlsx). Six questions were
+replaced on 14 December at the tutor's request (plan, section 9).
 
 ```bash
 python evaluation/run_eval.py --mode v1
@@ -127,5 +128,10 @@ Information and eGovernment Authority or any government entity.
 ## Use of AI
 
 Built with Claude Code, directed by the group. Claude also drafted the test questions and the list of block areas, ran
-the evaluation, and proposed the score of every answer. Members check these against the sources and the logs before they
-are used.
+the evaluation, and proposed the score of every answer. Members checked these against the sources and the logs: each of us
+checked 70 of the 210 scores. This was an absolute headache to do manually, but we did for the sake of this course. Before
+submission another AI agent (Claude Fable 5.2) checked the workbook against the result files.
+
+All of us have a paid Claude plan, but every model that answered the test questions is free, as the course requires: Gemini 3.5
+Flash-Lite on the free tier of Google AI Studio, and Claude Sonnet 5.5 at medium effort in Claude Projects, which the free plan
+offers as well.
