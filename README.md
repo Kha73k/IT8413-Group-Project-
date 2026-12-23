@@ -41,7 +41,8 @@ streamlit run streamlit_app.py
 Then open http://localhost:8501. On Windows, double-click `start.bat` instead: it installs the requirements, starts the
 app and opens the browser.
 
-**Online (Streamlit Community Cloud).** Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub, choose
+**Online (Streamlit Community Cloud).** Our copy runs at
+https://kha73k-it8413-group-project--streamlit-app-suqdlj.streamlit.app. To make your own: sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub, choose
 *Create app*, pick this repository, branch `main`, main file `streamlit_app.py`, Python 3.12. Under *Advanced settings >
 Secrets* add one line, `GEMINI_API_KEY = "your key"`. The key stays in Streamlit's settings, never in the repository.
 The online copy has T1, T5, T6 and T7 only (see step 2) and keeps its query log only until the app restarts.
